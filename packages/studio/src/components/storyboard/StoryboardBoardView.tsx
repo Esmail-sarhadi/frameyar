@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { trackStudioEvent } from "../../utils/studioTelemetry";
-import { OpenInDesktopButton } from "../OpenInDesktopButton";
 import { ApproveBoardButton } from "./ApproveBoardButton";
 import { Button, cn } from "../ui";
 import { useFrameTokenedSrc } from "../../hooks/useFrameTokenedSrc";
@@ -155,7 +154,6 @@ function BoardBar({
           Approve to have your agent build it. Comments on frames are in the desktop app
         </span>
         <ApproveBoardButton />
-        <OpenInDesktopButton placement="storyboard" />
       </div>
     </div>
   );

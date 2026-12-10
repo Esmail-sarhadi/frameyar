@@ -204,11 +204,11 @@ it("shows the theme toggle in Studio's own app", () => {
   expect(mount({ themeToggle: true }).querySelector('[aria-label^="Switch to"]')).not.toBeNull();
 });
 
-it("renders Desktop's HyperFrames mark with a slash divider and project name", () => {
+it("renders the Frameyar mark and wordmark with a slash divider and project name", () => {
   const host = mount();
-  const logo = query(host, '[aria-label="HyperFrames"]');
-  expect(logo.textContent).toBe("HyperFrames");
+  const logo = query(host, '[aria-label="Frameyar"]');
   expect(logo.querySelector("svg")).not.toBeNull();
   const left = logo.parentElement!;
-  expect(left.textContent).toBe("HyperFrames/demo");
+  // English is the default locale; the wordmark follows the UI language.
+  expect(left.textContent).toBe("Frameyar/demo");
 });
