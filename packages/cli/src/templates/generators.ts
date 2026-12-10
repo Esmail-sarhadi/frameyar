@@ -23,6 +23,67 @@ export const BUNDLED_TEMPLATES: TemplateOption[] = [
     hint: "Centered Inter stage, paused timeline",
     source: "bundled",
   },
+  // Frameyar templates: Persian, right to left, Vazirmatn bundled, palette in :root.
+  {
+    id: "frameyar-intro",
+    label: "معرفی",
+    hint: "لوگو، نام محصول و شعار — ۵ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-features",
+    label: "ویژگی‌ها",
+    hint: "سه ویژگی با عنوان و یک خط توضیح — ۸ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-stat",
+    label: "آمار",
+    hint: "یک عدد بزرگ که بالا می‌شمارد — ۶ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-quote",
+    label: "نقل‌قول",
+    hint: "یک جمله که کلمه‌به‌کلمه ظاهر می‌شود — ۶ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-outro",
+    label: "پایان",
+    hint: "لوگو، دعوت به اقدام و نشانی — ۵ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-showcase",
+    label: "نمای محصول",
+    hint: "اسکرین‌شات قاب‌شده با سه اشاره‌گر — ۷ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-story",
+    label: "استوری",
+    hint: "عمودی ۹:۱۶ برای اینستاگرام و تلگرام — ۱۰ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-changelog",
+    label: "تغییرات نسخه",
+    hint: "نشان نسخه و فهرست تغییرات — ۸ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-bilingual",
+    label: "زیرنویس دوزبانه",
+    hint: "فارسی و انگلیسی روی هم، برای روی فیلم خودت — ۸ ثانیه",
+    source: "bundled",
+  },
+  {
+    id: "frameyar-launch",
+    label: "داستان محصول",
+    hint: "ویدیوی کامل ۱۵ ثانیه‌ای در سه صحنه",
+    source: "bundled",
+  },
 ];
 
 /**

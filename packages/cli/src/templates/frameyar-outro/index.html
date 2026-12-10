@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>پایان</title>
+    <!--
+      Frameyar «پایان»: logo, a closing line and a call to action, 5 s, Persian, right to left.
+      Change the two texts in the markup and the address inside #pill.
+      Colours come from :root. Vazirmatn ships beside this file (SIL OFL 1.1, OFL.txt).
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        font-weight: 100 900;
+        font-display: block;
+        src: url("Vazirmatn[wght].woff2") format("woff2");
+      }
+      :root {
+        --ground: #2b2a33;
+        --ink: #fbf7f2;
+        --accent: #9b8ff5;
+        --accent-2: #f28bb4;
+        --spark: #ffb86b;
+        --muted: #b9b4bf;
+        --font-display: "Vazirmatn", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+        direction: rtl;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+      }
+      .mark {
+        width: 150px;
+        height: 150px;
+        border-radius: 35px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: grid;
+        place-items: center;
+        box-shadow: 0 26px 70px -26px rgba(155, 143, 245, 0.7);
+      }
+      .mark svg {
+        width: 100px;
+        height: 100px;
+      }
+      h1 {
+        font-size: 104px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--ink);
+        text-align: center;
+        max-width: 1400px;
+      }
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 46px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--ground);
+        font-size: 40px;
+        font-weight: 700;
+        direction: ltr;
+      }
+      .pill .arrow {
+        color: var(--accent);
+        font-weight: 900;
+      }
+      .tagline {
+        font-size: 32px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="mark" id="mark">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M56.2 14.1H34.4A20.3 20.3 0 0 0 14.1 34.4v31.2a20.3 20.3 0 0 0 20.3 20.3h31.2a20.3 20.3 0 0 0 20.3-20.3V43.8" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+          <path d="M69.5 10.2c1.6-4.1 7.2-4.1 8.8 0l2.3 6.1a4.7 4.7 0 0 0 2.8 2.8l6.1 2.3c4.1 1.6 4.1 7.2 0 8.8l-6.1 2.3a4.7 4.7 0 0 0-2.8 2.8l-2.3 6.1c-1.6 4.1-7.2 4.1-8.8 0l-2.3-6.1a4.7 4.7 0 0 0-2.8-2.8l-6.1-2.3c-4.1-1.6-4.1-7.2 0-8.8l6.1-2.3a4.7 4.7 0 0 0 2.8-2.8z" fill="#FFB86B" />
+          <path d="M41.4 37.8c0-2.6 2.8-4.3 5.1-2.9l19.3 12.2a3.4 3.4 0 0 1 0 5.8L46.5 65.1c-2.3 1.4-5.1-.3-5.1-2.9z" fill="#fff" />
+        </svg>
+      </div>
+      <h1 id="title">همین حالا شروع کن</h1>
+      <div class="pill" id="pill"><span class="arrow">←</span><span>esmailsarhadi.mycvresume.ir</span></div>
+      <p class="tagline" id="tagline">رایگان، متن‌باز، و روی ماشین خودت</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+      tl.fromTo("#mark", { opacity: 0, scale: 0.5, rotate: -14 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.7 }, 0.1);
+      tl.fromTo("#title", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6 }, 0.4);
+      tl.fromTo("#pill", { opacity: 0, y: 26, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55 }, 0.85);
+      tl.fromTo("#tagline", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.2);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

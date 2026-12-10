@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>نمای محصول</title>
+    <!--
+      Frameyar «نمای محصول»: a heading, a framed screenshot and three callouts, 7 s, Persian, RTL.
+      Put your screenshot beside this file as `shot.png` (about 1600x900). Move each callout by
+      editing its `--x` / `--y` (percent of the screenshot box). Colours come from :root.
+      Vazirmatn ships beside this file (SIL OFL 1.1, OFL.txt).
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        font-weight: 100 900;
+        font-display: block;
+        src: url("Vazirmatn[wght].woff2") format("woff2");
+      }
+      :root {
+        --ground: #fbf7f2;
+        --ink: #2b2a33;
+        --accent: #7c6cf0;
+        --accent-2: #f28bb4;
+        --spark: #ffb86b;
+        --muted: #77747f;
+        --font-display: "Vazirmatn", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+        direction: rtl;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 84px 120px 70px;
+        display: flex;
+        flex-direction: column;
+      }
+      h1 {
+        font-size: 64px;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+      .sub {
+        font-size: 30px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .stage {
+        position: relative;
+        margin-top: 44px;
+        flex: 1;
+        border-radius: 28px;
+        background: #fff;
+        box-shadow: 0 40px 90px -46px rgba(70, 50, 110, 0.55);
+        overflow: hidden;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .callout {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-direction: row-reverse;
+      }
+      .pin {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: 26px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 0 10px rgba(124, 108, 240, 0.22);
+        flex: none;
+      }
+      .callout p {
+        background: var(--ink);
+        color: #fff;
+        font-size: 26px;
+        font-weight: 600;
+        padding: 14px 24px;
+        border-radius: 16px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="7"
+      data-width="1920"
+      data-height="1080"
+    >
+      <h1 id="title">همه‌چیز در یک نما</h1>
+      <div class="sub" id="sub">سه جایی که باید بشناسی</div>
+
+      <div class="stage" id="stage">
+        <!-- Replace shot.png with your own screenshot. Until then the frame shows a soft placeholder. -->
+        <img class="shot" id="shot" src="shot.png" alt="" onerror="this.style.display = 'none'" />
+        <div class="callout" id="c1" style="--x: 8%; --y: 14%">
+          <div class="pin">۱</div>
+          <p>پنل کامپوزیشن‌ها</p>
+        </div>
+        <div class="callout" id="c2" style="--x: 58%; --y: 22%">
+          <div class="pin">۲</div>
+          <p>پیش‌نمایش زنده</p>
+        </div>
+        <div class="callout" id="c3" style="--x: 24%; --y: 66%">
+          <div class="pin">۳</div>
+          <p>تایم‌لاین و کلیپ‌ها</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+      tl.fromTo("#title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55 }, 0.1);
+      tl.fromTo("#sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5 }, 0.25);
+      tl.fromTo("#stage", { opacity: 0, y: 50, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7 }, 0.35);
+      ["#c1", "#c2", "#c3"].forEach((id, i) => {
+        tl.fromTo(id, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 1.1 + i * 0.45);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

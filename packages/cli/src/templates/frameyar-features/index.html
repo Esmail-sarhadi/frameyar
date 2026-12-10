@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>ویژگی‌ها</title>
+    <!--
+      Frameyar «ویژگی‌ها»: three features, each a title and one line, 8 s, Persian, right to left.
+      Edit the three <li> blocks to change the copy. Colours and type come from :root.
+      Vazirmatn ships beside this file (SIL OFL 1.1, OFL.txt).
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        font-weight: 100 900;
+        font-display: block;
+        src: url("Vazirmatn[wght].woff2") format("woff2");
+      }
+      :root {
+        --ground: #fbf7f2;
+        --ink: #2b2a33;
+        --accent: #7c6cf0;
+        --accent-2: #f28bb4;
+        --spark: #ffb86b;
+        --muted: #77747f;
+        --card: #ffffff;
+        --font-display: "Vazirmatn", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+        direction: rtl;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 110px 140px;
+        display: flex;
+        flex-direction: column;
+      }
+      .eyebrow {
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        font-size: 92px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--ink);
+        margin-top: 10px;
+      }
+      .grid {
+        margin-top: 70px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 34px;
+        flex: 1;
+        align-content: start;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 32px;
+        padding: 44px 40px 40px;
+        box-shadow: 0 26px 60px -34px rgba(70, 50, 110, 0.45);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-height: 400px;
+      }
+      .badge {
+        width: 76px;
+        height: 76px;
+        border-radius: 24px;
+        display: grid;
+        place-items: center;
+        font-size: 34px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .card h2 {
+        font-size: 44px;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+      .card p {
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .bar {
+        margin-top: auto;
+        height: 8px;
+        border-radius: 4px;
+        width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="8"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="eyebrow" id="eyebrow">چرا فریم‌یار</div>
+      <h1 id="title">سه چیزی که کارت را سریع‌تر می‌کند</h1>
+
+      <div class="grid">
+        <div class="card" id="card-1">
+          <div class="badge" style="background: linear-gradient(135deg, #7c6cf0, #b06ce0)">۱</div>
+          <h2>فارسی، از پایه</h2>
+          <p>راست‌به‌چپ، با فونت وزیرمتن داخل خود برنامه. حروف و اعداد فارسی درست می‌نشینند.</p>
+          <div class="bar" id="bar-1" style="background: linear-gradient(90deg, #7c6cf0, #b06ce0)"></div>
+        </div>
+        <div class="card" id="card-2">
+          <div class="badge" style="background: linear-gradient(135deg, #b06ce0, #f28bb4)">۲</div>
+          <h2>روی ماشین خودت</h2>
+          <p>نه ورود، نه اعتبار، نه فرستادن داده به جایی. رندر روی همین ماشین، با کروم و FFmpeg، انجام می‌شود.</p>
+          <div class="bar" id="bar-2" style="background: linear-gradient(90deg, #b06ce0, #f28bb4)"></div>
+        </div>
+        <div class="card" id="card-3">
+          <div class="badge" style="background: linear-gradient(135deg, #f28bb4, #ffb86b)">۳</div>
+          <h2>با ایجنت خودت</h2>
+          <p>پرامپت را کپی کن و در همان ابزاری که هر روز با آن کد می‌زنی بچسبان.</p>
+          <div class="bar" id="bar-3" style="background: linear-gradient(90deg, #f28bb4, #ffb86b)"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+      tl.fromTo("#eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 0.1);
+      tl.fromTo("#title", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+      [1, 2, 3].forEach((n, i) => {
+        const at = 0.65 + i * 0.3;
+        tl.fromTo(`#card-${n}`, { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6 }, at);
+        tl.fromTo(`#bar-${n}`, { width: 0 }, { width: "100%", duration: 0.7, ease: "power2.inOut" }, at + 0.25);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

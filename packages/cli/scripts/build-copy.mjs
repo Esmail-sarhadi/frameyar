@@ -139,6 +139,16 @@ async function main() {
   for (const tmpl of ["blank", "from-file", "_shared"]) {
     copyDir(join(CLI_ROOT, "src", "templates", tmpl), join(DIST, "templates", tmpl));
   }
+  // Every Frameyar template ships inside the CLI, so `init --example frameyar-…` works offline.
+  for (const entry of readdirSync(join(CLI_ROOT, "src", "templates"))) {
+    if (!entry.startsWith("frameyar-")) continue;
+    copyDir(join(CLI_ROOT, "src", "templates", entry), join(DIST, "templates", entry));
+  }
+  // Every Frameyar template ships inside the CLI, so `init --example frameyar-…` works offline.
+  for (const entry of readdirSync(join(CLI_ROOT, "src", "templates"))) {
+    if (!entry.startsWith("frameyar-")) continue;
+    copyDir(join(CLI_ROOT, "src", "templates", entry), join(DIST, "templates", entry));
+  }
 
   // Bundle warm-grain from the repo registry so the built CLI can scaffold it
   // offline and CI smoke tests pick up PR-branch changes before merge to main.
