@@ -766,6 +766,10 @@ export const en = {
   "track.show": "Show track",
   "track.mute": "Mute",
   "track.unmute": "Unmute",
+  "vars.emptyState": "No variables declared. Variables make parts of this composition dynamic. Declare them here (or in {data}), read them with {get}, and pass values at render time with {flag}.",
+  "dock.closeTab": "Close {title}",
+  "editor.foldLine": "Fold line",
+  "editor.unfoldLine": "Unfold line",
 } as const;
 
 export type MessageKey = keyof typeof en;

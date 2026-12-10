@@ -17,6 +17,7 @@ import {
 } from "@phosphor-icons/react";
 import type { IDockviewPanelHeaderProps } from "dockview-react";
 import { isPanelId, type PanelId } from "./panelRegistry";
+import { useT } from "../../i18n";
 
 const TAB_ICONS: Record<PanelId, Icon> = {
   preview: Monitor,
@@ -38,6 +39,7 @@ const TAB_ICONS: Record<PanelId, Icon> = {
  * dockview's own tab class, so they swap in the frame the tab changes rather than a render later.
  */
 export function DockTab({ api }: IDockviewPanelHeaderProps) {
+  const t = useT();
   const subscribe = useCallback(
     (onChange: () => void) => {
       const subscription = api.onDidTitleChange(onChange);
@@ -55,7 +57,7 @@ export function DockTab({ api }: IDockviewPanelHeaderProps) {
       <div
         role="button"
         tabIndex={-1}
-        aria-label={`Close ${title}`}
+        aria-label={t("dock.closeTab", { title })}
         className="hf-dock-tab-close"
         onPointerDown={(event) => event.stopPropagation()}
         onClick={(event) => {

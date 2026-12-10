@@ -243,14 +243,30 @@ function HandoffFooter({
   );
 }
 
-const EMPTY_STATE = (
-  <p className="text-[10px] leading-relaxed text-neutral-500">
-    No variables declared. Variables make parts of this composition dynamic. Declare them here (or
-    in <code className="font-mono">data-composition-variables</code>), read them with{" "}
-    <code className="font-mono">getVariables()</code>, and pass values at render time with{" "}
-    <code className="font-mono">--variables</code>.
-  </p>
-);
+/**
+ * One sentence with three identifiers in it. It is translated whole, with placeholders, so each
+ * language can put the identifiers where its word order wants them.
+ */
+function emptyState(t: ReturnType<typeof useT>) {
+  const code = (text: string, key: string) => (
+    <code key={key} className="font-mono">
+      {text}
+    </code>
+  );
+  const parts = t("vars.emptyState", { data: "\u0001data\u0001", get: "\u0001get\u0001", flag: "\u0001flag\u0001" })
+    .split("\u0001")
+    .filter((part) => part.length > 0);
+  const fillers = [code("data-composition-variables", "data"), code("getVariables()", "get"), code("--variables", "flag")];
+  return (
+    <p className="text-[10px] leading-relaxed text-neutral-500">
+      {parts.map((part, i) =>
+        part === "data" || part === "get" || part === "flag"
+          ? fillers[["data", "get", "flag"].indexOf(part)]
+          : part,
+      )}
+    </p>
+  );
+}
 
 // Panel orchestrator — JSX conditionals per section, same shape as StudioRightPanels.
 // fallow-ignore-next-line complexity
@@ -507,7 +523,7 @@ export const VariablesPanel = memo(function VariablesPanel({
           />
         )}
         <ValidationStrip issues={issues} />
-        {declarations.length === 0 && !addOpen && EMPTY_STATE}
+        {declarations.length === 0 && !addOpen && emptyState(t)}
         {/* fallow-ignore-next-line complexity */}
         {declarations.map((decl) => (
           <VariableRow

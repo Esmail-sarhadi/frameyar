@@ -767,4 +767,8 @@ export const fa: Record<MessageKey, string> = {
   "track.show": "نمایش ترک",
   "track.mute": "بی‌صدا کردن",
   "track.unmute": "روشن کردن صدا",
+  "vars.emptyState": "هنوز متغیری تعریف نشده. متغیرها بخش‌هایی از این کامپوزیشن را پویا می‌کنند. آن‌ها را همین‌جا تعریف کن (یا در {data})، با {get} بخوان، و هنگام رندر با {flag} مقدار بده.",
+  "dock.closeTab": "بستن {title}",
+  "editor.foldLine": "جمع کردن خط",
+  "editor.unfoldLine": "باز کردن خط",
 };
