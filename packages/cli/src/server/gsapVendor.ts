@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GSAP_CDN_VERSION, gsapCdnDist } from "@hyperframes/core/gsap-cdn";
 import { readBundleFile } from "./readBundleFile.js";
+import { bundleRoot } from "../utils/bundleRoot.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -26,9 +27,9 @@ function installedGsapDist(): string | null {
 export function resolveGsapVendorDir(): string | null {
   const vendored = join("vendor", "npm", `gsap@${GSAP_CDN_VERSION}`, "dist");
   const candidates = [
-    resolve(__dirname, vendored),
+    resolve(bundleRoot(), vendored),
     // Running from source: the built CLI next door, then core's installed gsap.
-    resolve(__dirname, "..", "..", "dist", vendored),
+    resolve(bundleRoot(), "..", "..", "dist", vendored),
     installedGsapDist(),
   ];
   for (const dir of candidates) {

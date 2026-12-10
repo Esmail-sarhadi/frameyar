@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { terminalText } from "@hyperframes/core/terminal-text";
 import { getCachedGpuEncoder } from "@hyperframes/engine";
 import {
@@ -66,12 +69,22 @@ export async function detectH264EncoderModeForRender(
 // `configuredMustExist`: the CLI surfaces an install hint when a binary is
 // missing, so an env override pointing at a nonexistent file reports as
 // not-found instead of being handed to spawn.
+/** In a compiled app, a binary dropped beside the exe is as good as one on PATH. */
+function besideExe(name: string): string | undefined {
+  const moduleDir = dirname(fileURLToPath(import.meta.url));
+  const parts = moduleDir.split(/[\\/]+/).filter(Boolean);
+  const compiled = parts.length >= 2 && parts[parts.length - 1] === "root" && parts[parts.length - 2] === "~BUN";
+  if (!compiled) return undefined;
+  const path = join(dirname(process.execPath), name);
+  return existsSync(path) ? path : undefined;
+}
+
 export function findFFmpeg(): string | undefined {
-  return findFfBinary("ffmpeg", { configuredMustExist: true });
+  return findFfBinary("ffmpeg", { configuredMustExist: true }) ?? besideExe("ffmpeg.exe");
 }
 
 export function findFFprobe(): string | undefined {
-  return findFfBinary("ffprobe", { configuredMustExist: true });
+  return findFfBinary("ffprobe", { configuredMustExist: true }) ?? besideExe("ffprobe.exe");
 }
 
 export const FIRST_LAUNCH_TIMEOUT_MS = 60_000;

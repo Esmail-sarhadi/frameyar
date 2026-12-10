@@ -82,7 +82,12 @@ interface Pending {
 /** The worker beside this module: the built .js in dist (studio-server's and the CLI's). From source, Bun runs the
  * .ts itself; Node needs the .mjs start, which loads it through tsx (its relative .js imports name .ts files). */
 function workerEntry(): URL {
-  const here = dirname(fileURLToPath(import.meta.url));
+  const moduleDir = dirname(fileURLToPath(import.meta.url));
+  // In a compiled exe every module reports a virtual `~BUN/root` folder. The worker's .js sits
+  // beside the exe, the same place the renderSetupWorker is read from.
+  const parts = moduleDir.split(/[\\/]+/).filter(Boolean);
+  const compiled = parts.length >= 2 && parts[parts.length - 1] === "root" && parts[parts.length - 2] === "~BUN";
+  const here = compiled ? dirname(process.execPath) : moduleDir;
   const built = join(here, "subCompositionWorker.js");
   if (existsSync(built)) return pathToFileURL(built);
   const source = process.versions.bun ? "subCompositionWorker.ts" : "subCompositionWorker.dev.mjs";

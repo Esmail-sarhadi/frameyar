@@ -1,9 +1,11 @@
 import { spawn, type ChildProcess, type SpawnOptions } from "node:child_process";
 import { StringDecoder } from "node:string_decoder";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join } from "node:path";
 import { killWithThisProcess } from "./childReaper.js";
 import { terminateProcessTree, windowsImageOf } from "./processTree.js";
 import { renderSetupFailureFrom, renderSetupResultFrom } from "../renderSetupWorkerLifecycle.js";
+import { bundleRoot, isCompiledExecutable } from "../utils/bundleRoot.js";
 
 export interface CancellableProcessResult {
   stdout: string;
@@ -217,18 +219,25 @@ export async function runRenderSetupWorker<T>(
   { execArgv: nodeFlags = [], ...options }: CancellableProcessOptions & { execArgv?: string[] },
 ): Promise<T> {
   const sourceMode = import.meta.url.endsWith(".ts");
-  const workerUrl = new URL(
-    sourceMode ? "../renderSetupWorker.ts" : "./renderSetupWorker.js",
-    import.meta.url,
-  );
+  // In a compiled executable import.meta.url is the exe's own archive, and the worker sits in the
+  // data folder beside the exe; pathToFileURL keeps spaces and brackets in that path intact.
+  const workerUrl = sourceMode
+    ? new URL("../renderSetupWorker.ts", import.meta.url)
+    : pathToFileURL(join(bundleRoot(), "renderSetupWorker.js"));
   const execArgv = [
     ...nodeFlags,
     ...(sourceMode && !process.versions.bun ? ["--import", tsxLoaderFromCliInstall()] : []),
   ];
+  // The worker is a plain script: Node runs it. In a compiled executable process.execPath is the
+  // exe itself, which would read that argument as a CLI command, so the app folder ships node.exe
+  // and the worker is started with it.
+  const workerRuntime = isCompiledExecutable(dirname(fileURLToPath(import.meta.url)))
+    ? join(bundleRoot(), "node.exe")
+    : process.execPath;
   let result: CancellableProcessResult;
   try {
     result = await runCancellableProcess(
-      process.execPath,
+      workerRuntime,
       [...execArgv, fileURLToPath(workerUrl), mode],
       {
         ...options,

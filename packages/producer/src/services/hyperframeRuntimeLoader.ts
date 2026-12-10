@@ -3,7 +3,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const PRODUCER_DIR = dirname(fileURLToPath(import.meta.url));
+const moduleDir = dirname(fileURLToPath(import.meta.url));
+// A compiled exe reports a virtual `~BUN/root` module folder. Its data (manifest, runtime,
+// worker scripts) is beside the exe, so that is the directory to read from.
+const parts = moduleDir.split(/[\\/]+/).filter(Boolean);
+const compiled = parts.length >= 2 && parts[parts.length - 1] === "root" && parts[parts.length - 2] === "~BUN";
+const PRODUCER_DIR = compiled ? dirname(process.execPath) : moduleDir;
 const SIBLING_MANIFEST_PATH = resolve(PRODUCER_DIR, "hyperframe.manifest.json");
 const MODULE_RELATIVE_MANIFEST_PATH = resolve(
   PRODUCER_DIR,

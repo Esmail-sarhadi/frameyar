@@ -79,6 +79,10 @@ var __dirname = __hf_dirname(__filename);`,
     "@hyperframes/gcp-cloud-run/terraform",
   ],
   noExternal: [
+    // The subcomposition worker is a worker thread inside the compiled exe, where bare imports
+    // resolve against the exe's virtual module folder rather than the app folder on disk.
+    // acorn is pure JavaScript, so inline it instead of asking that worker to find node_modules.
+    "acorn",
     "@hyperframes/share",
     "@hyperframes/core",
     "@hyperframes/parsers",

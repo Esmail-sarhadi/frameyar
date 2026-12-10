@@ -123,6 +123,7 @@ import {
   type ResolvedBrowserGpuMode,
 } from "../browser/gpuPolicy.js";
 import { loadSharpInBackground } from "../utils/optionalPackages.js";
+import { bundleRoot } from "../utils/bundleRoot.js";
 
 export { originForListeningAddress } from "@hyperframes/studio-server";
 
@@ -174,12 +175,12 @@ export interface StudioBundleResolution {
 }
 
 export function resolveStudioBundle(): StudioBundleResolution {
-  const builtPath = resolve(__dirname, "studio");
+  const builtPath = resolve(bundleRoot(), "studio");
   const builtIndex = resolve(builtPath, "index.html");
   if (existsSync(builtIndex)) {
     return { dir: builtPath, indexPath: builtIndex, available: true, checkedPaths: [builtIndex] };
   }
-  const devPath = resolve(__dirname, "..", "..", "..", "studio", "dist");
+  const devPath = resolve(bundleRoot(), "..", "studio", "dist");
   const devIndex = resolve(devPath, "index.html");
   if (existsSync(devIndex)) {
     return {
@@ -198,9 +199,9 @@ export function resolveStudioBundle(): StudioBundleResolution {
 }
 
 function resolveRuntimePath(): string {
-  const builtPath = resolve(__dirname, "hyperframe-runtime.js");
+  const builtPath = resolve(bundleRoot(), "hyperframe-runtime.js");
   if (existsSync(builtPath)) return builtPath;
-  const iifePath = resolve(__dirname, "hyperframe.runtime.iife.js");
+  const iifePath = resolve(bundleRoot(), "hyperframe.runtime.iife.js");
   if (existsSync(iifePath)) return iifePath;
   const devPath = resolve(
     __dirname,

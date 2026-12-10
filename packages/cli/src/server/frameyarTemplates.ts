@@ -1,20 +1,19 @@
 import type { Hono } from "hono";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, resolve } from "node:path";
 import { readBundleFile } from "./readBundleFile.js";
-
-const here = dirname(fileURLToPath(import.meta.url));
+import { bundleRoot } from "../utils/bundleRoot.js";
 
 /**
  * The templates folder of this CLI. Built, it is `dist/templates` beside the server
  * bundle (`dist/server`); from source it is `src/templates` one level up.
  */
 export function bundledTemplatesDir(): string {
-  for (const dir of [resolve(here, "templates"), resolve(here, "..", "templates")]) {
+  const root = bundleRoot();
+  for (const dir of [resolve(root, "templates"), resolve(root, "..", "templates")]) {
     if (existsSync(dir)) return dir;
   }
-  return resolve(here, "templates");
+  return resolve(root, "templates");
 }
 
 /** Template ids are folder names under templates/: lowercase words and dashes only. */
