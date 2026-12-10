@@ -195,7 +195,7 @@ export function FxCarveModule({
       <div className="hf-fx-node-head flex min-h-7 items-center gap-1 px-1.5">
         <button
           type="button"
-          className={`hf-fx-node-name min-w-0 flex-1 truncate text-left text-[13px] uppercase hover:opacity-80 ${FX_FAMILY_TYPE.smart}`}
+          className={`hf-fx-node-name min-w-0 flex-1 truncate text-start text-[13px] uppercase hover:opacity-80 ${FX_FAMILY_TYPE.smart}`}
           // Tracking goes here rather than in a class: the smart family already
           // sets `tracking-normal`, and two Tailwind tracking utilities on one
           // element resolve by stylesheet order, not by the order written.

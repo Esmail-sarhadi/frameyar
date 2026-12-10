@@ -423,7 +423,7 @@ function FormatExportButton({
         // (AE3), which is exactly what it used to do.
         className="w-full"
       >
-        {isRendering ? t("ui.rendering") : "Export"}
+        {isRendering ? t("ui.rendering") : t("header.export")}
       </Button>
       <RenderDurationNote durationMs={lastRenderDurationMs} isRendering={isRendering} />
     </div>

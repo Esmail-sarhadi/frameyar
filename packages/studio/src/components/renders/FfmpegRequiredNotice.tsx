@@ -93,7 +93,7 @@ export const FfmpegRequiredNotice = memo(function FfmpegRequiredNotice({
             onClick={() => void copy(status.command ?? "")}
             className={`h-6 w-14 shrink-0 rounded-xs border border-amber-500/30 text-[10px] font-medium text-warning-ink transition-colors hover:bg-amber-500/20 active:scale-[0.98] ${FOCUS_RING}`}
           >
-            {copied ? t("ui.copied") : "Copy"}
+            {copied ? t("ui.copied") : t("components.copy")}
           </button>
         </div>
       ) : (
@@ -111,7 +111,7 @@ export const FfmpegRequiredNotice = memo(function FfmpegRequiredNotice({
           disabled={checking}
           className={`rounded-xs py-0.5 text-[10px] font-medium text-warning-ink underline-offset-2 transition-colors hover:underline disabled:opacity-50 ${FOCUS_RING}`}
         >
-          {checking ? t("ui.checking") : "Recheck"}
+          {checking ? t("ui.checking") : t("ui.recheck")}
         </button>
         <a
           href={DOWNLOAD_URL}

@@ -56,7 +56,7 @@ export function Select({
         aria-label={label}
         className={cn(
           fieldBase,
-          "w-full cursor-pointer justify-between text-left",
+          "w-full cursor-pointer justify-between text-start",
           "data-[popup-open]:border-border-strong",
           className,
         )}

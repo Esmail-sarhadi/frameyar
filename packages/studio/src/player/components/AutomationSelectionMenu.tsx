@@ -33,7 +33,7 @@ export const AutomationSelectionMenu = memo(function AutomationSelectionMenu({
   const t = useT();
   const menuRef = useContextMenuDismiss(onClose);
   const row =
-    "block w-full px-2 py-1 text-left text-[11px] text-panel-text-1 hover:bg-panel-hover disabled:opacity-40";
+    "block w-full px-2 py-1 text-start text-[11px] text-panel-text-1 hover:bg-panel-hover disabled:opacity-40";
   const { left, top } = placeMenu(pointAnchor(x, y), {
     width: 140,
     height: AUTOMATION_SHAPES.length * 24 + 32,

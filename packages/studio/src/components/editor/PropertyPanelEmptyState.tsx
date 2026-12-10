@@ -145,7 +145,7 @@ function FlatEmptyState() {
               type="button"
               data-desktop-option={item.id}
               onClick={() => openDesktopCard(item.scene, "empty_inspector")}
-              className="flex w-full items-center justify-between rounded-lg border border-panel-border bg-panel-bg px-3 py-2 text-left transition-colors hover:border-panel-border-input hover:bg-panel-hover"
+              className="flex w-full items-center justify-between rounded-lg border border-panel-border bg-panel-bg px-3 py-2 text-start transition-colors hover:border-panel-border-input hover:bg-panel-hover"
             >
               <span className="flex items-center gap-2 text-[11px] text-panel-text-2">
                 <DesktopOptionIcon id={item.id} className={item.iconClass} />

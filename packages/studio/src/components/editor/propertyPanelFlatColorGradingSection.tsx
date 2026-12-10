@@ -234,7 +234,7 @@ export function FlatColorGradingSection({
                   onCommit: onCommitColorGrading,
                   onTrack: (name) => track("button", `Apply ${name}`),
                 })}
-                className={`min-w-0 overflow-hidden border text-left text-[10px] transition-colors ${
+                className={`min-w-0 overflow-hidden border text-start text-[10px] transition-colors ${
                   selected
                     ? "border-panel-accent bg-panel-accent/10 text-panel-text-0"
                     : "border-panel-hairline bg-panel-bg-soft text-panel-text-3 hover:border-panel-border-input hover:text-panel-text-1"
@@ -373,7 +373,7 @@ export function FlatColorGradingSection({
           type="button"
           data-flat-grade-lut-toggle="true"
           onClick={() => setLutOpen((v) => !v)}
-          className="flex min-h-[30px] w-full items-center justify-between text-left"
+          className="flex min-h-[30px] w-full items-center justify-between text-start"
         >
           <span className="text-[11px] text-panel-text-2">{t("components.custom-lut")}</span>
           <svg

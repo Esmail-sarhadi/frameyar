@@ -319,7 +319,7 @@ export function Section({
             type="button"
             onClick={() => setCollapsed((v) => !v)}
             aria-expanded={!collapsed}
-            className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+            className="flex min-w-0 flex-1 items-center justify-between gap-2 text-start"
           >
             <h3 className="text-[12px] font-semibold text-panel-text-1">{title}</h3>
             {collapseIcon}

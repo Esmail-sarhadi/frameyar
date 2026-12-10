@@ -693,4 +693,9 @@ export const fa: Record<MessageKey, string> = {
   "ui.describe-your-video-to-start-creating": "برای شروع ساخت، ویدیویت را توصیف کن",
   "ui.open-effects": "باز کردن افکت‌ها",
   "ui.select-group": "انتخاب گروه",
+  "ui.copy-folder-path": "کپی مسیر پوشه",
+  "ui.working": "در حال انجام",
+  "ui.bind": "پیوند دادن",
+  "ui.recheck": "بررسی دوباره",
+  "ui.lint": "بررسی",
 };

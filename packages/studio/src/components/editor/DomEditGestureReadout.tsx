@@ -35,7 +35,7 @@ function renderFields(label: HTMLDivElement, text: string): void {
     key.className = "text-text-4";
     key.textContent = name;
     const figure = document.createElement("span");
-    figure.className = "min-w-[4ch] text-right font-medium";
+    figure.className = "min-w-[4ch] text-end font-medium";
     figure.textContent = value.join(" ");
     cells.append(key, figure);
     if (index === 0) return [cells];

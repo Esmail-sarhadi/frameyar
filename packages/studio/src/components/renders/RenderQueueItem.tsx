@@ -141,7 +141,7 @@ export const RenderQueueItem = memo(function RenderQueueItem({
               {/* The tooltip explains the control whether or not it is
                   reachable; `disabled:` on the shared Button keeps pointer
                   events alive precisely so a disabled one can still say why. */}
-              <Tooltip label={isComplete ? "Download" : t("ui.available-when-the-render-finishes")}>
+              <Tooltip label={isComplete ? t("components.download") : t("ui.available-when-the-render-finishes")}>
                 <IconButton
                   size="sm"
                   onClick={handleDownload}

@@ -415,7 +415,7 @@ function BranchItem({
                 <button
                   type="button"
                   aria-pressed={isSelected}
-                  className={`flex-1 text-left truncate transition-colors hover:text-neutral-200 ${
+                  className={`flex-1 text-start truncate transition-colors hover:text-neutral-200 ${
                     isSelected ? "text-text-0" : "text-neutral-400"
                   }`}
                   onClick={() => onSelectBranchSlide(seq.id, scene.id)}

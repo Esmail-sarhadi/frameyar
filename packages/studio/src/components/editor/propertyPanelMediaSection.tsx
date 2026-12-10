@@ -158,7 +158,7 @@ export function MediaSection({
                 className="flex h-6 items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-950 px-2 text-[10px] font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
               >
                 {copied ? <Check size={11} /> : <ClipboardList size={11} />}
-                <span>{copied ? t("ui.copied") : "Copy"}</span>
+                <span>{copied ? t("ui.copied") : t("components.copy")}</span>
               </button>
             </div>
             <div
@@ -194,7 +194,7 @@ export function MediaSection({
                 }
               >
                 <Scissors size={13} />
-                <span>{removeBusy ? "Working" : t("ui.remove-bg")}</span>
+                <span>{removeBusy ? t("ui.working") : t("ui.remove-bg")}</span>
               </button>
             </div>
 

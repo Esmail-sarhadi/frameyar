@@ -492,7 +492,7 @@ export function TextSection({
                 key={field.key}
                 type="button"
                 onClick={() => setActiveTextFieldKey(field.key)}
-                className={`min-w-0 w-full rounded-xl border px-3 py-2 text-left transition-colors ${
+                className={`min-w-0 w-full rounded-xl border px-3 py-2 text-start transition-colors ${
                   active
                     ? "border-studio-accent/50 bg-studio-accent/10"
                     : "border-neutral-800 bg-neutral-900/80 hover:border-neutral-700 hover:bg-neutral-900"

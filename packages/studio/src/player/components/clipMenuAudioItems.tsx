@@ -19,7 +19,7 @@ import { previewFrameOpaque, readPreviewDocumentCopy } from "../lib/previewChann
 import { useT } from "../../i18n";
 
 const ITEM_CLASS =
-  "w-full flex items-center justify-between px-3 py-1.5 text-xs text-left outline-hidden text-neutral-300 hover:bg-neutral-800 focus-visible:bg-neutral-800 cursor-pointer";
+  "w-full flex items-center justify-between px-3 py-1.5 text-xs text-start outline-hidden text-neutral-300 hover:bg-neutral-800 focus-visible:bg-neutral-800 cursor-pointer";
 
 const DUCK_TOAST: Record<DuckOutcome, string> = {
   ducked: "Ducks under the voice. Normalize the voice first for the most even result.",

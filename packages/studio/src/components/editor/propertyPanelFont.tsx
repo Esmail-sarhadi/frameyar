@@ -503,7 +503,7 @@ export function FontFamilyField({
               type="button"
               data-font-option-index={index}
               onClick={() => commitFamily(option)}
-              className={`flex w-full min-w-0 items-center justify-between gap-3 rounded-lg px-2 py-2 text-left text-[11px] transition-colors ${
+              className={`flex w-full min-w-0 items-center justify-between gap-3 rounded-lg px-2 py-2 text-start text-[11px] transition-colors ${
                 index === activeIndex
                   ? "bg-neutral-800 text-neutral-50"
                   : option.family === currentFamily
@@ -570,7 +570,7 @@ export function FontFamilyField({
         type="button"
         disabled={disabled}
         onClick={() => setOpen((next) => !next)}
-        className={`${FIELD} flex h-10 items-center justify-between gap-3 text-left hover:border-neutral-700 disabled:cursor-not-allowed`}
+        className={`${FIELD} flex h-10 items-center justify-between gap-3 text-start hover:border-neutral-700 disabled:cursor-not-allowed`}
       >
         <span
           className="min-w-0 flex-1 truncate text-[11px] font-medium text-neutral-100"

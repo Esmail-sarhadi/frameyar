@@ -165,7 +165,7 @@ export function FlatEffectsSection({
                   track("button", `Use ${preset.label} palette`);
                   onCommitColorGrading({ ...grading, palette: [...preset.colors] });
                 }}
-                className={`min-w-0 border p-1 text-left ${
+                className={`min-w-0 border p-1 text-start ${
                   selected
                     ? "border-panel-accent bg-panel-accent/10"
                     : "border-panel-hairline hover:border-panel-border-input"
@@ -271,7 +271,7 @@ export function FlatEffectsSection({
                 data-flat-effect-active={effect.key}
                 aria-pressed={selected}
                 onClick={() => setSelectedKey(effect.key)}
-                className={`flex min-h-[30px] w-full items-center justify-between border px-2 text-left text-[10px] transition-colors ${
+                className={`flex min-h-[30px] w-full items-center justify-between border px-2 text-start text-[10px] transition-colors ${
                   selected
                     ? "border-panel-accent bg-panel-accent/10 text-panel-text-0"
                     : "border-panel-hairline bg-panel-bg-soft text-panel-text-3 hover:border-panel-border-input hover:text-panel-text-1"
@@ -407,7 +407,7 @@ export function FlatEffectsSection({
                         onCommit: onCommitColorGrading,
                         onTrack: (name) => track("button", `Apply ${name}`),
                       })}
-                      className={`min-w-0 overflow-hidden border text-left text-[10px] transition-colors ${
+                      className={`min-w-0 overflow-hidden border text-start text-[10px] transition-colors ${
                         selected
                           ? "border-panel-accent bg-panel-accent/10 text-panel-text-0"
                           : "border-panel-hairline bg-panel-bg-soft text-panel-text-3 hover:border-panel-border-input hover:text-panel-text-1"
@@ -464,7 +464,7 @@ export function FlatEffectsSection({
                           applyEffect(effect);
                         }
                       }}
-                      className={`min-w-0 overflow-hidden border text-left text-[10px] transition-colors ${
+                      className={`min-w-0 overflow-hidden border text-start text-[10px] transition-colors ${
                         active
                           ? "border-panel-accent bg-panel-accent/10 text-panel-text-1"
                           : "border-panel-hairline bg-panel-bg-soft text-panel-text-3 hover:border-panel-border-input hover:text-panel-text-1"

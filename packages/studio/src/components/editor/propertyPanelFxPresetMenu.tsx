@@ -111,7 +111,7 @@ export function FxPresetMenu({
               key={preset.id}
               type="button"
               // `pr-8` so a long complaint does not run under the wave.
-              className="hf-fx-preset-item block w-full rounded-[3px] bg-panel-surface py-1 pl-1.5 pr-8 text-left text-panel-text-1 hover:text-panel-text-0"
+              className="hf-fx-preset-item block w-full rounded-[3px] bg-panel-surface py-1 pl-1.5 pr-8 text-start text-panel-text-1 hover:text-panel-text-0"
               // The description says what it does; the count is doing real work
               // — it tells the author a preset IS a chain they can open and
               // edit, rather than an opaque setting they cannot follow.

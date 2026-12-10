@@ -142,7 +142,7 @@ export function AudioGainDialog({
         aria-label={`${ROWS.find((row) => row.mode === rowMode)?.label ?? ""} dB`}
         value={values[rowMode]}
         disabled={mode !== rowMode}
-        className="w-16 rounded border border-neutral-700 bg-neutral-950 px-1 text-right disabled:opacity-50"
+        className="w-16 rounded border border-neutral-700 bg-neutral-950 px-1 text-end disabled:opacity-50"
         onChange={(event) =>
           setValues((prev) => ({ ...prev, [rowMode]: Number(event.target.value) || 0 }))
         }

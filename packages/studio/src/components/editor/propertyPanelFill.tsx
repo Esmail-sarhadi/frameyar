@@ -390,9 +390,9 @@ export function GradientField({
 
       {(parsed.kind === "linear" || parsed.kind === "conic") && (
         <div className="grid gap-1.5">
-          <span className={LABEL}>{parsed.kind === "linear" ? "Angle" : t("ui.start-angle")}</span>
+          <span className={LABEL}>{parsed.kind === "linear" ? t("components.angle") : t("ui.start-angle")}</span>
           <SliderControl
-            trackName={parsed.kind === "linear" ? "Angle" : t("ui.start-angle")}
+            trackName={parsed.kind === "linear" ? t("components.angle") : t("ui.start-angle")}
             value={parsed.angle}
             min={0}
             max={360}

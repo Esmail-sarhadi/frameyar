@@ -70,7 +70,7 @@ export function FlatOverlaysSection({
             setAdding(overlay.name);
             void onAddOverlay(overlay.name).finally(() => setAdding(null));
           }}
-          className="group min-w-0 overflow-hidden border border-panel-hairline bg-panel-bg-soft text-left transition-colors hover:border-panel-border-input hover:bg-panel-bg disabled:cursor-wait disabled:opacity-50"
+          className="group min-w-0 overflow-hidden border border-panel-hairline bg-panel-bg-soft text-start transition-colors hover:border-panel-border-input hover:bg-panel-bg disabled:cursor-wait disabled:opacity-50"
         >
           <span className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-black/20">
             {previewing === overlay.name && overlay.preview?.video ? (

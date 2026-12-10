@@ -43,7 +43,7 @@ export function ShareAudience({
           type="button"
           aria-label={t("components.who-can-access")}
           disabled={model.busy || snapshot.share.state === "unavailable"}
-          className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left text-step-13 hover:bg-hover disabled:opacity-40"
+          className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-start text-step-13 hover:bg-hover disabled:opacity-40"
         >
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-press text-text-2">
             <Icon size={16} aria-hidden="true" />

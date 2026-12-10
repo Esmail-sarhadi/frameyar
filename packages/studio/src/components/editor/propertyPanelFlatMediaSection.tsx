@@ -178,7 +178,7 @@ export function FlatMediaSection({
           className="flex shrink-0 items-center gap-1 text-[10px] text-panel-text-3 hover:text-panel-text-1"
         >
           {copied ? <Check size={11} /> : <ClipboardList size={11} />}
-          {copied ? t("ui.copied") : "Copy"}
+          {copied ? t("ui.copied") : t("components.copy")}
         </button>
       </div>
       {isVisualMedia && (
@@ -202,7 +202,7 @@ export function FlatMediaSection({
                   : t("ui.select-a-project-local-image-or-video-asset")
               }
             >
-              {removeBusy ? "Working" : t("ui.remove-bg")}
+              {removeBusy ? t("ui.working") : t("ui.remove-bg")}
             </button>
           </div>
           <FlatSelectRow

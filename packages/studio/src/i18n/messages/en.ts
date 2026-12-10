@@ -692,6 +692,11 @@ export const en = {
   "ui.describe-your-video-to-start-creating": "Describe your video to start creating",
   "ui.open-effects": "Open effects",
   "ui.select-group": "Select group",
+  "ui.copy-folder-path": "Copy folder path",
+  "ui.working": "Working",
+  "ui.bind": "Bind",
+  "ui.recheck": "Recheck",
+  "ui.lint": "Lint",
 } as const;
 
 export type MessageKey = keyof typeof en;

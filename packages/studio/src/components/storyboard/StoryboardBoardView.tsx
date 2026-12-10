@@ -187,7 +187,7 @@ function BoardGrid({
                   key={`${at}:${frame.number}`}
                   type="button"
                   onClick={() => onOpen(at)}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-border-strong bg-neutral-900 text-left outline-hidden hover:border-accent focus-visible:border-accent"
+                  className="group flex flex-col overflow-hidden rounded-lg border border-border-strong bg-neutral-900 text-start outline-hidden hover:border-accent focus-visible:border-accent"
                   aria-label={`Frame ${frame.number}: ${frame.title}`}
                 >
                   <div className="flex aspect-video w-full items-center justify-center bg-black">

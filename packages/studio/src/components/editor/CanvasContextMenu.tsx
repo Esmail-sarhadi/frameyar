@@ -229,7 +229,7 @@ export const CanvasContextMenu = memo(function CanvasContextMenu({
             <button
               key={action}
               type="button"
-              className={`w-full flex items-center px-3 py-1.5 text-xs text-left ${
+              className={`w-full flex items-center px-3 py-1.5 text-xs text-start ${
                 enabled
                   ? "text-neutral-300 hover:bg-neutral-800 cursor-pointer"
                   : "text-neutral-600 cursor-not-allowed"
@@ -259,7 +259,7 @@ export const CanvasContextMenu = memo(function CanvasContextMenu({
       {hasDelete && (
         <button
           type="button"
-          className="w-full flex items-center justify-between px-3 py-1.5 text-xs text-danger-ink hover:bg-neutral-800 cursor-pointer text-left"
+          className="w-full flex items-center justify-between px-3 py-1.5 text-xs text-danger-ink hover:bg-neutral-800 cursor-pointer text-start"
           onPointerDown={(e) => {
             if (e.button !== 0) return;
             e.preventDefault();

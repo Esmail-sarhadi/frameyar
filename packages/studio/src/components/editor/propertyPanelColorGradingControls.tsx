@@ -355,7 +355,7 @@ export function ColorGradingControls({
       <div className="min-w-0 rounded-md border border-panel-border/70 bg-panel-input/15">
         <button
           type="button"
-          className="flex h-8 w-full min-w-0 items-center gap-1.5 px-2 text-left text-[11px] font-medium text-panel-text-3 transition-colors hover:bg-panel-hover/60 hover:text-panel-text-1"
+          className="flex h-8 w-full min-w-0 items-center gap-1.5 px-2 text-start text-[11px] font-medium text-panel-text-3 transition-colors hover:bg-panel-hover/60 hover:text-panel-text-1"
           onClick={() => setLutOpen((value) => !value)}
           aria-expanded={lutOpen}
         >

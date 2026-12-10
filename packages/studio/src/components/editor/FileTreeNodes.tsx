@@ -409,7 +409,7 @@ export const TreeFile = memo(function TreeFile({
         e.preventDefault();
         onContextMenu(e, node.fullPath, false);
       }}
-      className={`w-full flex items-center gap-2 py-1 min-h-7 text-left transition-all text-xs ${
+      className={`w-full flex items-center gap-2 py-1 min-h-7 text-start transition-all text-xs ${
         isActive
           ? "bg-neutral-800/60 text-neutral-200"
           : "text-neutral-500 hover:bg-neutral-800/30 hover:text-neutral-300"
@@ -505,7 +505,7 @@ export const TreeFolder = memo(function TreeFolder({
           onDrop(e, node.fullPath);
         }}
         onDragLeave={onDragLeave}
-        className={`w-full flex items-center gap-1.5 px-2.5 py-1 min-h-7 text-left text-xs text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-300 transition-colors ${
+        className={`w-full flex items-center gap-1.5 px-2.5 py-1 min-h-7 text-start text-xs text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-300 transition-colors ${
           isDragOver
             ? "bg-accent/10 outline-solid outline-1 outline-accent-ink -outline-offset-1"
             : ""

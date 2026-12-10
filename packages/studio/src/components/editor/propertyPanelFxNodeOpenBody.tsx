@@ -75,7 +75,7 @@ function FxNodeDerivedKnob({
       {profile ? (
         <p className="hf-fx-node-ends flex justify-between gap-2 px-1.5 pb-1 text-[9px] text-panel-text-2">
           <span className="truncate">{profile.ends.low}</span>
-          <span className="truncate text-right">{profile.ends.high}</span>
+          <span className="truncate text-end">{profile.ends.high}</span>
         </p>
       ) : null}
     </>
@@ -134,7 +134,7 @@ function FxNodePrimaryKnob({
       {copy?.primaryEnds ? (
         <p className="hf-fx-node-ends flex justify-between gap-2 px-1.5 pb-1 text-[9px] text-panel-text-2">
           <span className="truncate">{copy.primaryEnds.low}</span>
-          <span className="truncate text-right">{copy.primaryEnds.high}</span>
+          <span className="truncate text-end">{copy.primaryEnds.high}</span>
         </p>
       ) : null}
       {/* Where it is working, in the words the rack shares. Only for a module

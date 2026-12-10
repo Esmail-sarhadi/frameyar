@@ -109,7 +109,7 @@ export function KeyframeEaseList({
               type="button"
               onClick={() => onToggle(isExpanded ? null : kf.percentage)}
               aria-expanded={isExpanded}
-              className="flex w-full items-center gap-2 px-2 py-1.5 text-left active:scale-[0.99]"
+              className="flex w-full items-center gap-2 px-2 py-1.5 text-start active:scale-[0.99]"
             >
               <span className="text-[10px] font-medium text-neutral-400">{label}</span>
               <span className="ml-auto text-[9px] text-neutral-500">{easeLabel}</span>

@@ -146,7 +146,7 @@ export function ClipMenuLinkItems({
           role="menuitem"
           disabled={item.disabledReason !== undefined}
           title={item.disabledReason}
-          className={`w-full flex items-center justify-between px-3 py-1.5 text-xs text-left outline-hidden ${
+          className={`w-full flex items-center justify-between px-3 py-1.5 text-xs text-start outline-hidden ${
             item.disabledReason !== undefined
               ? "text-neutral-600 cursor-not-allowed"
               : `cursor-pointer hover:bg-neutral-800 focus-visible:bg-neutral-800 ${item.destructive ? "text-red-400" : "text-neutral-300"}`

@@ -116,7 +116,7 @@ function FolderPath({ dir }: { dir: string }) {
       </span>
       <Button
         variant="secondary"
-        aria-label={copied ? t("ui.copied") : "Copy folder path"}
+        aria-label={copied ? t("ui.copied") : t("ui.copy-folder-path")}
         className="w-ctl px-0"
         onClick={() => void copyTextToClipboard(dir).then((ok) => ok && setCopied(true))}
       >

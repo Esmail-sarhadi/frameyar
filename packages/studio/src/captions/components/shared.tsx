@@ -20,7 +20,7 @@ export function Section({ label, children }: { label: string; children: React.Re
 export function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-2xs text-neutral-600 w-14 text-right shrink-0">{label}</span>
+      <span className="text-2xs text-neutral-600 w-14 text-end shrink-0">{label}</span>
       <div className="flex-1 min-w-0">{children}</div>
     </div>
   );
