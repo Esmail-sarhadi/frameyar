@@ -1,4 +1,6 @@
 import type { Direction } from "dockview-react";
+import { translate, type MessageKey } from "../../i18n";
+import type { StudioLocale } from "../../utils/studioUiPreferences";
 
 export const PANEL_IDS = [
   "preview",
@@ -63,6 +65,30 @@ export const PANEL_DEFINITIONS = {
     reopen: { near: "design", direction: "within" },
   },
 } as const satisfies Record<PanelId, PanelDefinition>;
+
+/**
+ * The title to SHOW for a panel, in the given locale. `PANEL_DEFINITIONS[id].title` stays
+ * English on purpose: it is what a saved dock layout stores, so a layout written in one
+ * language opens in another.
+ */
+const PANEL_TITLE_KEYS: Record<PanelId, MessageKey> = {
+  preview: "panel.preview",
+  timeline: "panel.timeline",
+  compositions: "panel.compositions",
+  assets: "panel.assets",
+  code: "panel.code",
+  catalog: "panel.catalog",
+  design: "panel.design",
+  layers: "panel.layers",
+  renders: "panel.renders",
+  variables: "panel.variables",
+  slideshow: "panel.slideshow",
+  motionBlur: "panel.motionBlur",
+};
+
+export function panelTitle(id: PanelId, locale: StudioLocale): string {
+  return translate(locale, PANEL_TITLE_KEYS[id]);
+}
 
 export function isPanelId(value: unknown): value is PanelId {
   return typeof value === "string" && (PANEL_IDS as readonly string[]).includes(value);

@@ -4,6 +4,8 @@ import { parseDockLayout } from "../components/dock/dockLayoutSchema";
 
 export type TimelineTimeDisplayMode = "time" | "frame";
 export type StudioTheme = "light" | "dark";
+/** Studio UI language. Persian lays the shell out right to left; the timeline stays left to right. */
+export type StudioLocale = "en" | "fa";
 
 export interface StudioUiPreferences {
   timelineVisible?: boolean;
@@ -45,6 +47,7 @@ export interface StudioUiPreferences {
    */
   agentToolsEnabled?: boolean;
   theme?: StudioTheme;
+  locale?: StudioLocale;
   /** The dock's serialized panel tree; parsed by `parseDockLayout` on read. */
   dockLayout?: SerializedDockview;
   linkedSelectionEnabled?: boolean;
@@ -138,6 +141,7 @@ function readStorage(storage: Storage | null, key: string): StudioUiPreferences 
       preferences.rippleEditEnabled = parsed.rippleEditEnabled;
     }
     if (parsed.theme === "light" || parsed.theme === "dark") preferences.theme = parsed.theme;
+    if (parsed.locale === "en" || parsed.locale === "fa") preferences.locale = parsed.locale;
     if (parsed.timeDisplayMode === "time" || parsed.timeDisplayMode === "frame") {
       preferences.timeDisplayMode = parsed.timeDisplayMode;
     }

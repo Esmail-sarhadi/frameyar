@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>HyperFrames Studio</title>
+    <title>Frameyar</title>
     <script>
-      // Before the first paint: the theme the toggle saved, else light (owner: src/utils/studioTheme.ts).
+      // Before the first paint: the theme the toggle saved, else light (owner: src/utils/studioTheme.ts),
+      // and the language the switcher saved, else English (owner: src/i18n/index.ts).
       try {
-        if (JSON.parse(localStorage.getItem("hf-studio-ui-preferences") || "{}").theme !== "dark")
-          document.documentElement.dataset.theme = "paper";
+        const saved = JSON.parse(localStorage.getItem("hf-studio-ui-preferences") || "{}");
+        if (saved.theme !== "dark") document.documentElement.dataset.theme = "paper";
+        if (saved.locale === "fa") {
+          document.documentElement.lang = "fa";
+          document.documentElement.dir = "rtl";
+        }
       } catch (e) {
         document.documentElement.dataset.theme = "paper";
       }

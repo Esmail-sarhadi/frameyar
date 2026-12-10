@@ -1,23 +1,15 @@
 import { useId } from "react";
 
-// Desktop's HyperFrames mark: two cyan-to-green leaves beside the HyperFrames wordmark.
-const LEAVES = {
-  left: {
-    d: "M10.1851 57.8021L33.1145 73.8313C36.2202 75.9978 41.5173 73.5433 42.4816 69.4984L51.7611 30.4271C52.7253 26.3822 48.5802 23.9277 44.4602 26.0942L13.917 42.1235C6.96677 45.7676 4.97564 54.1579 10.1851 57.8021Z",
-    gradient: { x1: 48.57, y1: 25, x2: 44.78, y2: 71.94 },
-  },
-  right: {
-    d: "M87.5129 57.5141L56.9696 73.5433C52.8371 75.7098 48.7046 73.2553 49.6688 69.2104L58.9483 30.1391C59.9125 26.0942 65.2097 23.6397 68.3154 25.8062L91.2447 41.8354C96.4668 45.4796 94.4631 53.8699 87.5129 57.5141Z",
-    gradient: { x1: 54.83, y1: 73.84, x2: 72.1, y2: 32.89 },
-  },
-} as const;
+// Frameyar's mark: an open frame with a four-point spark on its open corner and a
+// play triangle inside. Same geometry as brand/logo-options.html, option 1, rescaled
+// from a 64 viewBox to 100.
+const GRADIENT = { x1: 12, y1: 9, x2: 90, y2: 93 } as const;
 
-export function HyperframesLogo() {
+export function HyperframesLogo({ showWord = true }: { showWord?: boolean } = {}) {
   const uid = useId().replace(/:/g, "");
-  const leftId = `hf-leaf-l-${uid}`;
-  const rightId = `hf-leaf-r-${uid}`;
+  const gradientId = `fy-frame-${uid}`;
   return (
-    <span className="inline-flex shrink-0 items-center gap-2 select-none" aria-label="HyperFrames">
+    <span className="inline-flex shrink-0 items-center gap-2 select-none" aria-label="Frameyar">
       <svg
         width={22}
         height={22}
@@ -28,21 +20,32 @@ export function HyperframesLogo() {
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id={leftId} {...LEAVES.left.gradient} gradientUnits="userSpaceOnUse">
+          <linearGradient id={gradientId} {...GRADIENT} gradientUnits="userSpaceOnUse">
             <stop stopColor="var(--color-brand-gradient-from)" />
-            <stop offset="1" stopColor="var(--color-brand-gradient-to)" />
-          </linearGradient>
-          <linearGradient id={rightId} {...LEAVES.right.gradient} gradientUnits="userSpaceOnUse">
-            <stop stopColor="var(--color-brand-gradient-from)" />
+            <stop offset="0.55" stopColor="#b06ce0" />
             <stop offset="1" stopColor="var(--color-brand-gradient-to)" />
           </linearGradient>
         </defs>
-        <path d={LEAVES.left.d} fill={`url(#${leftId})`} />
-        <path d={LEAVES.right.d} fill={`url(#${rightId})`} />
+        <path
+          d="M56.2 14.1H34.4A20.3 20.3 0 0 0 14.1 34.4v31.2a20.3 20.3 0 0 0 20.3 20.3h31.2a20.3 20.3 0 0 0 20.3-20.3V43.8"
+          stroke={`url(#${gradientId})`}
+          strokeWidth={10}
+          strokeLinecap="round"
+        />
+        <path
+          d="M69.5 10.2c1.6-4.1 7.2-4.1 8.8 0l2.3 6.1a4.7 4.7 0 0 0 2.8 2.8l6.1 2.3c4.1 1.6 4.1 7.2 0 8.8l-6.1 2.3a4.7 4.7 0 0 0-2.8 2.8l-2.3 6.1c-1.6 4.1-7.2 4.1-8.8 0l-2.3-6.1a4.7 4.7 0 0 0-2.8-2.8l-6.1-2.3c-4.1-1.6-4.1-7.2 0-8.8l6.1-2.3a4.7 4.7 0 0 0 2.8-2.8z"
+          fill="var(--color-spark)"
+        />
+        <path
+          d="M41.4 37.8c0-2.6 2.8-4.3 5.1-2.9l19.3 12.2a3.4 3.4 0 0 1 0 5.8L46.5 65.1c-2.3 1.4-5.1-.3-5.1-2.9z"
+          fill={`url(#${gradientId})`}
+        />
       </svg>
-      <span className="hf-logo-word text-[15px] leading-none font-semibold tracking-[-0.02em] text-text-0">
-        HyperFrames
-      </span>
+      {showWord && (
+        <span className="hf-logo-word text-[15px] leading-none font-semibold tracking-[-0.02em] text-text-0">
+          Frameyar
+        </span>
+      )}
     </span>
   );
 }

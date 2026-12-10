@@ -10,6 +10,8 @@ import { InspectorIcon } from "./icons/InspectorIcon";
 import { OpenInDesktopButton } from "./OpenInDesktopButton";
 import { HyperframesLogo } from "./ui/HyperframesLogo";
 import { ShowThemeToggle, ThemeToggle } from "./ThemeToggle";
+import { LocaleToggle } from "./LocaleToggle";
+import { useStudioLocale, useT } from "../i18n";
 
 interface StudioHeaderProps {
   captureFrameHref: string;
@@ -50,6 +52,8 @@ export const StudioHeader = memo(function StudioHeader({
   beforeShare,
 }: StudioHeaderProps) {
   const showThemeToggle = useContext(ShowThemeToggle);
+  const locale = useStudioLocale();
+  const t = useT();
   const { projectId, renderQueue } = useStudioShellContext();
   const { rightCollapsed, setRightCollapsed, setRightPanelTab } = usePanelLayoutContext();
   const isRendering = renderQueue.isRendering;
@@ -59,7 +63,10 @@ export const StudioHeader = memo(function StudioHeader({
     <div className="flex items-center justify-between h-10 px-3 bg-surface border-b border-border-strong shrink-0">
       {/* Left: logo + project name */}
       <div className="flex items-center gap-2.5">
-        <HyperframesLogo />
+        <HyperframesLogo showWord={false} />
+        <span lang={locale} className="hf-logo-word text-step-13 font-semibold tracking-[-0.02em] text-text-0">
+          {t("app.name")}
+        </span>
         <span className="text-step-13 text-text-5 select-none" aria-hidden="true">
           /
         </span>
@@ -122,7 +129,9 @@ export const StudioHeader = memo(function StudioHeader({
               ) : (
                 <Camera size={14} />
               )}
-              <span className="max-[1000px]:hidden">{capturing ? "Capturing…" : "Capture"}</span>
+              <span className="max-[1000px]:hidden">
+                {capturing ? t("header.capturing") : t("header.capture")}
+              </span>
             </a>
           </Tooltip>
           <Tooltip label="Inspector" side="bottom">
@@ -149,11 +158,12 @@ export const StudioHeader = memo(function StudioHeader({
                 setRightCollapsed(true);
               }}
             >
-              Inspector
+              {t("header.inspector")}
             </Button>
           </Tooltip>
         </div>
         {showThemeToggle && <ThemeToggle />}
+        <LocaleToggle />
         <Dock.WindowMenu />
         <OpenInDesktopButton />
         <QuickShare beforeShare={beforeShare} />
@@ -184,7 +194,7 @@ export const StudioHeader = memo(function StudioHeader({
               onExport?.();
             }}
           >
-            {isRendering ? "Rendering…" : "Export"}
+            {isRendering ? t("header.rendering") : t("header.export")}
           </Button>
         </Tooltip>
       </div>

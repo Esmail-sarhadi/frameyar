@@ -15,6 +15,7 @@ import {
   type IDockviewPanelProps,
 } from "dockview-react";
 import { readStudioUiPreferences, writeStudioUiPreferences } from "../../utils/studioUiPreferences";
+import { useStudioLocale } from "../../i18n";
 import { installDockAccessibility } from "./dockAccessibility";
 import { DockStripActions } from "./DockStripActions";
 import { DockTab } from "./DockTab";
@@ -22,14 +23,7 @@ import { installTabFill } from "./dockTabFill";
 import { addRegisteredPanel, applySideMinimums, buildEditLayout } from "./dockLayout";
 import { DOCK_PANEL_COMPONENT, parseDockLayout } from "./dockLayoutSchema";
 import { useDockLayoutStore, type DockController, type DockSnapshot } from "./dockLayoutStore";
-import {
-  PANEL_DEFINITIONS,
-  PANEL_IDS,
-  isPanelId,
-  panelsInZone,
-  type PanelDefinition,
-  type PanelId,
-} from "./panelRegistry";
+import { PANEL_DEFINITIONS, PANEL_IDS, isPanelId, panelsInZone, type PanelDefinition, type PanelId, panelTitle } from "./panelRegistry";
 import "./dock.css";
 import { menuClasses } from "../ui/menuStyle";
 
@@ -251,7 +245,9 @@ function Panel({ id, title, children }: { id: PanelId; title?: string; children:
   const visible = useDockLayoutStore((state) => state.visiblePanels.has(id));
   const controller = useDockLayoutStore((state) => state.controller);
   const open = useDockLayoutStore((state) => state.openPanels.has(id));
-  const label = title ?? PANEL_DEFINITIONS[id].title;
+  // A shown tab title follows the UI language; the saved layout keeps the English one.
+  const locale = useStudioLocale();
+  const label = title ?? panelTitle(id, locale);
   useEffect(() => {
     if (open) controller?.setTitle(id, label);
   }, [controller, id, label, open]);
@@ -261,6 +257,7 @@ function Panel({ id, title, children }: { id: PanelId; title?: string; children:
 }
 
 function WindowMenu() {
+  const locale = useStudioLocale();
   const openPanels = useDockLayoutStore((state) => state.openPanels);
   const panels = useDockLayoutStore((state) => state.panels);
   const togglePanel = useDockLayoutStore((state) => state.togglePanel);
@@ -300,7 +297,7 @@ function WindowMenu() {
               className={`${menuClasses.row} ${menuClasses.rowEnabled} flex items-center gap-2`}
             >
               <span className="w-3 text-accent-ink">{openPanels.has(id) ? "✓" : ""}</span>
-              {PANEL_DEFINITIONS[id].title}
+              {panelTitle(id, locale)}
             </button>
           ))}
           <div className={menuClasses.divider} />

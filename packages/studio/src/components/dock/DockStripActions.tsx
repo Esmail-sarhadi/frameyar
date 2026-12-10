@@ -3,7 +3,8 @@ import { CornersIn, CornersOut, DotsThree, X } from "@phosphor-icons/react";
 import type { IDockviewHeaderActionsProps } from "dockview-react";
 import { IconButton, Menu, MenuCheckboxItem, MenuItem, MenuSeparator } from "../ui";
 import { useDockLayoutStore } from "./dockLayoutStore";
-import { PANEL_DEFINITIONS, isPanelId, panelsInZone } from "./panelRegistry";
+import { PANEL_DEFINITIONS, isPanelId, panelTitle, panelsInZone } from "./panelRegistry";
+import { useStudioLocale } from "../../i18n";
 
 /** Panel menu, maximise and close group, drawn on the active group's strip only. */
 export function DockStripActions({
@@ -20,6 +21,7 @@ export function DockStripActions({
     [containerApi],
   );
   const maximized = useSyncExternalStore(subscribe, () => api.isMaximized());
+  const locale = useStudioLocale();
   const openPanels = useDockLayoutStore((state) => state.openPanels);
   const togglePanel = useDockLayoutStore((state) => state.togglePanel);
   const resetLayout = useDockLayoutStore((state) => state.resetLayout);
@@ -40,7 +42,7 @@ export function DockStripActions({
             checked={openPanels.has(id)}
             onCheckedChange={() => togglePanel(id)}
           >
-            {PANEL_DEFINITIONS[id].title}
+            {panelTitle(id, locale)}
           </MenuCheckboxItem>
         ))}
         <MenuSeparator />
