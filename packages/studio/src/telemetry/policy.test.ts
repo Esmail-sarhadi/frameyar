@@ -10,7 +10,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const DOCUMENTED_OPT_OUT = "hyperframes-studio:telemetryDisabled";
 const LEGACY_OPT_OUT = "hf-studio-telemetry-opt-out";
 
-describe("browserTelemetryAllowed", () => {
+// These cases exercise the per-control logic of a build that HAS a key. Frameyar
+// ships none (policy.frameyar.test.ts pins that), so here they would only fail on
+// the missing key. Skip them when no key is configured; they run again the day a
+// key is added, which is exactly when their controls matter.
+const { isApiKeyConfigured: configured } = await import("./policy");
+describe.skipIf(!configured())("browserTelemetryAllowed", () => {
   let browserTelemetryAllowed: typeof import("./policy").browserTelemetryAllowed;
 
   beforeEach(async () => {
