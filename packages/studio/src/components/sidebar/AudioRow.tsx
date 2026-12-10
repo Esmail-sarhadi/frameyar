@@ -8,6 +8,7 @@ import { useAssetPreviewStore } from "../../utils/assetPreviewStore";
 import { findClipForAsset, isPointerClick } from "../../utils/assetClickBehavior";
 import { resolveMediaPreviewUrl } from "../../player/components/thumbnailUtils";
 import { timelineClipFocusId } from "../../player/components/timelineNavigationIdentity";
+import { useT } from "../../i18n";
 
 // Only one preview should play at a time; starting a row stops the previous one.
 let stopCurrentPreview: (() => void) | null = null;
@@ -33,6 +34,7 @@ export function AudioRow({
   onRename?: (oldPath: string, newPath: string) => void;
   onAddAssetToTimeline?: (path: string) => void;
 }) {
+  const t = useT();
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
   const [playing, setPlaying] = useState(false);
   const [bars, setBars] = useState<number[]>([]);
@@ -286,7 +288,7 @@ export function AudioRow({
                     : "text-accent-ink bg-panel-accent/10"
                 }`}
               >
-                {copyFailed ? "Copy failed" : "Copied"}
+                {copyFailed ? t("ui.copy-failed") : t("ui.copied")}
               </span>
             )}
           </div>

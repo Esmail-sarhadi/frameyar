@@ -1,3 +1,4 @@
+import { useT } from "../../i18n";
 const ERROR_PULSES_BEFORE_IDLE = 3;
 
 export function SidebarLintButton({
@@ -11,6 +12,7 @@ export function SidebarLintButton({
   findingCount?: number;
   hasError?: boolean;
 }) {
+  const t = useT();
   return (
     <div className="border-t border-neutral-800 p-2 shrink-0">
       <button
@@ -30,7 +32,7 @@ export function SidebarLintButton({
           <path d="M9 11l3 3L22 4" />
           <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
         </svg>
-        {linting ? "Linting…" : "Lint"}
+        {linting ? t("ui.linting") : "Lint"}
         {!linting && findingCount != null && findingCount > 0 && (
           <span
             key={findingCount}
@@ -44,7 +46,7 @@ export function SidebarLintButton({
           >
             {findingCount}
             <span className="sr-only">
-              {hasError ? " lint findings, including errors" : " lint findings, warnings only"}
+              {hasError ? t("ui.lint-findings-including-errors") : t("ui.lint-findings-warnings-only")}
             </span>
           </span>
         )}

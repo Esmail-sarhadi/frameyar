@@ -402,7 +402,7 @@ function FormatExportButton({
         data-testid="renders-export"
         loading={isRendering}
         disabled={exportBlocked}
-        title={missingFfmpeg ? "Install FFmpeg to export. See the note above." : undefined}
+        title={missingFfmpeg ? t("ui.install-ffmpeg-to-export-see-the-note-above") : undefined}
         onClick={() => {
           // loading already disables the button; this guard also stops a
           // double-click in the same frame from enqueueing two renders.
@@ -423,7 +423,7 @@ function FormatExportButton({
         // (AE3), which is exactly what it used to do.
         className="w-full"
       >
-        {isRendering ? "Rendering…" : "Export"}
+        {isRendering ? t("ui.rendering") : "Export"}
       </Button>
       <RenderDurationNote durationMs={lastRenderDurationMs} isRendering={isRendering} />
     </div>

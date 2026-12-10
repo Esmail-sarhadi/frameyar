@@ -443,9 +443,9 @@ function BlockCard({
                 <path d="M12 5v14M5 12h14" />
               </svg>
               {addState === "adding"
-                ? "Adding…"
+                ? t("ui.adding")
                 : addState === "added"
-                  ? "Added!"
+                  ? t("ui.added")
                   : addState === "failed"
                     ? "Failed"
                     : "Add"}

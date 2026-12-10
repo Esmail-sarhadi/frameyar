@@ -59,8 +59,8 @@ function ConflictReview({
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {[
-            { title: "File on disk", content: external, suffix: "external" },
-            { title: "Unsaved Studio version", content: studio, suffix: "studio" },
+            { title: t("ui.file-on-disk"), content: external, suffix: "external" },
+            { title: t("ui.unsaved-studio-version"), content: studio, suffix: "studio" },
           ].map((side) => (
             <section key={side.suffix} aria-label={side.title}>
               <div className="mb-2 flex items-center justify-between gap-2">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "../../i18n";
 
 /** Click-to-type readout. Enter/blur commits; a refused value stays open and turns red. */
 export function FlatSliderReadout({
@@ -18,6 +19,7 @@ export function FlatSliderReadout({
   /** Fires after an accepted commit, for telemetry. */
   onCommitted?: () => void;
 }) {
+  const t = useT();
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState("");
   const [invalid, setInvalid] = useState(false);
@@ -87,7 +89,7 @@ export function FlatSliderReadout({
       data-flat-slider-value="true"
       role={editable ? "button" : undefined}
       tabIndex={editable ? 0 : undefined}
-      title={editable ? "Click to type a value" : undefined}
+      title={editable ? t("ui.click-to-type-a-value") : undefined}
       onClick={begin}
       onKeyDown={(e) => {
         if (!editable) return;

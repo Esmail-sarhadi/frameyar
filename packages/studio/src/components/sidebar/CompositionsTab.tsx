@@ -350,10 +350,10 @@ function CompCard({
         </button>
       )}
       {onRender && (
-        <Tooltip label={isRendering ? "A render is already in progress" : `Render ${name}`}>
+        <Tooltip label={isRendering ? t("ui.a-render-is-already-in-progress") : `Render ${name}`}>
           <button
             type="button"
-            aria-label={isRendering ? "A render is already in progress" : `Render ${name}`}
+            aria-label={isRendering ? t("ui.a-render-is-already-in-progress") : `Render ${name}`}
             disabled={isRendering}
             onClick={(e) => {
               e.stopPropagation();

@@ -98,6 +98,7 @@ function Spinner() {
 
 /** The project folder, with a copy control that confirms for a moment. */
 function FolderPath({ dir }: { dir: string }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -115,7 +116,7 @@ function FolderPath({ dir }: { dir: string }) {
       </span>
       <Button
         variant="secondary"
-        aria-label={copied ? "Copied" : "Copy folder path"}
+        aria-label={copied ? t("ui.copied") : "Copy folder path"}
         className="w-ctl px-0"
         onClick={() => void copyTextToClipboard(dir).then((ok) => ok && setCopied(true))}
       >

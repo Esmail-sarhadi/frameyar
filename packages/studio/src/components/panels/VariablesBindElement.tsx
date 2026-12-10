@@ -241,7 +241,7 @@ export function VariablesBindElement({
               }}
               className="h-6 rounded-sm bg-neutral-800 px-2 text-[10px] font-medium text-neutral-200 hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {existingDecl ? "Bind anyway" : "Bind"}
+              {existingDecl ? t("ui.bind-anyway") : "Bind"}
             </button>
           </div>
         </div>

@@ -90,7 +90,7 @@ export function BorderRadiusEditor({
           className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-neutral-300"
           onClick={handleToggleLinked}
           disabled={disabled}
-          title={linked ? "Unlink corners" : "Link all corners"}
+          title={linked ? t("ui.unlink-corners") : t("ui.link-all-corners")}
         >
           {linked ? (
             <svg

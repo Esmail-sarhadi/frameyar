@@ -3,6 +3,7 @@ import { TRACK_H } from "./timelineLayout";
 import type { TimelineTheme } from "./timelineTheme";
 import { TimelineFxButton } from "./TimelineFxButton";
 import type { AuditionSpan } from "../../components/editor/useAuditionTransport.js";
+import { useT } from "../../i18n";
 
 interface TimelineGroupHeaderProps {
   label: string;
@@ -49,12 +50,13 @@ function GroupNameButton({
   onOpenFxRack: () => void;
   showAudioEffects: boolean;
 }) {
+  const t = useT();
   return (
     <button
       type="button"
       tabIndex={-1}
       aria-label={showAudioEffects ? `Open ${label} effects` : `Select ${label}`}
-      title={showAudioEffects ? "Open effects" : "Select group"}
+      title={showAudioEffects ? t("ui.open-effects") : t("ui.select-group")}
       // No `flex-1`: the row's control group owns the slack now (`ml-auto`), so
       // claiming it here would push the controls off the right edge — and the
       // count with them, since it rides inside this button.

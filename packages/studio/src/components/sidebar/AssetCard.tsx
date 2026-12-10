@@ -27,6 +27,7 @@ function writeAssetDragData(e: React.DragEvent, asset: string): void {
  *  feedback — it renders only once a copy has succeeded or failed, and never
  *  as an idle affordance for something the tile itself does not do. */
 function CopyChip({ feedback, asset }: { feedback: CopyFeedback; asset: string }) {
+  const t = useT();
   if (feedback?.path !== asset) return null;
   return (
     <span
@@ -35,7 +36,7 @@ function CopyChip({ feedback, asset }: { feedback: CopyFeedback; asset: string }
         feedback.ok ? "text-accent-ink bg-panel-accent/10" : "text-danger-ink bg-red-500/10"
       }`}
     >
-      {feedback.ok ? "Copied" : "Copy failed"}
+      {feedback.ok ? t("ui.copied") : t("ui.copy-failed")}
     </span>
   );
 }

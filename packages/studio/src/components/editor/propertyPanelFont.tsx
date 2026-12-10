@@ -419,7 +419,7 @@ export function FontFamilyField({
           type="text"
           value={query}
           disabled={disabled}
-          placeholder={lists.loaded ? "Search fonts" : "Loading Google Fonts..."}
+          placeholder={lists.loaded ? t("ui.search-fonts") : t("ui.loading-google-fonts")}
           onChange={(e) => {
             setQuery(e.target.value);
             setActiveIndex(-1);

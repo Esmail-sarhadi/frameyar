@@ -159,7 +159,7 @@ export function ImageFillField({
             }`}
           >
             <Plus size={12} className="shrink-0" />
-            <span className="truncate">{uploading ? "Uploading…" : "Upload image"}</span>
+            <span className="truncate">{uploading ? t("ui.uploading") : t("ui.upload-image")}</span>
           </button>
           <input
             ref={fileInputRef}
@@ -390,9 +390,9 @@ export function GradientField({
 
       {(parsed.kind === "linear" || parsed.kind === "conic") && (
         <div className="grid gap-1.5">
-          <span className={LABEL}>{parsed.kind === "linear" ? "Angle" : "Start angle"}</span>
+          <span className={LABEL}>{parsed.kind === "linear" ? "Angle" : t("ui.start-angle")}</span>
           <SliderControl
-            trackName={parsed.kind === "linear" ? "Angle" : "Start angle"}
+            trackName={parsed.kind === "linear" ? "Angle" : t("ui.start-angle")}
             value={parsed.angle}
             min={0}
             max={360}
@@ -464,7 +464,7 @@ export function GradientField({
             type="button"
             disabled={disabled || parsed.stops.length >= 6}
             onClick={() => addStop()}
-            title={parsed.stops.length >= 6 ? "Maximum 6 stops" : "Add a gradient stop"}
+            title={parsed.stops.length >= 6 ? t("ui.maximum-6-stops") : t("ui.add-a-gradient-stop")}
             className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 text-[11px] font-medium text-neutral-300 transition-colors hover:border-neutral-600 hover:text-text-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:text-neutral-600"
           >
             <Plus size={12} />

@@ -2,6 +2,7 @@ import { memo, type MouseEvent } from "react";
 import type { TimelineElement } from "../store/playerStore";
 import { clipVolumeBadge, readClipEffects } from "./clipToolAttrs";
 import { useClipToolState } from "./useClipToolState";
+import { useT } from "../../i18n";
 
 function SpeakerGlyph({ muted }: { muted: boolean }) {
   return (
@@ -34,6 +35,7 @@ export const ClipBadges = memo(function ClipBadges({
   el: TimelineElement;
   onOpenMenu?: (event: MouseEvent) => void;
 }) {
+  const t = useT();
   const state = useClipToolState(el);
   const effects = readClipEffects(state);
   const volume = clipVolumeBadge(state);
@@ -59,7 +61,7 @@ export const ClipBadges = memo(function ClipBadges({
       )}
       <span
         className={`${BADGE_CLASS} pointer-events-auto shrink-0 cursor-pointer ${hasEffects ? FX_ON : FX_OFF}`}
-        title={hasEffects ? effects.join(" · ") : "No effects"}
+        title={hasEffects ? effects.join(" · ") : t("ui.no-effects")}
         data-badge="fx"
         data-fx-active={hasEffects ? "true" : "false"}
         onPointerDown={(event) => event.stopPropagation()}

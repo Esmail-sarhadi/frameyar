@@ -74,7 +74,7 @@ export const StudioHeader = memo(function StudioHeader({
       {/* Right: toolbar buttons */}
       <div className="flex items-center gap-3">
         <div className="flex h-ctl items-center divide-x divide-border-strong overflow-hidden rounded-md border border-border-strong bg-bg-2">
-          <Tooltip label={capturing ? "Capturing frame…" : "Capture current frame"} side="bottom">
+          <Tooltip label={capturing ? t("ui.capturing-frame-2") : t("ui.capture-current-frame")} side="bottom">
             {/* A real download link, so it wears Button's recipe rather than being
               one: `download` on an <a> is what saves the frame, and no <button>
               can do that. `enabled:` never matches a link, so the ghost
@@ -102,7 +102,7 @@ export const StudioHeader = memo(function StudioHeader({
                   ? "text-text-4 cursor-default"
                   : "hover:bg-hover hover:text-text-0 active:scale-[0.98]",
               )}
-              aria-label={capturing ? "Capturing frame" : "Capture current frame"}
+              aria-label={capturing ? t("ui.capturing-frame") : t("ui.capture-current-frame")}
             >
               {capturing ? (
                 <svg
@@ -168,10 +168,10 @@ export const StudioHeader = memo(function StudioHeader({
         <Tooltip
           label={
             ffmpegMissing
-              ? "FFmpeg is not installed. Opens the Renders panel with the install command."
+              ? t("ui.ffmpeg-is-not-installed-opens-the-renders-pane")
               : isRendering
-                ? "A render is already in progress"
-                : "Render and export this composition"
+                ? t("ui.a-render-is-already-in-progress")
+                : t("ui.render-and-export-this-composition")
           }
           side="bottom"
         >

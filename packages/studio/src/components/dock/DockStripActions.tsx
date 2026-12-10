@@ -51,7 +51,7 @@ export function DockStripActions({
       </Menu>
       <IconButton
         size="sm"
-        aria-label={maximized ? "Restore panel" : "Maximize panel"}
+        aria-label={maximized ? t("ui.restore-panel") : t("ui.maximize-panel")}
         icon={maximized ? <CornersIn size={16} /> : <CornersOut size={16} />}
         onClick={() => (maximized ? api.exitMaximized() : api.maximize())}
       />

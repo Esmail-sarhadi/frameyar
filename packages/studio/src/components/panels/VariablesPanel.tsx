@@ -178,7 +178,7 @@ function PreviewModeHeader({
             hasOverrides ? "bg-studio-accent/20 text-accent-ink" : "bg-neutral-800 text-neutral-500"
           }`}
         >
-          {hasOverrides ? `Previewing ${overrideCount} custom` : "Previewing defaults"}
+          {hasOverrides ? `Previewing ${overrideCount} custom` : t("ui.previewing-defaults")}
         </span>
       </div>
       {hasOverrides && (

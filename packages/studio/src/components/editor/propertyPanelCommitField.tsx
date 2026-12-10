@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { adjustNumericToken, parseNumericToken } from "./propertyPanelHelpers";
 import { useInspectorGestureTransaction } from "./useInspectorGestureTransaction";
 import { outsideImeComposition } from "../../utils/imeComposition";
+import { useT } from "../../i18n";
 
 function arrowDirection(key: string): 1 | -1 | null {
   if (key === "ArrowUp") return 1;
@@ -24,6 +25,7 @@ export function CommitField({
   onPreview?: (nextValue: string) => void;
   onCommit: (nextValue: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const [draft, setDraft] = useState(value);
   const valueRef = useRef(value);
   const draftRef = useRef(draft);
@@ -213,7 +215,7 @@ export function CommitField({
         }
       }}
       onKeyDown={outsideImeComposition(handleKeyDown)}
-      title={parseNumericToken(value) ? "Scroll or use Arrow keys to adjust" : undefined}
+      title={parseNumericToken(value) ? t("ui.scroll-or-use-arrow-keys-to-adjust") : undefined}
       className={`min-w-0 w-full bg-transparent text-[11px] font-medium text-neutral-100 outline-hidden disabled:cursor-not-allowed disabled:text-neutral-600 ${
         align === "right" ? "text-right" : "text-left"
       }`}

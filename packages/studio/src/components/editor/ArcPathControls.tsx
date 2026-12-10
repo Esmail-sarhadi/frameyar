@@ -53,7 +53,7 @@ export const ArcPathControls = memo(function ArcPathControls({
           disabled={disabled}
           className="relative rounded-full transition-colors duration-200"
           style={{ width: 28, height: 16, background: arcPath.enabled ? P.accent : P.borderInput }}
-          title={arcPath.enabled ? "Disable arc motion" : "Enable arc motion"}
+          title={arcPath.enabled ? t("ui.disable-arc-motion") : t("ui.enable-arc-motion")}
         >
           <span
             className="absolute top-[2px] left-0 rounded-full transition-transform duration-200"
@@ -86,8 +86,8 @@ export const ArcPathControls = memo(function ArcPathControls({
               }}
               title={
                 arcPath.autoRotate
-                  ? "Disable auto-rotate along path"
-                  : "Rotate element to follow path tangent"
+                  ? t("ui.disable-auto-rotate-along-path")
+                  : t("ui.rotate-element-to-follow-path-tangent")
               }
             >
               <span

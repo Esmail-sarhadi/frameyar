@@ -18,6 +18,7 @@ import { OutOfSyncBadge } from "./OutOfSyncBadge";
 import { clipSpeedSuffix } from "./clipToolAttrs";
 import { ClipPeakTooltip } from "./ClipPeakTooltip";
 import { timeLayerPercent } from "./TimelineTimeLayer";
+import { useT } from "../../i18n";
 
 interface TimelineClipProps {
   el: TimelineElement;
@@ -85,6 +86,7 @@ export const TimelineClip = memo(function TimelineClip({
   onContextMenu,
   children,
 }: TimelineClipProps) {
+  const t = useT();
   const widthPx = clipWidthPx(el, pps);
   const handleOpacity = getClipHandleOpacity({ isHovered, isSelected, isDragging });
   const displayLabel = `${el.label || el.id || el.tag}${clipSpeedSuffix(el.playbackRate, el.automation)}`;
@@ -164,7 +166,7 @@ export const TimelineClip = memo(function TimelineClip({
       aria-description={
         isGestureActor || !capabilities.canMove
           ? undefined
-          : "Space picks up. Up and Down choose a new track. Enter drops. Escape cancels."
+          : t("ui.space-picks-up-up-and-down-choose-a-new-track")
       }
       className={clipClassName}
       style={style}

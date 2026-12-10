@@ -158,7 +158,7 @@ export function MediaSection({
                 className="flex h-6 items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-950 px-2 text-[10px] font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
               >
                 {copied ? <Check size={11} /> : <ClipboardList size={11} />}
-                <span>{copied ? "Copied" : "Copy"}</span>
+                <span>{copied ? t("ui.copied") : "Copy"}</span>
               </button>
             </div>
             <div
@@ -176,7 +176,7 @@ export function MediaSection({
               <div className="min-w-0">
                 <div className={LABEL}>{t("components.cutout")}</div>
                 <div className="mt-0.5 truncate text-[10px] text-panel-text-4">
-                  Create transparent {isVideo ? "WebM video" : "PNG image"}
+                  Create transparent {isVideo ? t("ui.webm-video") : t("ui.png-image")}
                 </div>
               </div>
               <button
@@ -189,12 +189,12 @@ export function MediaSection({
                 className="flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-panel-input px-2.5 text-[11px] font-medium text-panel-text-2 transition-colors hover:bg-panel-hover hover:text-panel-text-1 disabled:cursor-not-allowed disabled:opacity-50"
                 title={
                   canRemoveBackground
-                    ? "Remove background and save a transparent asset"
-                    : "Select a project-local image or video asset"
+                    ? t("ui.remove-background-and-save-a-transparent-asset")
+                    : t("ui.select-a-project-local-image-or-video-asset")
                 }
               >
                 <Scissors size={13} />
-                <span>{removeBusy ? "Working" : "Remove BG"}</span>
+                <span>{removeBusy ? "Working" : t("ui.remove-bg")}</span>
               </button>
             </div>
 

@@ -549,7 +549,7 @@ export const LayersPanel = memo(function LayersPanel({ host }: { host?: LayersPa
                   type="button"
                   onClick={(e) => toggleCollapse(layer.key, e)}
                   aria-expanded={!isCollapsed}
-                  aria-label={isCollapsed ? "Expand children" : "Collapse children"}
+                  aria-label={isCollapsed ? t("ui.expand-children") : t("ui.collapse-children")}
                   className="relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-neutral-500 hover:text-neutral-300 before:absolute before:-inset-1.5 before:content-['']"
                 >
                   <svg

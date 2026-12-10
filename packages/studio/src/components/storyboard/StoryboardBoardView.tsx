@@ -145,7 +145,7 @@ function BoardBar({
         </span>
         {canToggle && (
           <Button variant="ghost" size="sm" onClick={onToggle}>
-            {asWritten ? "Show as board" : "Show page as written"}
+            {asWritten ? t("ui.show-as-board") : t("ui.show-page-as-written")}
           </Button>
         )}
       </div>

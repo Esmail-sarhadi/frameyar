@@ -88,7 +88,7 @@ export function LintModal({
               <h2 className="text-sm font-semibold text-neutral-200">
                 {hasIssues
                   ? `${errors.length} error${errors.length !== 1 ? "s" : ""}, ${warnings.length} warning${warnings.length !== 1 ? "s" : ""}`
-                  : "All checks passed"}
+                  : t("ui.all-checks-passed")}
               </h2>
               <p className="text-xs text-neutral-500">{title}</p>
             </div>
@@ -115,7 +115,7 @@ export function LintModal({
                     : "bg-accent hover:bg-accent-hover text-on-accent"
               }`}
             >
-              {copied ? "Copied!" : copyFailed ? "Copy failed. Check permissions" : "Copy to Agent"}
+              {copied ? t("ui.copied-2") : copyFailed ? t("ui.copy-failed-check-permissions") : t("ui.copy-to-agent")}
             </button>
           </div>
         )}

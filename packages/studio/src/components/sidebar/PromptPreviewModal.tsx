@@ -117,10 +117,10 @@ export function PromptPreviewModal({
             onClick={handleCopy}
           >
             {copyState === "copied"
-              ? "Copied!"
+              ? t("ui.copied-2")
               : copyState === "failed"
-                ? "Copy failed"
-                : "Copy prompt"}
+                ? t("ui.copy-failed")
+                : t("ui.copy-prompt")}
           </button>
         </div>
       </div>

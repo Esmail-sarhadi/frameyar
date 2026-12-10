@@ -17,6 +17,7 @@ import { isAudioOrVideoTimelineElement } from "../../utils/timelineInspector";
 import { getTimelineElementIdentity } from "../lib/timelineElementHelpers";
 import type { TimelineElement } from "../store/playerStore";
 import type { UseAutomationLanesResult } from "./useAutomationLanes";
+import { useT } from "../../i18n";
 
 /** Which shared rows one clip draws into, and with which of its lanes. */
 interface ClipLaneRow {
@@ -56,6 +57,7 @@ function ClipAutomationLanes({
 }) {
   // Beats inside this clip, in the clip's own frame — the lane's times are
   // clip-local, and a beat outside the clip can never be snapped to anyway.
+  const t = useT();
   const snapTimes = useMemo(
     () =>
       (beatTimes ?? [])
@@ -112,7 +114,7 @@ function ClipAutomationLanes({
               isCarveLane(lane.target, bound.chain)
                 ? "Owned by the voiceover carve and re-derived on every analysis. Change strength in the FX rack, or turn the carve off to edit these by hand."
                 : bound.readOnly
-                  ? "Read-only here."
+                  ? t("ui.read-only-here")
                   : undefined
             }
             rangeSelection={

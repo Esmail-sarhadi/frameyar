@@ -97,7 +97,7 @@ export const SnapToolbar = memo(function SnapToolbar() {
           }`}
           onClick={() => setMotionPathArmed(!motionPathArmed)}
           title={
-            motionPathArmed ? "Click the canvas to set the destination" : "Set motion destination"
+            motionPathArmed ? t("ui.click-the-canvas-to-set-the-destination") : t("ui.set-motion-destination")
           }
           aria-label={t("components.set-motion-destination")}
         >
@@ -107,7 +107,7 @@ export const SnapToolbar = memo(function SnapToolbar() {
       {(
         [
           ["rulerVisible", "Ruler", Ruler],
-          ["safeMarginsVisible", "Safe margins", FrameCorners],
+          ["safeMarginsVisible", t("ui.safe-margins"), FrameCorners],
         ] as const
       ).map(([key, label, Icon]) => {
         const visible = key === "rulerVisible" ? rulerVisible : safeMarginsVisible;

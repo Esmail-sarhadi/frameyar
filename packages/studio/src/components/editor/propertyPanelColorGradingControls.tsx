@@ -402,7 +402,7 @@ export function ColorGradingControls({
                   lutInputRef.current?.click();
                 }}
                 className="flex h-8 w-8 items-center justify-center rounded-md bg-panel-input text-panel-text-4 transition-colors hover:bg-panel-hover hover:text-panel-text-1 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
-                title={lutImporting ? "Importing…" : "Import .cube LUT"}
+                title={lutImporting ? t("ui.importing") : t("ui.import-cube-lut")}
                 aria-label={t("components.import-cube-lut")}
                 aria-busy={lutImporting}
               >
@@ -520,7 +520,7 @@ export function ColorGradingControls({
           <div className="grid min-w-0 gap-1.5 rounded-md border border-panel-border bg-panel-input/40 p-1.5 shadow-xl shadow-black/20">
             <div className="flex min-w-0 items-center gap-2 px-0.5">
               <span className={`${LABEL} min-w-0 flex-1 truncate`}>
-                {detailSettings === "vignette" ? "Vignette settings" : "Grain settings"}
+                {detailSettings === "vignette" ? t("ui.vignette-settings") : t("ui.grain-settings")}
               </span>
               <button
                 type="button"

@@ -82,7 +82,7 @@ const LoopButton = memo(function LoopButton({
         className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-30 ${
           loopEnabled ? "text-accent-ink" : "text-neutral-500 hover:text-neutral-200"
         }`}
-        aria-label={loopEnabled ? "Disable loop playback" : "Enable loop playback"}
+        aria-label={loopEnabled ? t("ui.disable-loop-playback") : t("ui.enable-loop-playback")}
         aria-pressed={loopEnabled}
       >
         <svg
@@ -113,6 +113,7 @@ const FullscreenButton = memo(function FullscreenButton({
   isFullscreen: boolean;
   onToggleFullscreen: () => void;
 }) {
+  const t = useT();
   const fsKey = keyHint("fullscreen", useStudioKeys());
   return (
     <Tooltip label={isFullscreen ? `Exit fullscreen (${fsKey})` : `Enter fullscreen (${fsKey})`}>
@@ -125,7 +126,7 @@ const FullscreenButton = memo(function FullscreenButton({
         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
           isFullscreen ? "text-accent-ink" : "text-neutral-500 hover:text-neutral-200"
         }`}
-        aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+        aria-label={isFullscreen ? t("ui.exit-fullscreen") : t("ui.enter-fullscreen")}
       >
         <svg
           width="13"
@@ -181,6 +182,7 @@ export const PlayerControls = memo(function PlayerControls({
   onToggleFullscreen,
   shortcutSections,
 }: PlayerControlsProps) {
+  const t = useT();
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const duration = usePlayerStore((s) => s.duration);
   const timelineReady = usePlayerStore((s) => s.timelineReady);
@@ -238,7 +240,7 @@ export const PlayerControls = memo(function PlayerControls({
         }}
       >
         <Tooltip
-          label={timeDisplayMode === "time" ? "Switch to frame display" : "Switch to time display"}
+          label={timeDisplayMode === "time" ? t("ui.switch-to-frame-display") : t("ui.switch-to-time-display")}
         >
           <button
             type="button"

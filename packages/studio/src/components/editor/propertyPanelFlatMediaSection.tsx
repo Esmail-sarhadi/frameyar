@@ -178,7 +178,7 @@ export function FlatMediaSection({
           className="flex shrink-0 items-center gap-1 text-[10px] text-panel-text-3 hover:text-panel-text-1"
         >
           {copied ? <Check size={11} /> : <ClipboardList size={11} />}
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("ui.copied") : "Copy"}
         </button>
       </div>
       {isVisualMedia && (
@@ -198,11 +198,11 @@ export function FlatMediaSection({
               className="flex items-center gap-1 text-[10px] font-medium text-accent-ink disabled:cursor-not-allowed disabled:opacity-50"
               title={
                 canRemoveBackground
-                  ? "Remove background and save a transparent asset"
-                  : "Select a project-local image or video asset"
+                  ? t("ui.remove-background-and-save-a-transparent-asset")
+                  : t("ui.select-a-project-local-image-or-video-asset")
               }
             >
-              {removeBusy ? "Working" : "Remove BG"}
+              {removeBusy ? "Working" : t("ui.remove-bg")}
             </button>
           </div>
           <FlatSelectRow
@@ -313,7 +313,7 @@ export function FlatMediaSection({
             <FlatSelectRow
               label={t("components.speed-preset")}
               value=""
-              options={[{ value: "", label: "Choose…" }, ...SPEED_PRESET_OPTIONS]}
+              options={[{ value: "", label: t("ui.choose") }, ...SPEED_PRESET_OPTIONS]}
               tier="default"
               onChange={(id) => id && rate.onApplyPreset(id as SpeedPresetId)}
             />

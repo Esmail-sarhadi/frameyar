@@ -6,6 +6,7 @@ import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
 import type { DomEditSelection } from "./domEditing";
 import { FLAT_PREVIEW_GRID } from "./propertyPanelFlatPrimitives";
 import type { ElementTiming } from "./propertyPanelFlatTimingDerivation";
+import { useT } from "../../i18n";
 
 export const MEDIA_TREATMENT_OVERLAY_TAG = "media-treatment-overlay";
 
@@ -35,6 +36,7 @@ export function FlatOverlaysSection({
 }: {
   onAddOverlay: (name: string) => Promise<void>;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const { blocks, loading, error } = useBlockCatalog();
   const overlays = filterMediaTreatmentOverlays(blocks);
@@ -99,7 +101,7 @@ export function FlatOverlaysSection({
             />
           </span>
           <span className="block truncate px-2 py-1.5 text-[10px] text-panel-text-2">
-            {adding === overlay.name ? "Adding…" : overlay.title}
+            {adding === overlay.name ? t("ui.adding") : overlay.title}
           </span>
         </button>
       ))}

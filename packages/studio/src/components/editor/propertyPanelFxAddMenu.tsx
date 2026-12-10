@@ -137,8 +137,8 @@ export function FxAddMenu({
             }
             onFocus={levelled ? undefined : () => onAuditionLevel?.(true)}
           >
-            {levelled ? "Remove levelling" : "Even Out Levels"}
-            {auditioningLevel ? <span className="hf-fx-add-working"> measuring…</span> : null}
+            {levelled ? t("ui.remove-levelling") : t("ui.even-out-levels")}
+            {auditioningLevel ? <span className="hf-fx-add-working"> {t("ui.measuring")}</span> : null}
           </button>
         ) : null}
         <button

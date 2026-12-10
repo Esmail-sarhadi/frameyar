@@ -224,6 +224,7 @@ function isPictureClip(tag: string): boolean {
 }
 
 function FreezeFrameItem({ element, currentTime, onClose }: Omit<ClipMenuToolItemsProps, "group">) {
+  const t = useT();
   const { onFreezeFrame } = useTimelineEditContextOptional();
   if (!onFreezeFrame || element.tag.trim().toLowerCase() !== "video") return null;
   const inside = currentTime > element.start && currentTime < element.start + element.duration;
@@ -238,7 +239,7 @@ function FreezeFrameItem({ element, currentTime, onClose }: Omit<ClipMenuToolIte
         onClose();
       }}
     >
-      <span>{inside ? "Freeze frame" : "Freeze frame (move playhead inside clip)"}</span>
+      <span>{inside ? t("ui.freeze-frame") : t("ui.freeze-frame-move-playhead-inside-clip")}</span>
     </button>
   );
 }

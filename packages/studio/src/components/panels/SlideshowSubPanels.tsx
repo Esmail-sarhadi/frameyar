@@ -523,9 +523,9 @@ export function HotspotTool({
           disabled={!elementKey || !targetSequenceId}
           title={
             !elementKey
-              ? "Select an element on the canvas first"
+              ? t("ui.select-an-element-on-the-canvas-first")
               : !targetSequenceId
-                ? "Choose a target branch first"
+                ? t("ui.choose-a-target-branch-first")
                 : undefined
           }
           className="px-3 py-1.5 rounded-sm bg-accent enabled:hover:bg-accent-hover enabled:active:scale-[0.98] text-on-accent text-[11px] font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"

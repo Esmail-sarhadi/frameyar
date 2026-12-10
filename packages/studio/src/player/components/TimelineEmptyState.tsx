@@ -94,8 +94,8 @@ export function TimelineEmptyState({
               </svg>
               <span className="text-[13px] text-neutral-500">
                 {onFileDrop
-                  ? "Drop media here or describe your video to start"
-                  : "Describe your video to start creating"}
+                  ? t("ui.drop-media-here-or-describe-your-video-to-star")
+                  : t("ui.describe-your-video-to-start-creating")}
               </span>
             </>
           )}

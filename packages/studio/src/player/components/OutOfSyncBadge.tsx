@@ -49,7 +49,7 @@ function SyncMenu({
         role="menuitem"
         className={ROW}
         disabled={!onLinkEdit || moveStart === null}
-        title={moveStart === null ? "Would move the clip before 0:00" : undefined}
+        title={moveStart === null ? t("ui.would-move-the-clip-before-0-00") : undefined}
         onClick={() => {
           if (moveStart !== null)
             void onLinkEdit?.({ kind: "move-into-sync", element: el, start: moveStart });
@@ -62,7 +62,7 @@ function SyncMenu({
         role="menuitem"
         className={ROW}
         disabled={!onLinkEdit || slipMediaStart === null}
-        title={slipMediaStart === null ? "Would slip before the start of the file" : undefined}
+        title={slipMediaStart === null ? t("ui.would-slip-before-the-start-of-the-file") : undefined}
         onClick={() => {
           if (slipMediaStart !== null) {
             void onLinkEdit?.({ kind: "slip-into-sync", element: el, mediaStart: slipMediaStart });

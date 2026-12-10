@@ -104,6 +104,7 @@ export function deriveUsedPaths(elements: Array<{ src?: string }>): Set<string> 
 /** Import trigger. An import is an await, so the button owns the pending state
  *  instead of leaving the author clicking a control that looks idle. */
 function ImportButton({ importing, onClick }: { importing: boolean; onClick: () => void }) {
+  const t = useT();
   return (
     <button
       onClick={onClick}
@@ -140,7 +141,7 @@ function ImportButton({ importing, onClick }: { importing: boolean; onClick: () 
           <path d="M12 5v14M5 12h14" />
         </svg>
       )}
-      {importing ? "Importing…" : "Import media"}
+      {importing ? t("ui.importing") : t("ui.import-media")}
     </button>
   );
 }
@@ -369,7 +370,7 @@ export const AssetsTab = memo(function AssetsTab({
                   : "text-panel-text-3 hover:text-panel-text-1"
               }`}
             >
-              {m === "local" ? "This project" : "All projects"}
+              {m === "local" ? t("ui.this-project") : t("ui.all-projects")}
             </button>
           ))}
         </div>

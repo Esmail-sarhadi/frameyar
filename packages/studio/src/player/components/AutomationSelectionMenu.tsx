@@ -66,7 +66,7 @@ export const AutomationSelectionMenu = memo(function AutomationSelectionMenu({
         type="button"
         className={row}
         disabled={!canSimplify}
-        title={canSimplify ? undefined : "Fewer than three points in the selection"}
+        title={canSimplify ? undefined : t("ui.fewer-than-three-points-in-the-selection")}
         onClick={() => {
           onSimplify();
           onClose();

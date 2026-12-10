@@ -73,7 +73,7 @@ export function InspectorHeaderActions({
             ? "text-accent-ink"
             : "text-neutral-500 hover:bg-neutral-800 hover:text-neutral-300"
         }`}
-        title={copied ? "Copied!" : "Copy element info to clipboard"}
+        title={copied ? t("ui.copied-2") : t("ui.copy-element-info-to-clipboard")}
       >
         <svg
           width="13"

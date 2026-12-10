@@ -141,10 +141,10 @@ export function KeyframeDiamondContextMenu({
           }}
         >
           {copyStatus === "copied"
-            ? "Copied!"
+            ? t("ui.copied-2")
             : copyStatus === "failed"
-              ? "Copy failed. Check permissions"
-              : "Copy Properties"}
+              ? t("ui.copy-failed-check-permissions")
+              : t("ui.copy-properties")}
         </button>
       )}
 

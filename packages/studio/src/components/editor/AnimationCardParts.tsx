@@ -8,6 +8,7 @@ import {
   clampPropertyValue,
 } from "./gsapAnimationConstants";
 import { P } from "./panelTokens";
+import { useT } from "../../i18n";
 
 export const BOOLEAN_PROPS = new Set(["visibility"]);
 const STRING_PROPS = new Set(["filter", "clipPath"]);
@@ -78,6 +79,7 @@ export function PropertyRow({
   onRemove: () => void;
   removeTitle: string;
 }) {
+  const t = useT();
   if (BOOLEAN_PROPS.has(prop)) {
     const isVisible = val === "visible" || val === 1;
     return (
@@ -93,7 +95,7 @@ export function PropertyRow({
             onClick={() => onCommit(isVisible ? "hidden" : "visible")}
             className="shrink-0 rounded-full transition-colors duration-200 relative"
             style={{ width: 28, height: 16, background: isVisible ? P.accent : P.borderInput }}
-            title={isVisible ? "Visible: click to hide" : "Hidden: click to show"}
+            title={isVisible ? t("ui.visible-click-to-hide") : t("ui.hidden-click-to-show")}
           >
             <span
               className="absolute top-[2px] left-0 rounded-full transition-transform duration-200"

@@ -54,7 +54,7 @@ export function LinkedSelectionToggle() {
         label={
           linkedSelection
             ? `Linked Selection on: a click selects both halves (${heldHint({ alt: true }, "click", "-")} for one)`
-            : "Linked Selection off: a click selects one clip"
+            : t("ui.linked-selection-off-a-click-selects-one-clip")
         }
       >
         <button

@@ -190,7 +190,7 @@ export function EditPopover({ rangeStart, rangeEnd, anchorX, anchorY, onClose }:
                 : "bg-neutral-800/70 text-neutral-200 border-neutral-700/50 hover:bg-neutral-800"
             } disabled:opacity-50 disabled:cursor-not-allowed`}
           >
-            {copiedPromptOnly ? "Prompt Copied!" : "Copy Prompt"}
+            {copiedPromptOnly ? t("ui.prompt-copied") : t("ui.copy-prompt-2")}
           </button>
           <button
             onClick={handleCopy}
@@ -200,7 +200,7 @@ export function EditPopover({ rangeStart, rangeEnd, anchorX, anchorY, onClose }:
                 : "bg-studio-accent/15 text-accent-ink border border-studio-accent/25 hover:bg-studio-accent/25"
             }`}
           >
-            {copiedAgentPrompt ? "Copied!" : "Copy to Agent"}
+            {copiedAgentPrompt ? t("ui.copied-2") : t("ui.copy-to-agent")}
             {!copiedAgentPrompt && (
               <span className="text-[9px] text-text-muted ml-1.5">Cmd+Enter</span>
             )}

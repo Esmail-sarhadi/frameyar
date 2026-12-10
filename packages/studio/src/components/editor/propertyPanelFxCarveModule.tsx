@@ -216,7 +216,7 @@ export function FxCarveModule({
           type="button"
           className="hf-fx-bypass hf-fx-carve-toggle rounded-[3px] border border-panel-border-input px-1.5 py-0.5 font-mono text-[9px] text-panel-text-2 hover:text-panel-text-0 disabled:opacity-40"
           aria-pressed={on}
-          title={on ? "Switch the carve off" : "Switch the carve on"}
+          title={on ? t("ui.switch-the-carve-off") : t("ui.switch-the-carve-on")}
           disabled={disabled}
           onClick={() => {
             onCarveChange({ ...carve, enabled: !on });
@@ -419,6 +419,7 @@ function CarveAnalysis({
   automatedTargets?: ReadonlySet<string>;
   liveAutomationValues?: ReadonlyMap<string, number>;
 }) {
+  const t = useT();
   if (analysing) {
     return (
       <p className="hf-fx-carve-working flex items-center justify-center gap-1.5 border-t border-panel-border-input py-2 text-[10px] text-panel-text-2">
@@ -449,7 +450,7 @@ function CarveAnalysis({
   if (nodes.length === 0) {
     return (
       <p className="hf-fx-carve-working border-t border-panel-border-input py-1.5 text-center text-[10px] text-panel-text-2">
-        {hasSources ? "Nothing analysed yet." : "Pick the voices this bed should make room for."}
+        {hasSources ? t("ui.nothing-analysed-yet") : t("ui.pick-the-voices-this-bed-should-make-room-for")}
       </p>
     );
   }

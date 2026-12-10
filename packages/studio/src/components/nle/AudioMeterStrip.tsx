@@ -465,6 +465,7 @@ function MeterStrip({
   onCommit: (id: string | null, volume: number) => void;
   clipLight?: ReactNode;
 }) {
+  const t = useT();
   const refs = [
     useRef<HTMLDivElement>(null),
     useRef<HTMLDivElement>(null),
@@ -489,7 +490,7 @@ function MeterStrip({
       >
         <Fader
           label={`${strip.label} volume`}
-          title={strip.id === null ? "Preview monitor volume" : `${strip.label} volume`}
+          title={strip.id === null ? t("ui.preview-monitor-volume") : `${strip.label} volume`}
           volume={strip.volume}
           maxPosition={strip.id === null ? audioGainToFaderPosition(1) : AUDIO_GAIN_FADER_MAX}
           onLive={(v) => onLive(strip.id, v)}
