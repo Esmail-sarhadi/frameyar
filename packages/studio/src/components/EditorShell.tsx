@@ -22,6 +22,7 @@ import { StudioAgentTools } from "../webmcp/StudioAgentTools";
 import type { TimelineDropPlacement } from "../player/components/timelineCallbacks";
 import type { TimelineProps } from "../player/components/TimelineTypes";
 import { Dock } from "./dock/Dock";
+import { useT } from "../i18n";
 
 type RenderClipContent = (
   element: TimelineElement,
@@ -284,6 +285,7 @@ function EditorShellBody({
   clipMenuItems,
   splitShortcut,
 }: EditorShellBodyProps) {
+  const t = useT();
   const { updateCompositionStack, containerRef } = useNLEContext();
 
   // The caption track's blocks are seek targets; CaptionTimeline took an onSeek
@@ -337,8 +339,7 @@ function EditorShellBody({
                 <div className="border-t border-neutral-800/30 shrink-0" style={{ height: 60 }}>
                   <div className="flex items-center gap-1.5 px-2 py-0.5">
                     <span className="text-[9px] font-medium text-neutral-500 uppercase tracking-wider">
-                      Captions
-                    </span>
+                      {t("components.captions")}</span>
                   </div>
                   <CaptionTimeline pixelsPerSecond={100} onSeek={seekCaptionTime} />
                 </div>

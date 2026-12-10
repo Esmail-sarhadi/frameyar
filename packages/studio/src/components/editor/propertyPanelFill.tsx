@@ -147,7 +147,7 @@ export function ImageFillField({
     <div className="space-y-4">
       <div className="grid min-w-0 gap-1.5">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-          <span className={LABEL}>Project asset</span>
+          <span className={LABEL}>{t("components.project-asset")}</span>
           <button
             type="button"
             disabled={disabled || uploading}
@@ -165,7 +165,7 @@ export function ImageFillField({
             ref={fileInputRef}
             type="file"
             accept="image/*"
-            aria-label="Upload image asset"
+            aria-label={t("components.upload-image-asset")}
             disabled={disabled || uploading}
             className="hidden"
             onChange={async (event) => {
@@ -217,13 +217,12 @@ export function ImageFillField({
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-neutral-800 bg-neutral-900/50 px-3 py-3 text-[11px] leading-5 text-neutral-500">
-            No image assets yet. Upload one here and Studio will also add it to the Assets tab.
-          </div>
+            {t("components.no-image-assets-yet-upload-one")}</div>
         )}
       </div>
 
       <DetailField
-        label="External URL"
+        label={t("components.external-url")}
         value={externalUrlValue}
         disabled={disabled}
         onCommit={(next) => commitImage(next.trim())}
@@ -368,8 +367,7 @@ export function GradientField({
               }}
               className="h-4 w-4 rounded-sm border-neutral-700 bg-neutral-950 text-accent-ink focus:ring-panel-accent"
             />
-            Repeat
-          </label>
+            {t("components.repeat")}</label>
           <button
             type="button"
             disabled={disabled}
@@ -386,8 +384,7 @@ export function GradientField({
             className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 text-[11px] font-medium text-neutral-300 transition-colors hover:border-neutral-600 hover:text-text-0 disabled:cursor-not-allowed disabled:text-neutral-600"
           >
             <ReverseGradientIcon size={16} />
-            Reverse
-          </button>
+            {t("components.reverse")}</button>
         </div>
       </div>
 
@@ -411,7 +408,7 @@ export function GradientField({
       {parsed.kind === "radial" && (
         <div className={RESPONSIVE_GRID}>
           <SelectField
-            label="Shape"
+            label={t("components.shape")}
             value={parsed.shape}
             disabled={disabled}
             onChange={(next) => patch({ shape: next as GradientModel["shape"] })}
@@ -430,7 +427,7 @@ export function GradientField({
       {(parsed.kind === "radial" || parsed.kind === "conic") && (
         <div className={RESPONSIVE_GRID}>
           <div className="grid min-w-0 gap-1.5">
-            <span className={LABEL}>Center X</span>
+            <span className={LABEL}>{t("components.center-x")}</span>
             <SliderControl
               trackName="Center X"
               value={parsed.centerX}
@@ -444,7 +441,7 @@ export function GradientField({
             />
           </div>
           <div className="grid min-w-0 gap-1.5">
-            <span className={LABEL}>Center Y</span>
+            <span className={LABEL}>{t("components.center-y")}</span>
             <SliderControl
               trackName="Center Y"
               value={parsed.centerY}
@@ -462,7 +459,7 @@ export function GradientField({
 
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className={LABEL}>Stops</span>
+          <span className={LABEL}>{t("components.stops")}</span>
           <button
             type="button"
             disabled={disabled || parsed.stops.length >= 6}
@@ -471,8 +468,7 @@ export function GradientField({
             className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 text-[11px] font-medium text-neutral-300 transition-colors hover:border-neutral-600 hover:text-text-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:text-neutral-600"
           >
             <Plus size={12} />
-            Add stop
-          </button>
+            {t("components.add-stop")}</button>
         </div>
         <div className="space-y-3">
           {parsed.stops.map((stop, index) => (
@@ -487,7 +483,7 @@ export function GradientField({
                 onCommit={(next) => updateStop(index, { color: next })}
               />
               <DetailField
-                label="Pos"
+                label={t("components.pos")}
                 value={`${Math.round(stop.position)}%`}
                 disabled={disabled}
                 onCommit={(next) =>

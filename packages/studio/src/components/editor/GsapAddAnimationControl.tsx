@@ -59,10 +59,9 @@ export function GsapAddAnimationControl({
           type="button"
           onClick={() => setOpen(true)}
           className={styles.trigger}
-          title="Add a new animation effect to this element"
+          title={t("components.add-a-new-animation-effect-to")}
         >
-          + Add effect
-        </button>
+          {t("components.add-effect")}</button>
       )}
     </div>
   );

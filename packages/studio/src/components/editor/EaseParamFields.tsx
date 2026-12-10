@@ -44,6 +44,7 @@ export function EaseBezierField({
   tuple: Pts;
   onCommit: (ease: string) => void;
 }) {
+  const t = useT();
   const text = tuple.join(", ");
   const inputRef = useRef<HTMLInputElement>(null);
   const errorId = useId();
@@ -82,7 +83,7 @@ export function EaseBezierField({
           ref={inputRef}
           type="text"
           defaultValue={text}
-          aria-label="Cubic bezier control points"
+          aria-label={t("components.cubic-bezier-control-points")}
           aria-invalid={error !== null}
           aria-describedby={error ? errorId : undefined}
           onInput={() => setError(null)}
@@ -171,11 +172,12 @@ export function SpringBounceField({
   springBounce: number;
   onCommit: (ease: string) => void;
 }) {
+  const t = useT();
   return (
     <div className="mt-1.5 flex items-center gap-2 px-0.5 text-[10px] text-neutral-400">
-      <span aria-hidden="true">Bounce</span>
+      <span aria-hidden="true">{t("components.bounce")}</span>
       <NumericCommitInput
-        label="Spring bounce"
+        label={t("components.spring-bounce")}
         value={springBounce}
         min={0}
         max={1}
@@ -202,9 +204,9 @@ export function WiggleField({
   return (
     <div className="mt-1.5 flex items-center gap-2 px-0.5 text-[10px] text-neutral-400">
       <div className="flex items-center gap-1">
-        <span aria-hidden="true">Count</span>
+        <span aria-hidden="true">{t("components.count")}</span>
         <NumericCommitInput
-          label="Wiggle count"
+          label={t("components.wiggle-count")}
           value={config.wiggles}
           min={1}
           step={1}
@@ -215,7 +217,7 @@ export function WiggleField({
       <div className="flex items-center gap-1">
         <span aria-hidden="true">{t("components.type")}</span>
         <select
-          aria-label="Wiggle type"
+          aria-label={t("components.wiggle-type")}
           value={config.type}
           onChange={(event) => {
             if (isWiggleType(event.currentTarget.value)) {
@@ -232,9 +234,9 @@ export function WiggleField({
         </select>
       </div>
       <div className="flex items-center gap-1">
-        <span aria-hidden="true">Amplitude</span>
+        <span aria-hidden="true">{t("components.amplitude")}</span>
         <NumericCommitInput
-          label="Wiggle amplitude"
+          label={t("components.wiggle-amplitude")}
           value={amplitude}
           min={0}
           max={1}

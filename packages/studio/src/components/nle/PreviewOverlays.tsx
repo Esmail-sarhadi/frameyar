@@ -94,7 +94,7 @@ export function PreviewOverlays({
         {/* Mode indicator + explicit exit */}
         <div className="pointer-events-auto absolute top-2 left-1/2 -translate-x-1/2 z-60 flex items-center gap-2 rounded-full border border-studio-accent/40 bg-black/70 px-2.5 py-1">
           <span className="h-1.5 w-1.5 rounded-full bg-studio-accent" aria-hidden="true" />
-          <span className="text-2xs text-neutral-200">Editing captions</span>
+          <span className="text-2xs text-neutral-200">{t("components.editing-captions")}</span>
           <button
             type="button"
             onClick={exitCaptionMode}
@@ -154,8 +154,7 @@ export function PreviewOverlays({
           onClick={enterCaptionMode}
           className="pointer-events-auto absolute top-2 left-1/2 -translate-x-1/2 z-60 rounded-full border border-neutral-700 bg-black/60 px-2.5 py-1 text-2xs text-neutral-300 transition-colors hover:border-studio-accent/50 hover:text-accent-ink focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-studio-accent"
         >
-          Edit captions
-        </button>
+          {t("components.edit-captions")}</button>
       )}
     </>
   );

@@ -2,6 +2,7 @@ import { useState, useCallback, memo } from "react";
 import { trackStudioEvent } from "../../utils/studioTelemetry";
 import { Tooltip } from "../../components/ui";
 import { useContextMenuDismiss } from "../../hooks/useContextMenuDismiss";
+import { useT } from "../../i18n";
 
 const SPEED_OPTIONS = [0.25, 0.5, 1, 1.5, 2] as const;
 
@@ -16,6 +17,7 @@ export const SpeedMenu = memo(function SpeedMenu({
   setPlaybackRate,
   disabled,
 }: SpeedMenuProps) {
+  const t = useT();
   const [showSpeedMenu, setShowSpeedMenu] = useState(false);
   const closeMenu = useCallback(() => setShowSpeedMenu(false), []);
   // Ref on the container (trigger + menu) so trigger clicks toggle instead of
@@ -24,14 +26,14 @@ export const SpeedMenu = memo(function SpeedMenu({
 
   return (
     <div ref={speedMenuContainerRef} className="relative shrink-0">
-      <Tooltip label="Playback speed">
+      <Tooltip label={t("player.playback-speed")}>
         <button
           type="button"
           onClick={() => setShowSpeedMenu((v) => !v)}
           disabled={disabled}
           aria-haspopup="menu"
           aria-expanded={showSpeedMenu}
-          aria-label="Playback speed"
+          aria-label={t("player.playback-speed")}
           className="h-7 w-8 rounded-md font-mono text-[10px] tabular-nums text-neutral-500 transition-colors hover:text-neutral-200 disabled:opacity-30"
         >
           {playbackRate === 1 ? "1x" : `${playbackRate}x`}
@@ -40,7 +42,7 @@ export const SpeedMenu = memo(function SpeedMenu({
       {showSpeedMenu && (
         <div
           role="menu"
-          aria-label="Playback speed options"
+          aria-label={t("player.playback-speed-options")}
           className="absolute bottom-full right-0 mb-1.5 rounded-lg shadow-xl z-50 min-w-[56px] overflow-hidden"
           style={{ background: "#161618", border: "1px solid rgba(255,255,255,0.08)" }}
         >

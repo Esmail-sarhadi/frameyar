@@ -2,8 +2,10 @@ import { buildProjectApiPath } from "../utils/projectRouting";
 import { useEffect, useState } from "react";
 import { IMAGE_EXT, VIDEO_EXT, AUDIO_EXT } from "../utils/mediaTypes";
 import { encodeUrlPath } from "@hyperframes/parsers";
+import { useT } from "../i18n";
 
 function MediaErrorPanel({ name, filePath }: { name: string; filePath: string }) {
+  const t = useT();
   return (
     <div className="flex flex-col items-center justify-center h-full p-4 bg-neutral-950 gap-2">
       <svg
@@ -23,13 +25,13 @@ function MediaErrorPanel({ name, filePath }: { name: string; filePath: string })
       <span className="text-sm text-neutral-400 font-medium">{name}</span>
       <span className="text-[11px] text-neutral-600 font-mono">{filePath}</span>
       <span className="text-[10px] text-neutral-500">
-        Couldn't load this file. It may be missing or corrupt
-      </span>
+        {t("components.couldn-t-load-this-file-it")}</span>
     </div>
   );
 }
 
 export function MediaPreview({ projectId, filePath }: { projectId: string; filePath: string }) {
+  const t = useT();
   const serveUrl = buildProjectApiPath(projectId, `/preview/${encodeUrlPath(filePath)}`);
   const name = filePath.split("/").pop() ?? filePath;
   const [failure, setFailure] = useState<{ source: string; failed: boolean }>({
@@ -115,7 +117,7 @@ export function MediaPreview({ projectId, filePath }: { projectId: string; fileP
       </svg>
       <span className="text-sm text-neutral-400 font-medium">{name}</span>
       <span className="text-[11px] text-neutral-600 font-mono">{filePath}</span>
-      <span className="text-[10px] text-neutral-600">Binary file: preview not available</span>
+      <span className="text-[10px] text-neutral-600">{t("components.binary-file-preview-not-available")}</span>
     </div>
   );
 }

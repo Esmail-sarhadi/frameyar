@@ -144,7 +144,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
   if (selectedSegmentIds.size === 0) {
     return (
       <div className="flex items-center justify-center h-full px-4 text-center">
-        <p className="text-xs text-neutral-500">Select caption words to edit their style</p>
+        <p className="text-xs text-neutral-500">{t("captions.select-caption-words-to-edit-their")}</p>
       </div>
     );
   }
@@ -174,7 +174,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
           <span className="text-2xs text-neutral-500">{countLabel}</span>
         </div>
         {/* Tab switcher */}
-        <div className="flex gap-1" role="tablist" aria-label="Caption editing tabs">
+        <div className="flex gap-1" role="tablist" aria-label={t("captions.caption-editing-tabs")}>
           <button
             type="button"
             role="tab"
@@ -229,7 +229,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
             </Row>
           </Section>
 
-          <Section label="Transform">
+          <Section label={t("captions.transform")}>
             <Row label={t("captions.scale")}>
               <NumberField
                 value={scaleX}
@@ -239,7 +239,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
                 onCommit={(v) => handleStyleChange({ scaleX: v, scaleY: v })}
               />
             </Row>
-            <Row label="Rotation">
+            <Row label={t("captions.rotation")}>
               <NumberField
                 value={rotation}
                 mixed={rotationMixed}

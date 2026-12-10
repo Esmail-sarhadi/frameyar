@@ -17,6 +17,7 @@ import { AudioRow } from "./AudioRow";
 import { GlobalAssetsView } from "./GlobalAssetsView";
 import { AssetCard, FontRow } from "./AssetCard";
 import { studioApiFetch } from "../../utils/studioApiFetch";
+import { useT } from "../../i18n";
 
 interface AssetsTabProps {
   projectId: string;
@@ -157,6 +158,7 @@ function EmptyState({
   onImport?: AssetsTabProps["onImport"];
   fileInputRef: RefObject<HTMLInputElement | null>;
 }) {
+  const t = useT();
   if (searchQuery) {
     return (
       <div className="flex flex-col items-center justify-center h-full px-4 gap-2">
@@ -168,8 +170,7 @@ function EmptyState({
           onClick={onClearSearch}
           className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-panel-input text-panel-text-3 hover:text-panel-text-1 active:scale-[0.98] transition-colors"
         >
-          Clear search
-        </button>
+          {t("components.clear-search")}</button>
       </div>
     );
   }
@@ -193,16 +194,14 @@ function EmptyState({
         <line x1="12" y1="3" x2="12" y2="15" strokeLinecap="round" />
       </svg>
       <p className="text-[10px] text-neutral-600 text-center">
-        Drop media files here or choose files to get started
-      </p>
+        {t("components.drop-media-files-here-or-choose")}</p>
       {onImport && (
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
           className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-panel-input text-panel-text-3 hover:text-panel-text-1 active:scale-[0.98] transition-colors"
         >
-          Choose files
-        </button>
+          {t("components.choose-files")}</button>
       )}
     </div>
   );
@@ -216,6 +215,7 @@ export const AssetsTab = memo(function AssetsTab({
   onRename,
   onAddAssetToTimeline,
 }: AssetsTabProps) {
+  const t = useT();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const [copyFeedback, setCopyFeedback] = useState<CopyFeedback>(null);
@@ -398,8 +398,8 @@ export const AssetsTab = memo(function AssetsTab({
           <SearchInput
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search assets..."
-            aria-label="Search assets"
+            placeholder={t("components.search-assets-2")}
+            aria-label={t("components.search-assets")}
             className="mb-2"
           />
         )}

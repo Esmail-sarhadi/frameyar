@@ -239,8 +239,7 @@ export const FileTree = memo(function FileTree({
       {hasFileOps && (
         <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-neutral-800/50 shrink-0">
           <span className="text-[10px] font-semibold tracking-wider text-neutral-600 uppercase">
-            Files
-          </span>
+            {t("components.files")}</span>
           <div className="flex items-center gap-0.5">
             <button
               onClick={() => handleNewFile("")}

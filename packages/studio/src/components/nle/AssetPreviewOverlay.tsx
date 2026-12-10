@@ -17,6 +17,7 @@ import { useAssetPreviewStore } from "../../utils/assetPreviewStore";
 import { usePlayerStore } from "../../player/store/playerStore";
 import { shouldDismissAssetPreview } from "../../utils/assetPreviewDismiss";
 import { resolveMediaPreviewUrl } from "../../player/components/thumbnailUtils";
+import { useT } from "../../i18n";
 
 function basename(path: string): string {
   return path.split("/").pop() ?? path;
@@ -82,6 +83,7 @@ function AssetPreviewMedia({
 }
 
 export function AssetPreviewOverlay() {
+  const t = useT();
   const previewAsset = useAssetPreviewStore((s) => s.previewAsset);
   const previewProjectId = useAssetPreviewStore((s) => s.previewProjectId);
   const clearPreviewAsset = useAssetPreviewStore((s) => s.clearPreviewAsset);
@@ -147,7 +149,7 @@ export function AssetPreviewOverlay() {
             e.stopPropagation();
             clearPreviewAsset();
           }}
-          aria-label="Close preview"
+          aria-label={t("components.close-preview")}
         >
           <svg
             width="12"

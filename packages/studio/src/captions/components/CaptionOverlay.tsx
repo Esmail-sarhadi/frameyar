@@ -24,6 +24,7 @@ import {
   registerCaptionIframe,
   type WordBox,
 } from "./CaptionOverlayUtils";
+import { useT } from "../../i18n";
 
 interface CaptionOverlayProps {
   iframeRef: React.RefObject<HTMLIFrameElement | null>;
@@ -45,6 +46,7 @@ function storeStyle(segmentId: string, style: Record<string, number>) {
 }
 
 export const CaptionOverlay = memo(function CaptionOverlay({ iframeRef }: CaptionOverlayProps) {
+  const t = useT();
   const isEditMode = useCaptionStore((s) => s.isEditMode);
   const livePreviewIframe = useLivePreviewIframe();
   const model = useCaptionStore((s) => s.model);
@@ -456,8 +458,7 @@ export const CaptionOverlay = memo(function CaptionOverlay({ iframeRef }: Captio
       {wordBoxes.length === 0 && model && model.segments.size > 0 && (
         <div className="absolute inset-x-0 top-3 flex justify-center pointer-events-none">
           <span className="px-2.5 py-1 rounded-full bg-black/60 border border-neutral-700 text-2xs text-neutral-300">
-            No captions visible at this frame. Scrub to a caption, or select one in the track below
-          </span>
+            {t("captions.no-captions-visible-at-this-frame")}</span>
         </div>
       )}
       {wordBoxes.map((box) => {

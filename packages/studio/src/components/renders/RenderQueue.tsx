@@ -154,6 +154,7 @@ const FORMAT_PANEL_SIZE = { width: 208, height: 210 };
 // It renders in a portal because the right panel is overflow-hidden: an
 // in-flow absolute panel gets clipped at the panel edge.
 function FormatInfoTooltip({ format }: { format: "mp4" | "webm" | "mov" | "gif" }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<FloatingPosition | null>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
@@ -201,7 +202,7 @@ function FormatInfoTooltip({ format }: { format: "mp4" | "webm" | "mov" | "gif" 
     <div ref={triggerRef} className="relative" onPointerEnter={show} onPointerLeave={hide}>
       <button
         type="button"
-        aria-label="About video formats"
+        aria-label={t("export.aboutFormats")}
         aria-expanded={open}
         aria-describedby={open ? panelId : undefined}
         onFocus={show}
@@ -319,11 +320,11 @@ function FormatExportButton({
       <div className="grid grid-cols-2 gap-2">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-1">
-            <span className="text-step-10 text-text-4">Format</span>
+            <span className="text-step-10 text-text-4">{t("export.format")}</span>
             <FormatInfoTooltip format={format} />
           </div>
           <Select
-            label="Format"
+            label={t("export.format")}
             value={format}
             options={FORMAT_OPTIONS}
             disabled={isRendering}
@@ -335,9 +336,9 @@ function FormatExportButton({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-step-10 text-text-4">Resolution</span>
+          <span className="text-step-10 text-text-4">{t("export.resolution")}</span>
           <Select
-            label="Resolution"
+            label={t("export.resolution")}
             value={resolution}
             options={SCALE_OPTION_ORDER.map((value) => ({
               value,
@@ -349,9 +350,9 @@ function FormatExportButton({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-step-10 text-text-4">Frame rate</span>
+          <span className="text-step-10 text-text-4">{t("export.frameRate")}</span>
           <Select
-            label="Frame rate"
+            label={t("export.frameRate")}
             value={String(fps)}
             options={getRenderFpsOptions(format)}
             disabled={isRendering}
@@ -486,7 +487,7 @@ export const RenderQueue = memo(function RenderQueue({
             <IconButton
               size="sm"
               onClick={onDismissActionError}
-              aria-label="Dismiss error"
+              aria-label={t("export.dismissError")}
               className="shrink-0"
               icon={
                 <svg
@@ -544,7 +545,7 @@ export const RenderQueue = memo(function RenderQueue({
                 strokeLinejoin="round"
               />
             </svg>
-            <p className="text-step-10 text-text-5 text-center">No renders yet</p>
+            <p className="text-step-10 text-text-5 text-center">{t("export.empty")}</p>
           </div>
         ) : (
           <div>
@@ -555,10 +556,9 @@ export const RenderQueue = memo(function RenderQueue({
                 </span>
                 {/* "Hide", not "Clear": files stay on disk (delete is per-row
                     and confirmed); hidden rows don't resurrect on reload. */}
-                <Tooltip label="Hide finished renders from this list (files stay on disk)">
+                <Tooltip label={t("export.hideFinishedHint")}>
                   <Button size="sm" variant="ghost" onClick={onClearCompleted}>
-                    Hide finished
-                  </Button>
+                    {t("export.hideFinished")}</Button>
                 </Tooltip>
               </div>
             )}

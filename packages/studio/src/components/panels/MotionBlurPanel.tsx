@@ -22,6 +22,7 @@ import {
   type BlurLevel,
   type RootAttributes,
 } from "./motionBlurPanelModel";
+import { useT } from "../../i18n";
 
 export interface MotionBlurPanelProps {
   sdkSession: Composition | null;
@@ -68,6 +69,7 @@ export const MotionBlurPanel = memo(function MotionBlurPanel({
   reloadPreview,
   recordEdit,
 }: MotionBlurPanelProps) {
+  const t = useT();
   const { activeCompPath, previewIframeRef, showToast } = useStudioShellContext();
   const { refreshKey } = useStudioPlaybackContext();
   const { readProjectFile, writeProjectFile, compositions } = useFileManagerContext();
@@ -126,8 +128,7 @@ export const MotionBlurPanel = memo(function MotionBlurPanel({
   if (!settings) {
     return (
       <p className="p-3 text-[10px] leading-relaxed text-neutral-500">
-        Open a composition to set up motion blur.
-      </p>
+        {t("components.open-a-composition-to-set-up")}</p>
     );
   }
   const locked = !isMain;
@@ -136,8 +137,8 @@ export const MotionBlurPanel = memo(function MotionBlurPanel({
 
   return (
     <div className="flex h-full flex-col gap-3 overflow-y-auto p-3 text-[11px] text-neutral-300">
-      <span className="text-[12px] font-medium text-neutral-100">Motion blur (Beta)</span>
-      <div role="radiogroup" aria-label="Motion blur" className="flex gap-1.5">
+      <span className="text-[12px] font-medium text-neutral-100">{t("components.motion-blur-beta")}</span>
+      <div role="radiogroup" aria-label={t("components.motion-blur")} className="flex gap-1.5">
         {BLUR_LEVELS.map(({ level, label }) => (
           <Button
             key={level}
@@ -155,8 +156,7 @@ export const MotionBlurPanel = memo(function MotionBlurPanel({
       </div>
       {locked ? (
         <p className="text-[10px] leading-relaxed text-amber-400/90">
-          Motion blur is read from the main composition. Open it to change this setting.
-        </p>
+          {t("components.motion-blur-is-read-from-the")}</p>
       ) : null}
     </div>
   );

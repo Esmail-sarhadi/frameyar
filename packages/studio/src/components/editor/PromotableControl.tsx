@@ -14,6 +14,7 @@ import {
   useVariablePromoteChannel,
   type PromoteChannel,
 } from "../../contexts/VariablePromoteContext";
+import { useT } from "../../i18n";
 
 interface RenderArgs {
   /** When bound, the variable's default to display; otherwise undefined. */
@@ -37,6 +38,7 @@ export function PromotableControl({
   enabled?: boolean;
   children: (args: RenderArgs) => React.ReactNode;
 }) {
+  const t = useT();
   const promote = useVariablePromoteChannel(channel);
 
   // A binding attribute (`data-var-*` / `var(--id)`) pointing at a declaration
@@ -92,15 +94,14 @@ export function PromotableControl({
       {canPromote && (
         <button
           type="button"
-          title="Make this a variable"
+          title={t("components.make-this-a-variable")}
           onClick={(e) => {
             e.stopPropagation();
             promote.promote();
           }}
           className="absolute -top-2 right-1.5 z-10 inline-flex items-center gap-1 rounded-sm bg-raised/80 px-1 py-px font-mono text-[8px] font-medium text-neutral-400 opacity-70 transition-colors hover:bg-studio-accent/20 hover:text-accent-ink hover:opacity-100"
         >
-          ◇ var
-        </button>
+          {t("components.var")}</button>
       )}
     </div>
   );

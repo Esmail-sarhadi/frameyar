@@ -218,8 +218,7 @@ export function MediaSection({
                     ]}
                   />
                   <span className="text-[10px] leading-tight text-panel-text-4">
-                    Optional hole-cut background copy.
-                  </span>
+                    {t("components.optional-hole-cut-background-copy")}</span>
                 </div>
               ) : (
                 <div />
@@ -275,7 +274,7 @@ export function MediaSection({
             </div>
 
             <div className="grid min-w-0 gap-1.5">
-              <span className={LABEL}>Playback rate</span>
+              <span className={LABEL}>{t("components.playback-rate")}</span>
               <SliderControl
                 trackName="Playback rate"
                 value={playbackRate * 100}

@@ -8,6 +8,7 @@ import { usePlayerStore, type TimelineElement } from "../store/playerStore";
 import { clipSyncState, type ClipSyncState } from "./clipSync";
 import { useMenuKeyboardNav } from "./menuKeyboardNav";
 import { menuClasses } from "../../components/ui/menuStyle";
+import { useT } from "../../i18n";
 
 const stop = (e: SyntheticEvent) => e.stopPropagation();
 
@@ -26,6 +27,7 @@ function SyncMenu({
   sync: ClipSyncState<TimelineElement>;
   onClose: () => void;
 }) {
+  const t = useT();
   const menuRef = useContextMenuDismiss(onClose);
   useMenuKeyboardNav(menuRef);
   const { onLinkEdit } = useTimelineEditContextOptional();
@@ -38,7 +40,7 @@ function SyncMenu({
     <div
       ref={menuRef}
       role="menu"
-      aria-label="Out of sync"
+      aria-label={t("player.out-of-sync")}
       className={`${menuClasses.panel} fixed z-200 min-w-[170px]`}
       style={{ left, top }}
     >
@@ -54,8 +56,7 @@ function SyncMenu({
           onClose();
         }}
       >
-        Move into Sync
-      </button>
+        {t("player.move-into-sync")}</button>
       <button
         type="button"
         role="menuitem"
@@ -69,8 +70,7 @@ function SyncMenu({
           onClose();
         }}
       >
-        Slip into Sync
-      </button>
+        {t("player.slip-into-sync")}</button>
     </div>,
     document.body,
   );

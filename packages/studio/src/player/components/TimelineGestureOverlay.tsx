@@ -11,6 +11,7 @@ import type { TrackVisualStyle } from "./timelineIcons";
 import { isTimelineClipActive } from "./useTimelineActiveClips";
 import type { TimelineProps } from "./TimelineTypes";
 import { TimelineTimeLayer } from "./TimelineTimeLayer";
+import { useT } from "../../i18n";
 
 interface TimelineGestureOverlayProps {
   drag: DraggedClipState | null;
@@ -42,6 +43,7 @@ export const TimelineGestureOverlay = memo(function TimelineGestureOverlay({
   renderClipContent,
   renderClipOverlay,
 }: TimelineGestureOverlayProps) {
+  const t = useT();
   if (!drag?.started)
     return <div data-timeline-gesture-overlay className="absolute inset-0 pointer-events-none" />;
   const element = getRenderedTimelineElement({
@@ -101,7 +103,7 @@ export const TimelineGestureOverlay = memo(function TimelineGestureOverlay({
                 zIndex: 25,
               }}
             >
-              + New track<span className="sr-only">, before track {insertRow + 1}</span>
+              {t("player.new-track")}<span className="sr-only">, before track {insertRow + 1}</span>
             </span>
           )}
           <TimelineTimeLayer pixelsPerSecond={pixelsPerSecond}>

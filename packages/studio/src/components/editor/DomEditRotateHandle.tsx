@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { rotateHandleLayout, type CropInset } from "./resizeHandleLayout";
+import { useT } from "../../i18n";
 
 /** Rotate handle below the selection: an attached circular-arrows icon chip
  *  (no connecting stem). Anchors to the crop outline when the element is
@@ -14,6 +15,7 @@ export function DomEditRotateHandle({
   cropOutlineInsetPx?: CropInset;
   onStartRotate: (e: ReactPointerEvent<HTMLButtonElement>) => void;
 }) {
+  const t = useT();
   return (
     <button
       type="button"
@@ -27,8 +29,8 @@ export function DomEditRotateHandle({
         // Closed-hand grab cursor: this handle is grabbed and dragged to rotate.
         cursor: "grabbing",
       }}
-      title="Rotate"
-      aria-label="Rotate selection"
+      title={t("components.rotate")}
+      aria-label={t("components.rotate-selection")}
       onPointerDown={onStartRotate}
     >
       <span className="pointer-events-none flex h-[18px] w-[18px] items-center justify-center rounded-full border border-studio-accent/70 bg-studio-surface text-accent-ink shadow-[0_0_3px_rgba(0,0,0,0.45)]">

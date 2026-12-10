@@ -99,7 +99,7 @@ function VariableRow({
         {unused && (
           <span
             className="rounded-sm bg-amber-500/15 px-1 py-px text-[8px] text-warning-ink"
-            title="No script reads this variable"
+            title={t("components.no-script-reads-this-variable")}
           >
             unused
           </span>
@@ -108,8 +108,8 @@ function VariableRow({
         <span className="ml-auto flex items-center gap-1">
           {overridden && isScalar(value) && (
             <RowAction
-              label="Set default"
-              title="Persist this value as the declared default"
+              label={t("components.set-default")}
+              title={t("components.persist-this-value-as-the-declared")}
               onClick={() => onSetDefault(value)}
             />
           )}
@@ -139,18 +139,18 @@ function UndeclaredReads({
   usage: VariableUsageReport | null;
   onDeclare: (id: string) => void;
 }) {
+  const t = useT();
   if (!usage || usage.undeclaredReads.length === 0) return null;
   return (
     <div className="space-y-1 rounded-lg border border-neutral-800/70 bg-neutral-900/40 p-2">
       <p className="text-[9px] font-medium uppercase tracking-wider text-neutral-500">
-        Read by scripts, not declared
-      </p>
+        {t("components.read-by-scripts-not-declared")}</p>
       {usage.undeclaredReads.map((id) => (
         <div key={id} className="flex items-center gap-2">
           <code className="font-mono text-[10px] text-neutral-400">{id}</code>
           <RowAction
-            label="Declare"
-            title="Declare as a string variable"
+            label={t("components.declare")}
+            title={t("components.declare-as-a-string-variable")}
             onClick={() => onDeclare(id)}
           />
         </div>
@@ -172,7 +172,7 @@ function PreviewModeHeader({
   return (
     <div className="flex items-center justify-between border-b border-neutral-800 px-3 py-2">
       <div className="flex items-center gap-2">
-        <span className="text-[11px] font-semibold text-neutral-200">Variables</span>
+        <span className="text-[11px] font-semibold text-neutral-200">{t("components.variables-2")}</span>
         <span
           className={`rounded-full px-2 py-0.5 text-[9px] font-medium ${
             hasOverrides ? "bg-studio-accent/20 text-accent-ink" : "bg-neutral-800 text-neutral-500"
@@ -208,13 +208,13 @@ function HandoffFooter({
   onCopy: (text: string, what: string) => void;
   onCopyCommand: (command: string) => void;
 }) {
+  const t = useT();
   const json = JSON.stringify(effectiveValues);
   const command = renderHandoffCommand(compPath);
   return (
     <div className="space-y-1.5 rounded-lg border border-neutral-800/70 bg-neutral-900/40 p-2">
       <p className="text-[9px] font-medium uppercase tracking-wider text-neutral-500">
-        Use this template
-      </p>
+        {t("components.use-this-template")}</p>
       {command ? (
         <code className="block truncate font-mono text-[9px] text-neutral-500" title={command}>
           {command}
@@ -228,14 +228,14 @@ function HandoffFooter({
       <div className="flex items-center gap-2">
         {command && (
           <RowAction
-            label="Copy render command"
+            label={t("components.copy-render-command")}
             title={`Saves what the preview shows to ${RENDER_VARIABLES_FILE}. Run the command from the project folder.`}
             onClick={() => onCopyCommand(command)}
           />
         )}
         <RowAction
-          label="Copy values JSON"
-          title="Effective values (defaults merged with preview overrides)"
+          label={t("components.copy-values-json")}
+          title={t("components.effective-values-defaults-merged-with-previe")}
           onClick={() => onCopy(json, "Values JSON")}
         />
       </div>
@@ -260,6 +260,7 @@ export const VariablesPanel = memo(function VariablesPanel({
   reloadPreview,
   recordEdit,
 }: VariablesPanelProps) {
+  const t = useT();
   const { projectId, activeCompPath, showToast } = useStudioShellContext();
   const { refreshKey } = useStudioPlaybackContext();
   const { readProjectFile, writeProjectFile, compositions } = useFileManagerContext();
@@ -485,7 +486,7 @@ export const VariablesPanel = memo(function VariablesPanel({
   if (!sdkSession) {
     return (
       <div className="flex h-full items-center justify-center px-6 text-center">
-        <p className="text-xs text-neutral-500">Open a composition to manage its variables.</p>
+        <p className="text-xs text-neutral-500">{t("components.open-a-composition-to-manage-its")}</p>
       </div>
     );
   }
@@ -533,8 +534,7 @@ export const VariablesPanel = memo(function VariablesPanel({
         />
         {usage?.scanIncomplete && (
           <p className="text-[9px] text-neutral-600">
-            Scripts access variables dynamically, so usage info may be incomplete.
-          </p>
+            {t("components.scripts-access-variables-dynamically-so-usag")}</p>
         )}
         {declarations.length > 0 && (
           <HandoffFooter
@@ -557,8 +557,7 @@ export const VariablesPanel = memo(function VariablesPanel({
             onClick={() => setAddOpen(true)}
             className="h-7 w-full rounded-lg border border-dashed border-neutral-800 text-[10px] font-medium text-neutral-500 transition-colors hover:border-neutral-700 hover:text-neutral-300"
           >
-            + Add variable
-          </button>
+            {t("components.add-variable")}</button>
         )}
         <VariablesOtherCompositions
           compositionPaths={compositions}

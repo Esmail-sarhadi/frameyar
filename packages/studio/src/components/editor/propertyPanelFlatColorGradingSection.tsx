@@ -213,8 +213,7 @@ export function FlatColorGradingSection({
             onClick={onRequestPresetPreviews}
             className="text-[10px] font-medium text-accent-ink hover:text-accent-ink/80"
           >
-            Retry look previews
-          </button>
+            {t("components.retry-look-previews")}</button>
         )}
         <div data-flat-grade-preset-group="presets" className={FLAT_PREVIEW_GRID}>
           {HF_COLOR_GRADING_GRADE_PRESETS.map((preset) => {
@@ -280,8 +279,7 @@ export function FlatColorGradingSection({
 
       <div className="space-y-0.5 border-t border-panel-hairline pt-1.5">
         <div className="mb-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-          Primary
-        </div>
+          {t("components.primary")}</div>
         {COLOR_GRADING_ADJUST_SLIDERS.map((slider) => {
           const rawPercent = grading.adjust[slider.key] * slider.scale;
           const isSet = Math.abs(grading.adjust[slider.key]) > 1e-6;
@@ -310,8 +308,7 @@ export function FlatColorGradingSection({
 
       <div className="space-y-1.5 border-t border-panel-hairline pt-1.5">
         <div className="mb-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-          Color wheels
-        </div>
+          {t("components.color-wheels")}</div>
         <ColorWheels
           value={resolvedGrading.wheels}
           onPreview={(wheels) =>
@@ -333,8 +330,7 @@ export function FlatColorGradingSection({
 
       <div className="space-y-1.5 border-t border-panel-hairline pt-1.5">
         <div className="mb-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-          Curves
-        </div>
+          {t("components.curves")}</div>
         <ColorCurves
           value={{ curves: resolvedGrading.curves, hueCurves: resolvedGrading.hueCurves }}
           onPreview={({ curves, hueCurves }) =>
@@ -358,8 +354,7 @@ export function FlatColorGradingSection({
 
       <div className="space-y-1.5 border-t border-panel-hairline pt-1.5">
         <div className="mb-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-          Secondary color
-        </div>
+          {t("components.secondary-color")}</div>
         <PropertyPanelColorSecondary
           secondaries={resolvedGrading.secondaries}
           captureFrame={() => captureGradedFrame({ grading: secondaryInputGrading })}
@@ -439,7 +434,7 @@ export function FlatColorGradingSection({
             </div>
             {lut && (
               <FlatSlider
-                label="LUT strength"
+                label={t("components.lut-strength")}
                 value={Math.round((lut.intensity ?? 1) * 100)}
                 min={0}
                 max={100}
@@ -455,14 +450,13 @@ export function FlatColorGradingSection({
 
       <div className="space-y-1.5 border-t border-panel-hairline pt-1.5">
         <div className="mb-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-          Finish
-        </div>
+          {t("components.finish")}</div>
         <div className="flex items-center gap-1.5">
           <div className="flex-1">{renderDetailSlider("vignette")}</div>
           <button
             type="button"
             data-flat-grade-settings="vignette"
-            title="Vignette settings"
+            title={t("components.vignette-settings")}
             onClick={() => setDetailSettingsOpen((c) => (c === "vignette" ? null : "vignette"))}
             className="shrink-0 text-panel-text-4 hover:text-panel-text-1"
           >
@@ -474,7 +468,7 @@ export function FlatColorGradingSection({
           <button
             type="button"
             data-flat-grade-settings="grain"
-            title="Grain settings"
+            title={t("components.grain-settings")}
             onClick={() => setDetailSettingsOpen((c) => (c === "grain" ? null : "grain"))}
             className="shrink-0 text-panel-text-4 hover:text-panel-text-1"
           >
@@ -493,9 +487,8 @@ export function FlatColorGradingSection({
       {onApplyScopeAvailable && (
         <div className="flex items-center justify-between gap-2 border-t border-panel-hairline pt-1.5">
           <span className="flex items-center gap-1.5 text-[11px] text-panel-text-2">
-            Copy grade to
-            <select
-              aria-label="Copy grade to"
+            {t("components.copy-grade-to")}<select
+              aria-label={t("components.copy-grade-to")}
               value={applyScope}
               onChange={(e) => {
                 track("select", "Copy grade scope");

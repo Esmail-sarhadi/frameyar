@@ -20,6 +20,7 @@ import { encodePreviewPath } from "../../player/components/thumbnailUtils";
 import { TIMELINE_COMPOSITION_MIME } from "../../utils/timelineCompositionDrop";
 import { Tooltip } from "../ui/Tooltip";
 import { useDockLayoutStore } from "../dock/dockLayoutStore";
+import { useT } from "../../i18n";
 
 interface CompositionsTabProps {
   projectId: string;
@@ -156,6 +157,7 @@ function CompCard({
   contentRevision: number;
   previewBooted: boolean;
 }) {
+  const t = useT();
   const [hovered, setHovered] = useState(false);
   const [stageSize, setStageSize] = useState(DEFAULT_PREVIEW_STAGE);
   const [livePreviewLoaded, setLivePreviewLoaded] = useState(false);
@@ -276,8 +278,7 @@ function CompCard({
       >
         {thumbnailFailed ? (
           <div className="absolute inset-0 flex items-center justify-center px-1 text-center text-[8px] leading-tight text-neutral-600">
-            Preview unavailable
-          </div>
+            {t("components.preview-unavailable")}</div>
         ) : !frameUrl ? null : (
           <img
             src={frameUrl}
@@ -317,12 +318,11 @@ function CompCard({
           <span className="text-[11px] font-medium text-neutral-300 truncate">{name}</span>
           {isRoot && (
             <span
-              aria-label="Root composition: opens automatically on load"
-              title="Root composition: opens automatically on load"
+              aria-label={t("components.root-composition-opens-automatically-on-load")}
+              title={t("components.root-composition-opens-automatically-on-load")}
               className="flex-shrink-0 rounded-full bg-neutral-700/60 px-1.5 py-px text-[8px] font-bold uppercase tracking-wide text-neutral-300"
             >
-              Root
-            </span>
+              {t("components.root")}</span>
           )}
           {lintInfo && lintInfo.count > 0 && (
             <span
@@ -391,6 +391,7 @@ function CompCard({
 }
 
 function StarterScenesNudge({ sentence }: { sentence: string }) {
+  const t = useT();
   return (
     <>
       <p className="text-xs text-neutral-600 text-center">{sentence}</p>
@@ -399,8 +400,7 @@ function StarterScenesNudge({ sentence }: { sentence: string }) {
         onClick={() => useDockLayoutStore.getState().activatePanel("catalog")}
         className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-panel-input text-panel-text-3 hover:text-panel-text-1 active:scale-[0.98] transition-colors"
       >
-        Browse starter scenes
-      </button>
+        {t("components.browse-starter-scenes")}</button>
     </>
   );
 }

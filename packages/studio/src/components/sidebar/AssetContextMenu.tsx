@@ -128,8 +128,7 @@ export function ContextMenu({
                 }}
                 className={itemCls}
               >
-                Add at playhead
-              </button>
+                {t("components.add-at-playhead")}</button>
             )}
             <button
               role="menuitem"
@@ -139,8 +138,7 @@ export function ContextMenu({
               }}
               className={itemCls}
             >
-              Copy path
-            </button>
+              {t("components.copy-path")}</button>
             {onRename && (
               <button role="menuitem" onClick={() => setMode("rename")} className={itemCls}>
                 {t("components.rename")}</button>

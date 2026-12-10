@@ -213,7 +213,7 @@ export const AnimationCard = memo(function AnimationCard({
         </span>
         <span
           className={`text-[11px] font-medium ${flat ? "text-panel-text-3" : "text-neutral-400"}`}
-          title="When this effect plays"
+          title={t("components.when-this-effect-plays")}
         >
           {typeof animation.position === "number"
             ? `${parseFloat(animation.position.toFixed(3))}s`
@@ -257,8 +257,7 @@ export const AnimationCard = memo(function AnimationCard({
                         clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
                       }}
                     />
-                    Keyframed: click a segment below to edit its curve
-                  </p>
+                    {t("components.keyframed-click-a-segment-below-to")}</p>
                 )}
                 {runEase && runEase !== "none" && (
                   <p className="mt-1 text-[9px] text-neutral-500" data-card-run-ease>
@@ -274,7 +273,7 @@ export const AnimationCard = memo(function AnimationCard({
                   setTimeout(() => setCopied(false), 1500);
                 }}
                 className="shrink-0 rounded-sm px-1.5 py-0.5 text-[9px] font-medium text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-neutral-300"
-                title="Copy description for agent prompts"
+                title={t("components.copy-description-for-agent-prompts")}
               >
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -282,22 +281,22 @@ export const AnimationCard = memo(function AnimationCard({
             <div className={RESPONSIVE_GRID}>
               {animation.method !== "set" && (
                 <MetricField
-                  label="Length"
+                  label={t("components.length")}
                   value={String(Math.max(0, animation.duration ?? 0))}
                   suffix="s"
-                  tooltip="How long this effect lasts"
+                  tooltip={t("components.how-long-this-effect-lasts")}
                   onCommit={commitDuration}
                 />
               )}
               <MetricField
-                label="Starts at"
+                label={t("components.starts-at")}
                 value={
                   typeof animation.position === "string"
                     ? animation.position
                     : String(parseFloat(Math.max(0, animation.position).toFixed(3)))
                 }
                 suffix={typeof animation.position === "number" ? "s" : undefined}
-                tooltip="When this effect begins on the timeline"
+                tooltip={t("components.when-this-effect-begins-on-the")}
                 onCommit={commitPosition}
               />
             </div>
@@ -366,8 +365,7 @@ export const AnimationCard = memo(function AnimationCard({
             {animation.method === "fromTo" && (
               <div className="space-y-1">
                 <p className="text-[9px] font-semibold uppercase tracking-wider text-warning-ink">
-                  From
-                </p>
+                  {t("components.from")}</p>
                 <div className="space-y-1.5">
                   {Object.entries(animation.fromProperties ?? {}).map(([prop, val]) => (
                     <PropertyRow
@@ -467,7 +465,7 @@ export const AnimationCard = memo(function AnimationCard({
                 type="button"
                 onClick={() => onDeleteAnimation(animation.id)}
                 className="ml-auto text-[11px] font-medium rounded-sm text-danger-ink transition-colors hover:bg-danger/15"
-                title="Remove this animation"
+                title={t("components.remove-this-animation")}
               >
                 {t("components.remove")}</button>
             </div>

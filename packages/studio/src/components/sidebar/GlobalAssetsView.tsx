@@ -81,7 +81,7 @@ export function GlobalAssetsView({ searchQuery }: { searchQuery: string }) {
   if (load.status === "failed") {
     return (
       <div className="px-4 py-3 flex flex-col items-start gap-2">
-        <p className="text-[11px] text-panel-text-5">Couldn't load the global asset cache.</p>
+        <p className="text-[11px] text-panel-text-5">{t("components.couldn-t-load-the-global-asset")}</p>
         <button
           type="button"
           onClick={() => {

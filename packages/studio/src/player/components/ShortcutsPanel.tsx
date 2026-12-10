@@ -6,6 +6,7 @@ import { usePlayerStore } from "../store/playerStore";
 import { useCompositionFps } from "../../utils/linkedClipPreferences";
 import { matchesKey, useShortcutSections, type ShortcutSection } from "./studioShortcuts";
 import { isTypingTarget } from "@hyperframes/core/typing-target";
+import { useT } from "../../i18n";
 
 interface ShortcutsPanelProps {
   disabled: boolean;
@@ -46,6 +47,7 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
   onSeek,
   sections: hostSections,
 }: ShortcutsPanelProps) {
+  const t = useT();
   const sections = useShortcutSections(hostSections);
   const [showShortcuts, setShowShortcuts] = useShortcutsOpen();
   const [jumpFrame, setJumpFrame] = useState("");
@@ -78,21 +80,21 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
   );
 
   return (
-    <Tooltip label="Shortcuts and tools" disabled={showShortcuts}>
+    <Tooltip label={t("player.shortcuts-and-tools")} disabled={showShortcuts}>
       <Popover
         open={showShortcuts}
         onOpenChange={setShowShortcuts}
         side="top"
         align="end"
         collisionAvoidance={STAY_ABOVE}
-        aria-label="Keyboard shortcuts and tools"
+        aria-label={t("player.keyboard-shortcuts-and-tools")}
         initialFocus={panelBodyRef}
         className="flex max-h-[min(280px,var(--available-height))] min-w-[220px] flex-col border-border bg-raised p-0"
         trigger={
           <button
             type="button"
             className={`${showShortcuts ? flatActive : flatIdle} shrink-0`}
-            aria-label="Shortcuts and tools"
+            aria-label={t("player.shortcuts-and-tools")}
           >
             <svg
               width="11"
@@ -114,8 +116,7 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
         <div ref={panelBodyRef} tabIndex={-1} className="min-h-0 overflow-y-auto outline-hidden">
           <div className="px-3 pt-3 pb-2.5">
             <p className="text-[9px] font-medium text-neutral-500 uppercase tracking-wider mb-1.5">
-              Jump to frame
-            </p>
+              {t("player.jump-to-frame")}</p>
             <form onSubmit={handleJumpSubmit} className="flex items-center gap-1.5">
               <input
                 value={jumpFrame}
@@ -123,13 +124,13 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
                 disabled={disabled}
                 inputMode="numeric"
                 pattern="[0-9]*"
-                aria-label="Jump to frame"
+                aria-label={t("player.jump-to-frame")}
                 placeholder="frame number"
                 className="h-6 flex-1 rounded-sm border border-neutral-700 bg-neutral-900 px-2 text-[10px] font-mono tabular-nums text-neutral-200 outline-hidden transition-colors placeholder:text-neutral-600 focus:border-studio-accent/60"
                 onKeyDown={handleJumpKeyDown}
                 onBlur={commitJumpFrame}
               />
-              <Tooltip label="Jump to frame">
+              <Tooltip label={t("player.jump-to-frame")}>
                 <button
                   type="submit"
                   disabled={disabled}
@@ -143,15 +144,14 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
           <div className="border-t border-border" />
           <div className="px-3 pt-2.5 pb-2">
             <p className="text-[9px] font-medium text-neutral-500 uppercase tracking-wider mb-1.5">
-              Work area
-            </p>
+              {t("player.work-area")}</p>
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[10px] rounded-sm border border-neutral-700 px-1.5 py-0.5 text-neutral-300 min-w-[20px] text-center bg-hover">
                     I
                   </span>
-                  <span className="text-[10px] text-neutral-400">In-point</span>
+                  <span className="text-[10px] text-neutral-400">{t("player.in-point")}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   {inPoint !== null ? (
@@ -159,12 +159,12 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
                       <span className="font-mono text-[10px] text-neutral-300">
                         {formatTime(inPoint)}
                       </span>
-                      <Tooltip label="Clear in-point">
+                      <Tooltip label={t("player.clear-in-point")}>
                         <button
                           type="button"
                           onClick={() => setInPoint(null)}
                           className="w-4 h-4 flex items-center justify-center rounded-sm text-neutral-500 hover:text-neutral-200 transition-colors"
-                          aria-label="Clear in-point"
+                          aria-label={t("player.clear-in-point")}
                         >
                           <svg
                             width="8"
@@ -180,7 +180,7 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
                       </Tooltip>
                     </>
                   ) : (
-                    <span className="text-[10px] text-neutral-600">Not set</span>
+                    <span className="text-[10px] text-neutral-600">{t("player.not-set")}</span>
                   )}
                 </div>
               </div>
@@ -189,7 +189,7 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
                   <span className="font-mono text-[10px] rounded-sm border border-neutral-700 px-1.5 py-0.5 text-neutral-300 min-w-[20px] text-center bg-hover">
                     O
                   </span>
-                  <span className="text-[10px] text-neutral-400">Out-point</span>
+                  <span className="text-[10px] text-neutral-400">{t("player.out-point")}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   {outPoint !== null ? (
@@ -197,12 +197,12 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
                       <span className="font-mono text-[10px] text-neutral-300">
                         {formatTime(outPoint)}
                       </span>
-                      <Tooltip label="Clear out-point">
+                      <Tooltip label={t("player.clear-out-point")}>
                         <button
                           type="button"
                           onClick={() => setOutPoint(null)}
                           className="w-4 h-4 flex items-center justify-center rounded-sm text-neutral-500 hover:text-neutral-200 transition-colors"
-                          aria-label="Clear out-point"
+                          aria-label={t("player.clear-out-point")}
                         >
                           <svg
                             width="8"
@@ -218,7 +218,7 @@ export const ShortcutsPanel = memo(function ShortcutsPanel({
                       </Tooltip>
                     </>
                   ) : (
-                    <span className="text-[10px] text-neutral-600">Not set</span>
+                    <span className="text-[10px] text-neutral-600">{t("player.not-set")}</span>
                   )}
                 </div>
               </div>

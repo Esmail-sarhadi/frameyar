@@ -151,8 +151,7 @@ function BoardBar({
       </div>
       <div className="flex items-center gap-2">
         <span className="text-step-10 text-text-3 max-[1100px]:hidden">
-          Approve to have your agent build it. Comments on frames are in the desktop app
-        </span>
+          {t("components.approve-to-have-your-agent-build")}</span>
         <ApproveBoardButton />
       </div>
     </div>
@@ -168,6 +167,7 @@ function BoardGrid({
   still: (frame: BoardFrame) => string | null;
   onOpen: (index: number) => void;
 }) {
+  const t = useT();
   let index = 0;
   return (
     <div className="flex flex-col gap-6 p-4">
@@ -199,7 +199,7 @@ function BoardGrid({
                         loading="lazy"
                       />
                     ) : (
-                      <span className="text-step-11 text-text-4">Not sketched yet</span>
+                      <span className="text-step-11 text-text-4">{t("components.not-sketched-yet")}</span>
                     )}
                   </div>
                   <div className="flex flex-col gap-0.5 p-2.5">
@@ -240,6 +240,7 @@ function OpenFrame({
   onClose: () => void;
   onShowInPreview: () => void;
 }) {
+  const t = useT();
   const onKey = useCallback(
     (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -262,8 +263,7 @@ function OpenFrame({
     <div className="flex h-full min-h-0 flex-col gap-3 p-4">
       <div className="flex items-center justify-between gap-2">
         <Button variant="ghost" size="sm" onClick={onClose}>
-          ← Whole board
-        </Button>
+          {t("components.whole-board")}</Button>
         <div className="flex items-center gap-1">
           <Button
             variant="ghost"
@@ -271,8 +271,7 @@ function OpenFrame({
             disabled={index === 0}
             onClick={() => onStep(index - 1)}
           >
-            Back
-          </Button>
+            {t("components.back")}</Button>
           <span className="px-1 text-step-11 tabular-nums text-text-2">
             {index + 1} / {count}
           </span>
@@ -282,18 +281,16 @@ function OpenFrame({
             disabled={index >= count - 1}
             onClick={() => onStep(index + 1)}
           >
-            Next
-          </Button>
+            {t("components.next")}</Button>
         </div>
         <Button variant="ghost" size="sm" onClick={onShowInPreview}>
-          Show in preview
-        </Button>
+          {t("components.show-in-preview")}</Button>
       </div>
       <div className="flex min-h-0 flex-1 items-center justify-center rounded-lg bg-black">
         {src ? (
           <img src={src} alt="" className="max-h-full max-w-full object-contain" />
         ) : (
-          <span className="text-step-12 text-text-4">Not sketched yet</span>
+          <span className="text-step-12 text-text-4">{t("components.not-sketched-yet")}</span>
         )}
       </div>
       <div className="flex flex-col gap-1">
@@ -311,6 +308,7 @@ function OpenFrame({
 
 /** The agent's page itself, its scripts off: what a board Studio cannot read into frames still looks like. */
 export function PageAsWritten({ url }: { url: string }) {
+  const t = useT();
   const { src, failed, retry } = useFrameTokenedSrc(url);
   if (failed)
     return (
@@ -322,7 +320,7 @@ export function PageAsWritten({ url }: { url: string }) {
   return (
     <iframe
       key={src}
-      title="Storyboard page"
+      title={t("components.storyboard-page")}
       src={src}
       sandbox=""
       referrerPolicy="no-referrer"

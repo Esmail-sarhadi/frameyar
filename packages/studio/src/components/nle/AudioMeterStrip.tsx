@@ -32,6 +32,7 @@ import {
   stepPair,
   type MeterPair as Pair,
 } from "../../utils/audioMeterMath";
+import { useT } from "../../i18n";
 
 interface Levels {
   master: StereoLevel;
@@ -306,12 +307,13 @@ function useMeterLoop(
 }
 
 function ClipLight({ clip }: { clip: RefObject<ClipLatch> }) {
+  const t = useT();
   return (
     <button
       type="button"
       data-testid="meter-clip-light"
       data-lit="false"
-      title="Lights when the preview reaches −1 dBFS, the export ceiling. Click to reset."
+      title={t("components.lights-when-the-preview-reaches-1")}
       ref={(el) => {
         clip.current.light = el;
         paintClipLight(el, clip.current.lit);

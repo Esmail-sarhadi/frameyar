@@ -37,15 +37,14 @@ export function CropPresetBar({
   return (
     <div
       role="toolbar"
-      aria-label="Crop presets"
+      aria-label={t("components.crop-presets")}
       data-dom-edit-crop-bar="true"
       className="pointer-events-auto absolute z-20 flex gap-1 rounded-md border border-white/15 bg-neutral-900/95 p-1 shadow-lg"
       style={{ left, top: Math.max(4, top - 34), transform: "translateX(-50%)" }}
       onPointerDown={(event) => event.stopPropagation()}
     >
-      <button type="button" className={CHIP} title="Drag the edges freely">
-        Free
-      </button>
+      <button type="button" className={CHIP} title={t("components.drag-the-edges-freely")}>
+        {t("components.free")}</button>
       {CROP_ASPECT_PRESETS.map((preset) => (
         <button
           key={preset.label}
@@ -63,8 +62,7 @@ export function CropPresetBar({
         className="rounded-sm border border-studio-accent bg-studio-accent px-1.5 py-0.5 text-[10px] font-semibold text-black"
         onClick={onDone}
       >
-        Done
-      </button>
+        {t("components.done")}</button>
     </div>
   );
 }

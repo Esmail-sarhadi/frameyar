@@ -5,6 +5,7 @@ import { useMountEffect } from "../../hooks/useMountEffect";
 import { ReconnectProject } from "./ReconnectProject";
 import { projectFilesStatus } from "./localShareClient";
 import { ShareActions } from "./QuickShareControls";
+import { useT } from "../../i18n";
 
 type Props = React.ComponentProps<typeof ShareActions> & { token: string };
 
@@ -25,11 +26,12 @@ export function SourceShareActions(props: Props) {
 }
 
 function SourceSummary({ token, model, onConnected }: Props & { onConnected: () => void }) {
+  const t = useT();
   const { summary, failed } = useProjectFilesSummary(token, model.spaceId);
   const [choosing, setChoosing] = useState(false);
   if (failed)
     return (
-      <p role="status">Could not check synced project files. You can still share the video.</p>
+      <p role="status">{t("components.could-not-check-synced-project-files")}</p>
     );
   if (!summary || summary.state === "off") return null;
   if (summary.state === "synced")

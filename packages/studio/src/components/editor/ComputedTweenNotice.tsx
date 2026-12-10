@@ -1,4 +1,5 @@
 import { editabilityForProvenance, type GsapProvenance } from "@hyperframes/core/gsap-parser-acorn";
+import { useT } from "../../i18n";
 
 /**
  * Notice shown for computed tweens: helper/loop tweens offer an "unroll to
@@ -12,13 +13,13 @@ export function ComputedTweenNotice({
   provenance?: GsapProvenance;
   onUnroll?: () => void;
 }) {
+  const t = useT();
   const editability = editabilityForProvenance(provenance);
   if (editability === "direct") return null;
   if (editability === "source") {
     return (
       <div className="rounded-md border border-neutral-800 bg-neutral-900/50 px-2 py-1.5 text-[9px] text-neutral-400">
-        Computed value. Edit it in the Code tab.
-      </div>
+        {t("components.computed-value-edit-it-in-the")}</div>
     );
   }
   const source = provenance?.fn ? `${provenance.fn}()` : "a loop";
@@ -30,10 +31,9 @@ export function ComputedTweenNotice({
           type="button"
           onClick={onUnroll}
           className="shrink-0 rounded-sm px-1.5 py-0.5 text-[9px] font-medium text-accent-ink hover:bg-neutral-800"
-          title="Rewrite the helper/loop into explicit tweens so this keyframe edits directly"
+          title={t("components.rewrite-the-helper-loop-into-explicit")}
         >
-          Unroll to edit
-        </button>
+          {t("components.unroll-to-edit")}</button>
       )}
     </div>
   );

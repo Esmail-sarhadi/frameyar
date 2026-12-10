@@ -4,6 +4,7 @@
  */
 
 import { Tab, Tabs, TabsList, Tooltip, cn } from "./ui";
+import { useT } from "../i18n";
 
 export interface RightPanelTabDescriptor {
   /** Stable id, also the `data-tab-id` attribute the strip is queried by. */
@@ -29,6 +30,7 @@ export function RightPanelTabs({
 }) {
   // `null` when the layout holds a tab this strip does not show (block params),
   // which leaves every tab unselected, exactly as the old buttons did.
+  const t = useT();
   const value = tabs.find((tab) => tab.active)?.id ?? null;
 
   return (
@@ -39,7 +41,7 @@ export function RightPanelTabs({
       }}
     >
       <TabsList
-        aria-label="Inspector panels"
+        aria-label={t("components.inspector-panels")}
         activateOnFocus={activateOnFocus}
         className="flex min-w-0 items-center gap-1 overflow-hidden rounded-none border-b border-border-strong bg-transparent px-3 py-2"
       >

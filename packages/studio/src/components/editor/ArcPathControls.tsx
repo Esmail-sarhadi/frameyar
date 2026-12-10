@@ -35,8 +35,7 @@ export const ArcPathControls = memo(function ArcPathControls({
     return (
       <div className="rounded-md border border-neutral-800 bg-neutral-900/50 px-3 py-2">
         <p className="text-[11px] text-neutral-500">
-          Add at least 2 position keyframes to enable arc motion.
-        </p>
+          {t("components.add-at-least-2-position-keyframes")}</p>
       </div>
     );
   }
@@ -44,12 +43,12 @@ export const ArcPathControls = memo(function ArcPathControls({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className={LABEL}>Arc Motion</span>
+        <span className={LABEL}>{t("components.arc-motion-2")}</span>
         <button
           type="button"
           role="switch"
           aria-checked={Boolean(arcPath.enabled)}
-          aria-label="Arc motion"
+          aria-label={t("components.arc-motion")}
           onClick={handleToggle}
           disabled={disabled}
           className="relative rounded-full transition-colors duration-200"
@@ -71,12 +70,12 @@ export const ArcPathControls = memo(function ArcPathControls({
       {arcPath.enabled && (
         <>
           <div className="flex items-center justify-between">
-            <span className={LABEL}>Auto-Rotate</span>
+            <span className={LABEL}>{t("components.auto-rotate")}</span>
             <button
               type="button"
               role="switch"
               aria-checked={Boolean(arcPath.autoRotate)}
-              aria-label="Auto-rotate along path"
+              aria-label={t("components.auto-rotate-along-path")}
               onClick={handleAutoRotate}
               disabled={disabled}
               className="relative rounded-full transition-colors duration-200"
@@ -114,7 +113,7 @@ export const ArcPathControls = memo(function ArcPathControls({
                     type="button"
                     onClick={() => onUpdateSegment(i, { cp1: undefined, cp2: undefined })}
                     className="text-[9px] font-medium text-neutral-500 transition-colors hover:text-neutral-300"
-                    title="Reset to auto-generated control points"
+                    title={t("components.reset-to-auto-generated-control-points")}
                   >
                     {t("common.reset")}</button>
                 )}

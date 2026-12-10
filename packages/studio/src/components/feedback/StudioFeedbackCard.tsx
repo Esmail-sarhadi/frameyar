@@ -288,7 +288,7 @@ export const StudioFeedbackCard = memo(function StudioFeedbackCard() {
               ))}
             </fieldset>
             <div className="flex justify-between text-[10px] leading-none text-neutral-500">
-              <span>Not likely</span>
+              <span>{t("components.not-likely")}</span>
               <span>Extremely likely</span>
             </div>
           </>
@@ -352,8 +352,7 @@ export const StudioFeedbackCard = memo(function StudioFeedbackCard() {
                 onClick={() => submit()}
                 className="h-7 shrink-0 rounded-md bg-press px-2.5 text-[11px] text-neutral-100 transition-[background-color,transform] duration-150 ease-out hover:bg-on active:scale-[0.97] motion-reduce:transition-none"
               >
-                Send
-              </button>
+                {t("components.send")}</button>
             </div>
           </>
         )}

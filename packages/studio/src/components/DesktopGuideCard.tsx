@@ -174,6 +174,7 @@ type CardProps = {
 };
 
 function DownloadStep({ progress, onDownload }: CardProps) {
+  const t = useT();
   const { context, downloadUrl } = progress.route;
   const where = platformName(context.os);
   const installed = isInstalled(progress);
@@ -201,8 +202,7 @@ function DownloadStep({ progress, onDownload }: CardProps) {
             className="ml-1.5 cursor-pointer font-medium text-accent-ink hover:underline"
             onClick={onDownload}
           >
-            Download again
-          </button>
+            {t("components.download-again")}</button>
         )}
       </p>
     </Step>
@@ -210,17 +210,18 @@ function DownloadStep({ progress, onDownload }: CardProps) {
 }
 
 function InstallStep({ progress }: CardProps) {
+  const t = useT();
   const { os } = progress.route.context;
   if (isInstalled(progress))
     return (
-      <Step n={2} state={DONE} title="Install it">
+      <Step n={2} state={DONE} title={t("components.install-it")}>
         <p className={NOTE}>
           <Swap value="found">Found HyperFrames on this {deviceName(os)}.</Swap>
         </p>
       </Step>
     );
   return (
-    <Step n={2} state={progress.downloaded ? NOW : TODO} title="Install it">
+    <Step n={2} state={progress.downloaded ? NOW : TODO} title={t("components.install-it")}>
       <p className={NOTE}>
         {os === "darwin"
           ? "Open the download and drag HyperFrames into Applications."

@@ -375,7 +375,7 @@ export const PropertyPanel = memo(function PropertyPanel(props: PropertyPanelPro
         {sections.media && <MediaSection {...props} element={element} styles={styles} />}
 
         {sections.layout && (
-          <Section title="Layout" icon={<Move size={15} />}>
+          <Section title={t("components.layout")} icon={<Move size={15} />}>
             <div className={RESPONSIVE_GRID}>
               <div className="flex items-center gap-1">
                 <div className="flex-1">
@@ -530,8 +530,7 @@ export const PropertyPanel = memo(function PropertyPanel(props: PropertyPanelPro
             />
             <div className="mt-3">
               <div className="mb-2 text-[10px] font-medium uppercase tracking-wider text-neutral-600">
-                Stacking
-              </div>
+                {t("components.stacking")}</div>
               <MetricField
                 label={t("components.z-index")}
                 value={String(parseInt(styles["z-index"] || "auto", 10) || 0)}

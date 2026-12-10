@@ -143,7 +143,7 @@ export function ColorCurves({
               onCancel={transaction.cancel}
             />
             <GradingNumberField
-              label="Output"
+              label={t("components.output")}
               ariaLabel="Curve point output"
               value={formatPointValue(selectedPoint[1], tab, "output")}
               min={tab.min}
@@ -167,8 +167,7 @@ export function ColorCurves({
           </>
         ) : (
           <span className="flex-1 text-[9px] text-panel-text-5">
-            Click the graph or press Enter to add a point
-          </span>
+            {t("components.click-the-graph-or-press-enter")}</span>
         )}
         <button
           type="button"

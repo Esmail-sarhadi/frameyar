@@ -5,6 +5,7 @@ import { usePlayerStore } from "../store/playerStore";
 import { formatTime } from "../lib/time";
 import { buildPromptCopyText, buildTimelineAgentPrompt } from "./timelineEditing";
 import { copyTextToClipboard } from "../../utils/clipboard";
+import { useT } from "../../i18n";
 
 interface EditPopoverProps {
   rangeStart: number;
@@ -36,6 +37,7 @@ function writeDraft(key: string, value: string): void {
 }
 
 export function EditPopover({ rangeStart, rangeEnd, anchorX, anchorY, onClose }: EditPopoverProps) {
+  const t = useT();
   const elements = usePlayerStore((s) => s.elements);
   const start = Math.min(rangeStart, rangeEnd);
   const end = Math.max(rangeStart, rangeEnd);
@@ -167,7 +169,7 @@ export function EditPopover({ rangeStart, rangeEnd, anchorX, anchorY, onClose }:
                 handleCopy();
               }
             }}
-            placeholder="What should change?"
+            placeholder={t("player.what-should-change")}
             rows={2}
             className="w-full px-3 py-2 text-xs bg-neutral-800/60 border border-neutral-700/40 rounded-lg text-neutral-200 placeholder:text-neutral-600 resize-none focus:outline-hidden focus:border-studio-accent/40 transition-colors"
           />
@@ -176,8 +178,7 @@ export function EditPopover({ rangeStart, rangeEnd, anchorX, anchorY, onClose }:
         {/* Action */}
         {copyError && (
           <p className="px-3 pb-2 text-[10px] text-danger-ink" role="alert">
-            Copy failed. Check clipboard permissions and try again.
-          </p>
+            {t("player.copy-failed-check-clipboard-permissions-and")}</p>
         )}
         <div className="grid grid-cols-2 gap-2 px-3 pb-3">
           <button

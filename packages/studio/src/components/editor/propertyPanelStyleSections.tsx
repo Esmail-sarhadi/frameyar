@@ -220,7 +220,7 @@ export function StyleSections({
       )}
 
       {hasVisualBackground && (
-        <Section title="Radius" icon={<Settings size={15} />} defaultCollapsed>
+        <Section title={t("components.radius")} icon={<Settings size={15} />} defaultCollapsed>
           <BorderRadiusEditor
             tl={radiusTL}
             tr={radiusTR}
@@ -245,11 +245,11 @@ export function StyleSections({
         </Section>
       )}
 
-      <Section title="Stroke" icon={<Square size={15} />} defaultCollapsed>
+      <Section title={t("components.stroke")} icon={<Square size={15} />} defaultCollapsed>
         <div className="space-y-4">
           <div className={RESPONSIVE_GRID}>
             <MetricField
-              label="Width"
+              label={t("components.width")}
               value={formatPxMetricValue(borderWidthValue)}
               disabled={styleEditingDisabled}
               liveCommit
@@ -358,7 +358,7 @@ export function StyleSections({
         </div>
       </Section>
 
-      <Section title="Clip" icon={<Layers size={15} />} defaultCollapsed>
+      <Section title={t("components.clip")} icon={<Layers size={15} />} defaultCollapsed>
         <div className="space-y-4">
           <div className={RESPONSIVE_GRID}>
             <SelectField
@@ -435,7 +435,7 @@ export function StyleSections({
         </div>
       </Section>
 
-      <Section title="Transparency" icon={<Eye size={15} />} defaultCollapsed>
+      <Section title={t("components.transparency")} icon={<Eye size={15} />} defaultCollapsed>
         <div className="space-y-4">
           <SliderControl
             trackName="Opacity"
@@ -449,7 +449,7 @@ export function StyleSections({
             onCommit={(next) => onSetStyle("opacity", formatNumericValue(next / 100))}
           />
           <SelectField
-            label="Mode"
+            label={t("components.mode")}
             value={styles["mix-blend-mode"] || "normal"}
             disabled={styleEditingDisabled}
             onChange={(next) => onSetStyle("mix-blend-mode", next)}
@@ -473,7 +473,7 @@ export function StyleSections({
           />
           {preferredFillMode === "Solid" ? (
             <ColorField
-              label="Fill color"
+              label={t("components.fill-color")}
               value={styles["background-color"] ?? "transparent"}
               disabled={styleEditingDisabled}
               onCommit={(next) => onSetStyle("background-color", next)}

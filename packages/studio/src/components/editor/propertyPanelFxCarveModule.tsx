@@ -23,6 +23,7 @@ import { fxTintWash } from "./propertyPanelFxPresetStyle.js";
 // Shared with the timeline's lane labels: a band is named by its frequency in
 // both places, and two formatters would drift.
 import { formatHz } from "../../player/components/automationLaneData";
+import { useT } from "../../i18n";
 
 export interface AudioTrackOption {
   id: string;
@@ -165,6 +166,7 @@ export function FxCarveModule({
   onCarveChange(carve: HfCarveSettings): void;
   onCarvePreview(carve: HfCarveSettings): void;
 }) {
+  const t = useT();
   const on = carve.enabled;
   const trackInput = useTrackDesignInput();
   const soleVoice = soleCarveVoice(sourceOptions, carve.sources);
@@ -199,12 +201,11 @@ export function FxCarveModule({
           // element resolve by stylesheet order, not by the order written.
           style={{ color: tint, letterSpacing: "0.16em" }}
           // Truncates in a narrow panel like every other name in the rack.
-          title="Voiceover carve"
+          title={t("components.voiceover-carve")}
           aria-expanded={open}
           onClick={onToggleOpen}
         >
-          Voiceover carve
-        </button>
+          {t("components.voiceover-carve")}</button>
         <span className="hf-fx-carve-summary shrink-0 font-mono text-[9px] text-panel-text-2">
           {summary}
         </span>
@@ -342,14 +343,14 @@ function CarveSourceRow({
   disabled?: boolean;
   onCarveChange(carve: HfCarveSettings): void;
 }) {
+  const t = useT();
   const trackInput = useTrackDesignInput();
   return (
     <div className="hf-fx-row flex min-h-6 items-center gap-2">
       {/* Wraps like every other name in this column (see FxParamRow) — one
           truncating row beside wrapping ones reads as a rendering bug. */}
       <span className="hf-fx-label w-[86px] shrink-0 wrap-break-word text-[10px] leading-tight text-panel-text-2">
-        Listen to
-      </span>
+        {t("components.listen-to")}</span>
       {soleVoice ? (
         <span
           className="hf-fx-carve-source min-w-0 flex-1 truncate font-mono text-[10px] text-panel-text-1"

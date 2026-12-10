@@ -147,7 +147,7 @@ function FlatTextFieldEditor({
         </label>
       </div>
       <FlatRow
-        label="Letter spacing"
+        label={t("components.letter-spacing")}
         value={getTextStyleValue(field, styles, "letter-spacing", "0px")}
         tier={resolveValueTier(field.inlineStyles["letter-spacing"], "0px")}
         onCommit={(next) =>
@@ -160,7 +160,7 @@ function FlatTextFieldEditor({
         onReset={() => onSetTextFieldStyle(field.key, "letter-spacing", "")}
       />
       <FlatRow
-        label="Line height"
+        label={t("components.line-height")}
         value={getTextStyleValue(field, styles, "line-height", "normal")}
         tier={resolveValueTier(field.inlineStyles["line-height"], "normal")}
         onCommit={(next) =>
@@ -196,7 +196,7 @@ function FlatTextFieldEditor({
         }}
       />
       <FlatSegmentedRow
-        label="Case · Style"
+        label={t("components.case-style")}
         options={[
           ...CASE_OPTIONS.map((option) => ({
             key: option.key,
@@ -257,6 +257,7 @@ export function FlatTextSection({
   | "onAddTextField"
   | "onRemoveTextField"
 >) {
+  const t = useT();
   const track = useTrackDesignInput();
   const [activeFieldKey, setActiveFieldKey] = useState<string | null>(
     element.textFields[0]?.key ?? null,
@@ -342,8 +343,7 @@ export function FlatTextSection({
         className="mt-0.5 flex items-center gap-[5px] text-[10px] text-panel-text-4 hover:text-panel-text-2"
       >
         <Plus size={10} />
-        Add text field
-      </button>
+        {t("components.add-text-field")}</button>
     </div>
   );
 }
@@ -404,7 +404,7 @@ export function FlatTextLayerList({
                 <button
                   type="button"
                   data-flat-text-layer-remove="true"
-                  aria-label="Remove text field"
+                  aria-label={t("components.remove-text-field")}
                   onClick={(e) => {
                     e.stopPropagation();
                     track("button", "Remove text field");
@@ -429,8 +429,7 @@ export function FlatTextLayerList({
         className="mt-1 flex items-center gap-[5px] text-[10px] text-panel-text-4 hover:text-panel-text-2"
       >
         <Plus size={10} />
-        Add text field
-      </button>
+        {t("components.add-text-field")}</button>
     </div>
   );
 }

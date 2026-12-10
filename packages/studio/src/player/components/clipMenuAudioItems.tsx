@@ -16,6 +16,7 @@ import {
   type GroupClips,
 } from "./clipMenuDuck";
 import { previewFrameOpaque, readPreviewDocumentCopy } from "../lib/previewChannel";
+import { useT } from "../../i18n";
 
 const ITEM_CLASS =
   "w-full flex items-center justify-between px-3 py-1.5 text-xs text-left outline-hidden text-neutral-300 hover:bg-neutral-800 focus-visible:bg-neutral-800 cursor-pointer";
@@ -75,6 +76,7 @@ export function ClipMenuAudioItems({
   element: TimelineElement;
   onClose: () => void;
 }) {
+  const t = useT();
   const shell = useStudioShellContextOptional();
   const { onSetElementAttributeQuiet, onGroupClips, onNotice } = useTimelineEditContextOptional();
   const liveIframe = useLivePreviewIframe();
@@ -149,7 +151,7 @@ export function ClipMenuAudioItems({
       className={ITEM_CLASS}
       onClick={() => void toggleDuck()}
     >
-      <span>Duck under voice</span>
+      <span>{t("player.duck-under-voice")}</span>
       <span aria-hidden="true">{ducked ? "✓" : ""}</span>
     </button>
   );

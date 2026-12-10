@@ -60,7 +60,7 @@ export function ReconnectProject({ token, space, onCancel, onConnected }: Props)
             disabled={busy || Boolean(confirmLocalFiles)}
             onChange={(event) => setSelected(event.target.value)}
           >
-            <option value="">Choose a project</option>
+            <option value="">{t("components.choose-a-project")}</option>
             {choices.map((item) => (
               <option key={item.token} value={item.token}>
                 {item.title} ({item.id})

@@ -125,8 +125,7 @@ export const RenderQueueItem = memo(function RenderQueueItem({
                   onDelete();
                 }}
               >
-                Delete?
-              </Button>
+                {t("export.confirmDelete")}</Button>
               <Button
                 size="sm"
                 variant="ghost"
@@ -135,8 +134,7 @@ export const RenderQueueItem = memo(function RenderQueueItem({
                   setConfirmingDelete(false);
                 }}
               >
-                Keep
-              </Button>
+                {t("common.keep")}</Button>
             </>
           ) : (
             <>
@@ -168,7 +166,7 @@ export const RenderQueueItem = memo(function RenderQueueItem({
                   }
                 />
               </Tooltip>
-              <Tooltip label="Delete render file">
+              <Tooltip label={t("export.deleteRenderFile")}>
                 <IconButton
                   size="sm"
                   onClick={(e) => {

@@ -4,6 +4,7 @@ import { trackStudioEvent } from "../../utils/studioTelemetry";
 import { Tab, Tabs, TabsList, cn } from "../ui";
 import { StoryboardBoardView } from "./StoryboardBoardView";
 import { useStoryboardBoard } from "./useStoryboardBoard";
+import { useT } from "../../i18n";
 
 type StageTab = "preview" | "storyboard";
 
@@ -13,6 +14,7 @@ type StageTab = "preview" | "storyboard";
  * going never remounts it, and it stays paused under the board so going back keeps its place.
  */
 export function PreviewStage({ projectId, children }: { projectId: string; children: ReactNode }) {
+  const t = useT();
   const board = useStoryboardBoard(projectId);
   const [tab, setTab] = useState<StageTab>("preview");
   const [dotted, setDotted] = useState(false);
@@ -60,8 +62,8 @@ export function PreviewStage({ projectId, children }: { projectId: string; child
       {path !== null && (
         <Tabs value={tab} onValueChange={(value) => show(value as StageTab)}>
           <div className="flex h-9 shrink-0 items-center border-b border-border-strong bg-surface px-2">
-            <TabsList aria-label="Preview pages" className="bg-transparent p-0">
-              <Tab value="preview">Preview</Tab>
+            <TabsList aria-label={t("components.preview-pages")} className="bg-transparent p-0">
+              <Tab value="preview">{t("components.preview")}</Tab>
               <Tab value="storyboard" data-testid="stage-tab-storyboard">
                 Storyboard
                 {dotted && (

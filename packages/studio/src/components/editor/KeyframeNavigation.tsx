@@ -1,5 +1,6 @@
 import { memo } from "react";
 import { KeyframeDiamond, type DiamondState } from "./KeyframeDiamond";
+import { useT } from "../../i18n";
 
 interface KeyframeNavigationProps {
   property: string;
@@ -125,6 +126,7 @@ export const KeyframeNavigation = memo(function KeyframeNavigation({
   onRemoveKeyframe,
   onConvertToKeyframes,
 }: KeyframeNavigationProps) {
+  const t = useT();
   const {
     propertyKeyframes,
     prevKeyframe: prevKf,
@@ -177,7 +179,7 @@ export const KeyframeNavigation = memo(function KeyframeNavigation({
         type="button"
         disabled={!prevKf}
         onClick={() => prevKf && onSeek(prevKf.percentage)}
-        title="Previous keyframe"
+        title={t("components.previous-keyframe")}
         aria-label={`Previous ${property} keyframe`}
         className="relative flex h-5 w-3 items-center justify-center disabled:cursor-default before:absolute before:-inset-1.5 before:content-['']"
       >
@@ -199,7 +201,7 @@ export const KeyframeNavigation = memo(function KeyframeNavigation({
         type="button"
         disabled={!nextKf}
         onClick={() => nextKf && onSeek(nextKf.percentage)}
-        title="Next keyframe"
+        title={t("components.next-keyframe")}
         aria-label={`Next ${property} keyframe`}
         className="relative flex h-5 w-3 items-center justify-center disabled:cursor-default before:absolute before:-inset-1.5 before:content-['']"
       >

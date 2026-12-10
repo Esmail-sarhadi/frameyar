@@ -1,5 +1,6 @@
 import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
 import { keyHint, useStudioKeys } from "../../player/components/studioShortcuts";
+import { useT } from "../../i18n";
 
 export function PropertyPanelFlatFooter({
   onAskAgent,
@@ -12,6 +13,7 @@ export function PropertyPanelFlatFooter({
   recordingDuration?: number;
   onToggleRecording?: () => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const recording = recordingState === "recording";
   const recordKey = keyHint("record", useStudioKeys());
@@ -46,8 +48,7 @@ export function PropertyPanelFlatFooter({
         >
           <path d="M8 1l1.4 4.6L14 7l-4.6 1.4L8 13l-1.4-4.6L2 7l4.6-1.4z" />
         </svg>
-        Ask agent about this element
-      </button>
+        {t("components.ask-agent-about-this-element")}</button>
       {onToggleRecording && (
         <button
           type="button"

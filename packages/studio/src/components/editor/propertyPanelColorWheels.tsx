@@ -270,7 +270,7 @@ function TonalWheel({
           onCancel={onCancel}
         />
         <GradingNumberField
-          label="Level"
+          label={t("components.level")}
           value={wheel.level * PERCENT_SCALE}
           min={WHEEL_CONTROLS.level.min * PERCENT_SCALE}
           max={WHEEL_CONTROLS.level.max * PERCENT_SCALE}

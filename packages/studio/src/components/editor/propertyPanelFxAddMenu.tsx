@@ -108,7 +108,7 @@ export function FxAddMenu({
           <button
             type="button"
             className="hf-fx-add-composite rounded-[3px] bg-panel-surface px-1.5 py-0.5 text-[10px] text-panel-text-1 hover:text-panel-text-0"
-            title="Listen to this track and even out its loud and quiet parts."
+            title={t("components.listen-to-this-track-and-even")}
             disabled={disabled || analysing}
             onClick={() => {
               if (levelled) {
@@ -147,7 +147,7 @@ export function FxAddMenu({
           // an entry in the effect registry, and a count of the registry must
           // not include it.
           className="hf-fx-add-composite rounded-[3px] bg-panel-surface px-1.5 py-0.5 text-[10px] text-panel-text-1 hover:text-panel-text-0"
-          title="Bass, middle and treble on one set of faders."
+          title={t("components.bass-middle-and-treble-on-one")}
           // No audition of its own: a Tone module arrives with every band at
           // 0 dB, so there is nothing to hear until a fader moves, and a hover
           // that changes nothing teaches that hovering does nothing. It still
@@ -158,8 +158,7 @@ export function FxAddMenu({
           }}
           onClick={onEq}
         >
-          Tone (EQ)
-        </button>
+          {t("components.tone-eq")}</button>
       </div>
       {GROUPED.map(({ group, defs, jobs }) => (
         <div key={group} className="hf-fx-add-group flex flex-wrap items-center gap-1">

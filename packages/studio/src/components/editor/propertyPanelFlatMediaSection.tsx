@@ -311,7 +311,7 @@ export function FlatMediaSection({
               row is video-only. */}
           {rate?.canApplyPreset && !isAudio && (
             <FlatSelectRow
-              label="Speed preset"
+              label={t("components.speed-preset")}
               value=""
               options={[{ value: "", label: "Choose…" }, ...SPEED_PRESET_OPTIONS]}
               tier="default"

@@ -22,6 +22,7 @@ import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
 import { runWhenInputIdle } from "./overlayFrameLoop";
 import { studioApiFetch } from "../../utils/studioApiFetch";
 import { isImeComposing } from "../../utils/imeComposition";
+import { useT } from "../../i18n";
 
 /* ------------------------------------------------------------------ */
 /*  Font helper functions                                              */
@@ -195,6 +196,7 @@ export function FontFamilyField({
   onImportFonts?: (files: FileList | File[]) => Promise<ImportedFontAsset[]>;
   onCommit: (nextValue: string) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const currentFamily = primaryFontFamily(value);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -477,7 +479,7 @@ export function FontFamilyField({
           type="file"
           accept=".ttf,.otf,.ttc,.woff,.woff2,.eot,font/*"
           multiple
-          aria-label="Import local font files"
+          aria-label={t("components.import-local-font-files")}
           disabled={disabled || importingFonts || !onImportFonts}
           className="hidden"
           onChange={async (event) => {
@@ -493,7 +495,7 @@ export function FontFamilyField({
       )}
       <div className="max-h-64 overflow-y-auto p-1">
         {filteredOptions.length === 0 ? (
-          <div className="px-2 py-3 text-[11px] text-neutral-500">No fonts found.</div>
+          <div className="px-2 py-3 text-[11px] text-neutral-500">{t("components.no-fonts-found")}</div>
         ) : (
           filteredOptions.map((option, index) => (
             <button
@@ -532,7 +534,7 @@ export function FontFamilyField({
   if (flat) {
     return (
       <div ref={containerRef} className="relative flex min-h-[30px] items-center justify-between">
-        <span className="text-[11px] text-panel-text-2">Font</span>
+        <span className="text-[11px] text-panel-text-2">{t("components.font")}</span>
         <button
           type="button"
           data-flat-font-trigger="true"
@@ -563,7 +565,7 @@ export function FontFamilyField({
 
   return (
     <div ref={containerRef} className="relative grid min-w-0 gap-1.5">
-      <span className={LABEL}>Font family</span>
+      <span className={LABEL}>{t("components.font-family")}</span>
       <button
         type="button"
         disabled={disabled}
@@ -577,8 +579,7 @@ export function FontFamilyField({
           {currentFamily}
         </span>
         <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-neutral-600">
-          Font
-        </span>
+          {t("components.font")}</span>
       </button>
       {dropdown}
     </div>

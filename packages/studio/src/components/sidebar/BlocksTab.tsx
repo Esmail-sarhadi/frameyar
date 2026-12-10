@@ -59,7 +59,7 @@ export const BlocksTab = memo(function BlocksTab({ onAddBlock, onPreviewBlock }:
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, category, or tag…"
-          aria-label="Search blocks"
+          aria-label={t("components.search-blocks")}
         />
       </div>
 
@@ -90,8 +90,7 @@ export const BlocksTab = memo(function BlocksTab({ onAddBlock, onPreviewBlock }:
         )}
         {filteredBlocks.length === 0 ? (
           <div className="flex items-center justify-center h-32 text-neutral-600 text-xs">
-            No blocks match your search
-          </div>
+            {t("components.no-blocks-match-your-search")}</div>
         ) : (
           <div
             className="grid gap-1.5"
@@ -426,7 +425,7 @@ function BlockCard({
             <button
               type="button"
               onClick={handleAdd}
-              title="Add to composition at current time"
+              title={t("components.add-to-composition-at-current-time")}
               className={`flex items-center gap-1 px-3 py-1.5 rounded-md text-[10px] font-semibold transition-colors active:scale-[0.97] ${
                 addState === "failed"
                   ? "bg-danger text-on-danger"
@@ -455,7 +454,7 @@ function BlockCard({
           <button
             type="button"
             onClick={handleShowPrompt}
-            title="Generate a prompt to paste into your AI agent"
+            title={t("components.generate-a-prompt-to-paste-into")}
             className={`flex items-center gap-1.5 px-3 ${onAdd ? "py-1" : "py-1.5"} rounded-md transition-colors active:scale-[0.97] ${
               onAdd
                 ? "bg-white/15 text-white/90 hover:bg-white/25 text-[9px]"

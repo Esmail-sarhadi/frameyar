@@ -26,6 +26,7 @@ export function FlatTimingRow({
    *  documented below) when the caller doesn't wire it up. */
   onSetAttributes?: (selection: DomEditSelection, attrs: Record<string, string>) => Promise<void>;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const { start, duration, inferred: derived } = deriveElementTiming(element, animations);
   const end = start + duration;
@@ -101,8 +102,7 @@ export function FlatTimingRow({
       {cell("Duration", formatTimingValue(duration), commitDuration)}
       {derived && (
         <p className="col-span-3 mt-1 text-[10px] leading-snug text-panel-text-3">
-          Inferred from this element's animation. Edit to pin an explicit clip range.
-        </p>
+          {t("components.inferred-from-this-element-s-animation")}</p>
       )}
     </div>
   );
@@ -155,8 +155,7 @@ export function FlatMotionSection({
           )}
           {unsupportedTimelinePattern && (
             <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-warning-ink">
-              This timeline uses a computed key the editor can&apos;t resolve statically.
-            </p>
+              {t("components.this-timeline-uses-a-computed-key-2")}</p>
           )}
           {!multipleTimelines && !unsupportedTimelinePattern && (
             <GsapAnimationList

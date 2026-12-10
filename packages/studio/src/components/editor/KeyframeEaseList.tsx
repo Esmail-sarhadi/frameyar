@@ -3,6 +3,7 @@ import { EASE_LABELS } from "./gsapAnimationConstants";
 import { EaseCurveSection } from "./EaseCurveSection";
 import { roundTo3 } from "../../utils/rounding";
 import type { AnimationKeyframeTarget } from "../../hooks/gsapTweenSynth";
+import { useT } from "../../i18n";
 
 // The full GSAP easing vocabulary offered by the "Set all…" bulk control —
 // every standard family in in/out/inOut, so authors aren't limited to a curated
@@ -62,16 +63,16 @@ export function KeyframeEaseList({
   /** Apply one ease to every segment at once (clears per-segment overrides). */
   onApplyAll?: (ease: string) => void;
 }) {
+  const t = useT();
   return (
     <div className="space-y-1">
       <div className="flex items-center gap-2">
         <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500">
-          Per-keyframe easing
-        </p>
+          {t("components.per-keyframe-easing")}</p>
         {onApplyAll && (
           <select
-            aria-label="Apply one ease to all segments"
-            title="Apply one ease to every segment (clears per-segment overrides)"
+            aria-label={t("components.apply-one-ease-to-all-segments")}
+            title={t("components.apply-one-ease-to-every-segment")}
             value=""
             onChange={(e) => {
               const next = e.target.value;

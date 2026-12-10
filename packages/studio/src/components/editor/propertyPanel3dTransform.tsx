@@ -72,6 +72,7 @@ function Cube3dControl({
   onKeyframe?: () => void;
   keyframed?: boolean;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const pose: CubePose = {
     rotationX: gsapRuntimeValues.rotationX ?? 0,
@@ -180,8 +181,7 @@ function Cube3dControl({
           keyframed={keyframed}
         />
         <p className="mt-1 text-center text-[9px] leading-snug text-neutral-600">
-          Drag to tilt · Shift-drag to roll · Scroll for depth
-        </p>
+          {t("components.drag-to-tilt-shift-drag-to")}</p>
       </div>
     </div>
   );
@@ -382,7 +382,7 @@ export function PropertyPanel3dTransform({
             />
             <Transform3dField
               ctx={ctx}
-              label="RotX"
+              label={t("components.rotx")}
               prop="rotationX"
               format={(v) => `${v}°`}
               parse={parseDeg}
@@ -390,7 +390,7 @@ export function PropertyPanel3dTransform({
             />
             <Transform3dField
               ctx={ctx}
-              label="RotY"
+              label={t("components.roty")}
               prop="rotationY"
               format={(v) => `${v}°`}
               parse={parseDeg}
@@ -398,7 +398,7 @@ export function PropertyPanel3dTransform({
             />
             <Transform3dField
               ctx={ctx}
-              label="RotZ"
+              label={t("components.rotz")}
               prop="rotationZ"
               format={(v) => `${v}°`}
               parse={parseDeg}
@@ -406,7 +406,7 @@ export function PropertyPanel3dTransform({
             />
             <Transform3dField
               ctx={ctx}
-              label="Perspective"
+              label={t("components.perspective")}
               prop="transformPerspective"
               scrub
               format={formatPxMetricValue}

@@ -2,6 +2,7 @@ import { useContext, useEffect, useState, type ReactNode } from "react";
 import { clipPeakRuns, type ClipSourceWindow, type PeakMap } from "./clipPeakRuns";
 import { loadPeakMap } from "./clipPeakMap";
 import { ClipPeakDescriptionContext } from "./ClipPeakTooltip";
+import { useT } from "../../i18n";
 
 const dbText = (db: number) => `${db < 0 ? "−" : "+"}${Math.abs(db).toFixed(1)} dBFS`;
 
@@ -17,6 +18,7 @@ export function ClipPeakMarks({
   gain: number;
   children?: ReactNode;
 }) {
+  const t = useT();
   const [map, setMap] = useState<PeakMap | null>(null);
   useEffect(() => {
     if (!peaksUrl) return;
@@ -59,7 +61,7 @@ export function ClipPeakMarks({
             className="pointer-events-auto absolute right-4 bottom-1 font-mono text-[9px] leading-none text-red-400"
             data-peak-badge
           >
-            ▲<span data-peak-text> Too loud</span>
+            ▲<span data-peak-text> {t("player.too-loud")}</span>
           </span>
         </div>
       )}

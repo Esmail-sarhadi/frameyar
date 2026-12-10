@@ -340,7 +340,7 @@ export function ColorGradingControls({
         </select>
       </label>
       <ColorGradingSliderControl
-        label="Preset strength"
+        label={t("components.preset-strength")}
         value={Math.round(grading.intensity * 100)}
         min={0}
         max={100}
@@ -381,11 +381,11 @@ export function ColorGradingControls({
                   );
                 }}
                 className="w-full min-w-0 rounded-md bg-panel-input px-3 py-2 text-[11px] font-medium text-panel-text-1 outline-hidden"
-                title="Uploaded .cube LUT"
+                title={t("components.uploaded-cube-lut")}
               >
                 <option value="">{t("common.none")}</option>
                 {lutAssets.length > 0 && (
-                  <optgroup label="Uploaded LUTs">
+                  <optgroup label={t("components.uploaded-luts")}>
                     {lutAssets.map((asset) => (
                       <option key={asset} value={asset}>
                         {asset.split("/").pop() ?? asset}
@@ -443,13 +443,13 @@ export function ColorGradingControls({
                   <div className="flex min-w-0 items-start gap-2 text-[10px] leading-4 text-panel-text-3">
                     <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-studio-accent" />
                     <span className="min-w-0 flex-1 truncate" title={selectedProjectLut}>
-                      <span className="font-medium text-panel-text-2">Uploaded LUT</span>
+                      <span className="font-medium text-panel-text-2">{t("components.uploaded-lut")}</span>
                       {` · ${selectedProjectLut}`}
                     </span>
                   </div>
                 )}
                 <ColorGradingSliderControl
-                  label="LUT Strength"
+                  label={t("components.lut-strength-2")}
                   value={Math.round((grading.lut.intensity ?? 1) * 100)}
                   min={0}
                   max={100}
@@ -467,7 +467,7 @@ export function ColorGradingControls({
       </div>
 
       <div className="grid min-w-0 gap-1.5">
-        <span className={LABEL}>Adjust</span>
+        <span className={LABEL}>{t("components.adjust")}</span>
         <div className="grid min-w-0 grid-cols-2 gap-1.5">
           {COLOR_GRADING_ADJUST_SLIDERS.map((slider) => {
             const value = grading.adjust[slider.key] * slider.scale;
@@ -503,7 +503,7 @@ export function ColorGradingControls({
       </div>
 
       <div className="grid min-w-0 gap-1.5">
-        <span className={LABEL}>Finishing</span>
+        <span className={LABEL}>{t("components.finishing")}</span>
         <div className="grid min-w-0 grid-cols-2 gap-1.5">
           {AMOUNT_DETAIL_SLIDERS.map((slider) =>
             renderDetailSlider(slider, {
@@ -524,8 +524,8 @@ export function ColorGradingControls({
               </span>
               <button
                 type="button"
-                aria-label="Close settings"
-                title="Close settings"
+                aria-label={t("components.close-settings")}
+                title={t("components.close-settings")}
                 onClick={() => setDetailSettings(null)}
                 className="flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-panel-text-5 transition-colors hover:bg-panel-hover hover:text-panel-text-1"
               >

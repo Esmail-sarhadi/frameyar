@@ -90,11 +90,10 @@ export function PromptPreviewModal({
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-4">
           <p className="text-[11px] text-neutral-500 mb-2">
-            Edit the prompt below, then copy and paste into your AI agent
-          </p>
+            {t("components.edit-the-prompt-below-then-copy")}</p>
           <textarea
             ref={textareaRef}
-            aria-label="Prompt"
+            aria-label={t("components.prompt")}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => {

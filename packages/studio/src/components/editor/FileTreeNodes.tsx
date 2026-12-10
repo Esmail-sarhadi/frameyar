@@ -170,8 +170,7 @@ export function ContextMenu({
           }}
         >
           <Copy size={12} weight="duotone" className="text-neutral-500" />
-          Duplicate
-        </button>
+          {t("components.duplicate")}</button>
       )}
       <div className={menuClasses.divider} />
       <button
@@ -336,7 +335,7 @@ export function DeleteConfirm({
       <p className="text-neutral-300 mb-2">
         {isFolder ? (
           <>
-            Delete folder <span className="font-medium text-neutral-100">{name}</span> and
+            {t("components.delete-folder")}<span className="font-medium text-neutral-100">{name}</span> and
             everything inside it?
           </>
         ) : (

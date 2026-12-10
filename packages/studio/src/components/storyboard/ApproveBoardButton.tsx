@@ -2,11 +2,13 @@ import { useStudioShellContext } from "../../contexts/StudioContext";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import { trackStudioEvent } from "../../utils/studioTelemetry";
 import { Button } from "../ui";
+import { useT } from "../../i18n";
 
 export const APPROVE_WORDS = "The storyboard is approved. Build the video from it.";
 
 /** Studio talks to the person's own agent through their chat: Approve copies the go for them to paste there. */
 export function ApproveBoardButton() {
+  const t = useT();
   const { showToast } = useStudioShellContext();
   const approve = async () => {
     const copied = await copyTextToClipboard(APPROVE_WORDS);
@@ -27,7 +29,6 @@ export function ApproveBoardButton() {
       onClick={() => void approve()}
       data-testid="storyboard-approve"
     >
-      Approve
-    </Button>
+      {t("components.approve")}</Button>
   );
 }

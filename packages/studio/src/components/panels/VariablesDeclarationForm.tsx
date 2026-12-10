@@ -256,12 +256,12 @@ export function DeclarationForm({
             className={`${VARIABLES_INPUT_CLASS} font-mono disabled:opacity-50`}
           />
         </Field>
-        <Field label="Label">
+        <Field label={t("components.label")}>
           <input
             type="text"
             value={draft.label}
             onChange={(e) => set({ label: e.target.value })}
-            placeholder="Title"
+            placeholder={t("components.title-2")}
             className={VARIABLES_INPUT_CLASS}
           />
         </Field>
@@ -283,7 +283,7 @@ export function DeclarationForm({
             ))}
           </select>
         </Field>
-        <Field label="Default">
+        <Field label={t("components.default")}>
           <DefaultField draft={draft} onChange={(defaultRaw) => set({ defaultRaw })} />
         </Field>
       </div>
@@ -302,7 +302,7 @@ export function DeclarationForm({
         </div>
       )}
       {draft.type === "enum" && (
-        <Field label="Options (one per line, value:Label)">
+        <Field label={t("components.options-one-per-line-value-label")}>
           <textarea
             value={draft.optionsRaw}
             onChange={(e) => set({ optionsRaw: e.target.value })}
@@ -311,7 +311,7 @@ export function DeclarationForm({
           />
         </Field>
       )}
-      <Field label="Description (optional)">
+      <Field label={t("components.description-optional")}>
         <input
           type="text"
           value={draft.description}

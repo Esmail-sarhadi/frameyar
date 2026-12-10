@@ -52,7 +52,8 @@ describe("studio theme", () => {
     const css = await build("studio.css", ["bg-accent", "text-text-2", "border-border"]);
 
     expect(rootVariables(css).get("--color-accent")).toBe(
-      "light-dark(oklch(0.536 0.114 164), oklch(0.82 0.159 164))",
+      // Frameyar accent (violet) replaces the upstream green; white on it measures 5.09:1.
+      "light-dark(oklch(0.555 0.19 285), oklch(0.767 0.129 290.6))",
     );
     expect(css).toContain(".bg-accent {");
     expect(css).toContain("background-color: var(--color-accent)");

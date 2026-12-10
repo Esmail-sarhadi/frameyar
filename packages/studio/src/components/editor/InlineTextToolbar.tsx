@@ -13,6 +13,7 @@ import type { InlineTextEditSession } from "../../hooks/useInlineTextEdit";
 import { previewEditingClient } from "../../player/lib/previewChannel";
 import { previewTextEdit } from "../../player/lib/previewElements";
 import { cssValueCanLoad, parensCloseInOrder } from "../../utils/cssLoads";
+import { useT } from "../../i18n";
 
 /**
  * The controls for styling the characters selected inside an open text edit.
@@ -48,6 +49,7 @@ export function InlineTextToolbar({
   session: InlineTextEditSession | null;
   iframe: HTMLIFrameElement | null;
 }) {
+  const t = useT();
   const [placement, setPlacement] = useState<ToolbarPlacement | null>(null);
 
   const refresh = useCallback(() => {
@@ -104,7 +106,7 @@ export function InlineTextToolbar({
     <div
       data-inline-text-toolbar="true"
       role="toolbar"
-      aria-label="Text formatting"
+      aria-label={t("components.text-formatting")}
       className="pointer-events-auto fixed z-200 flex items-center gap-1 rounded-lg border border-border bg-raised p-1 shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
       style={{
         left: placement.left,
@@ -127,7 +129,7 @@ export function InlineTextToolbar({
     >
       <label
         className="group relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-md hover:bg-hover"
-        title="Text colour"
+        title={t("components.text-colour")}
       >
         <span
           aria-hidden="true"
@@ -148,28 +150,28 @@ export function InlineTextToolbar({
             bold then opened the colour picker. The size is pinned instead. */}
         <input
           type="color"
-          aria-label="Text colour"
+          aria-label={t("components.text-colour")}
           className="absolute inset-0 h-full w-full min-w-0 cursor-pointer opacity-0"
           value={placement.pickerColour}
           onChange={(event) => apply({ color: event.target.value })}
         />
       </label>
       <ToolbarToggle
-        label="Bold"
+        label={t("components.bold")}
         glyph="B"
         bold
         on={isBold(styles["font-weight"])}
         onToggle={(on) => apply({ "font-weight": on ? "700" : null })}
       />
       <ToolbarToggle
-        label="Italic"
+        label={t("components.italic")}
         glyph="I"
         italic
         on={styles["font-style"] === "italic"}
         onToggle={(on) => apply({ "font-style": on ? "italic" : null })}
       />
       <ToolbarToggle
-        label="Underline"
+        label={t("components.underline")}
         glyph="U"
         underline
         on={styles["text-decoration-line"] === "underline"}

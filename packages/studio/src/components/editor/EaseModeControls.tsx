@@ -11,6 +11,7 @@
 import { EASE_PRESETS } from "./easePresetLibrary";
 import { MiniCurveSvg } from "./easeCurveSvg";
 import { EASE_CURVES } from "./gsapAnimationConstants";
+import { useT } from "../../i18n";
 
 const EASE_MODES = ["curve", "spring", "wiggle"] as const;
 export type EaseMode = (typeof EASE_MODES)[number];
@@ -78,11 +79,12 @@ export function EaseModeToggle({
   mode: EaseMode;
   onCommit: (ease: string) => void;
 }) {
+  const t = useT();
   return (
     <div
       className="mb-2 grid grid-cols-3 rounded-md bg-press p-0.5"
       role="radiogroup"
-      aria-label="Ease editor mode"
+      aria-label={t("components.ease-editor-mode")}
     >
       {EASE_MODES.map((candidateMode) => {
         const active = candidateMode === mode;

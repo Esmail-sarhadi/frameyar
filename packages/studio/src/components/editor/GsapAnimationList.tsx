@@ -10,6 +10,7 @@ import {
   type GsapAnimationEditCallbacks,
   withTrackedGsapAnimationCallbacks,
 } from "./gsapAnimationCallbacks";
+import { useT } from "../../i18n";
 
 interface GsapAnimationListProps extends GsapAnimationEditCallbacks {
   elementId: string;
@@ -26,6 +27,7 @@ export function GsapAnimationList({
   variant,
   ...callbacks
 }: GsapAnimationListProps) {
+  const t = useT();
   const track = useTrackDesignInput();
   const [addMenuOpen, setAddMenuOpen] = useState(false);
   const trackedCallbacks = withTrackedGsapAnimationCallbacks(callbacks, track);
@@ -63,8 +65,7 @@ export function GsapAnimationList({
     <div className="space-y-2">
       {animations.length === 0 && (
         <p className="text-[11px] leading-4 text-neutral-500">
-          No animations on this element yet. Add an effect below to animate it.
-        </p>
+          {t("components.no-animations-on-this-element-yet")}</p>
       )}
       {animations.map((animation, index) => (
         <AnimationCard

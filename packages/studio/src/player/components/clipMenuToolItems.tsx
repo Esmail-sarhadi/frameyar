@@ -267,7 +267,7 @@ function ClipMenuAttributeItems({ group, element, onClose }: ClipMenuToolItemsPr
     return (
       <>
         <ChoiceSubmenu
-          label="Voice"
+          label={t("player.voice")}
           sections={VOICE_SECTIONS}
           activeId={activeVoicePreset(state.fxChain)}
           onPick={(id) =>
@@ -290,7 +290,7 @@ function ClipMenuAttributeItems({ group, element, onClose }: ClipMenuToolItemsPr
   return (
     <>
       <ChoiceSubmenu
-        label="Look"
+        label={t("player.look")}
         sections={LOOK_SECTIONS}
         activeId={activeLook(state.colorGrading)}
         onPick={(id) => write(HF_COLOR_GRADING_ATTR, lookAttrValue(id), "Look")}

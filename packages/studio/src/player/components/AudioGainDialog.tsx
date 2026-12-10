@@ -182,7 +182,7 @@ export function AudioGainDialog({
           </Row>
         ))}
         <Row
-          label="Normalize loudness to −16 LUFS"
+          label={t("player.normalize-loudness-to-16-lufs")}
           checked={mode === "loudness"}
           onSelect={() => setMode("loudness")}
         />
@@ -190,7 +190,7 @@ export function AudioGainDialog({
           Peak Amplitude:{" "}
           {peaks === null ? "measuring…" : peakDb === null ? "Unavailable" : dbText(peakDb)}
         </div>
-        {outOfRange && <div className="mt-1 text-red-400">Peak targets must be 0 dB or lower.</div>}
+        {outOfRange && <div className="mt-1 text-red-400">{t("player.peak-targets-must-be-0-db")}</div>}
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"

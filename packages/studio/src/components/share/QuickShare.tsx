@@ -5,7 +5,9 @@ import { shareBootstrap, safeShareUrl } from "./localShareClient";
 import { SourceShareActions } from "./SourceShareActions";
 import { useQuickShare } from "./useQuickShare";
 import { ShareSettings, ShareNotices, ShareLogin, SharePlan } from "./QuickShareControls";
+import { useT } from "../../i18n";
 export function QuickShare({ beforeShare }: { beforeShare?: () => Promise<void> }) {
+  const t = useT();
   const [token, setToken] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   useMountEffect(() => {
@@ -25,7 +27,7 @@ export function QuickShare({ beforeShare }: { beforeShare?: () => Promise<void> 
       onOpenChange={setOpen}
       align="end"
       aria-label="Share project"
-      trigger={<Button variant="secondary">Share</Button>}
+      trigger={<Button variant="secondary">{t("components.share")}</Button>}
       className="w-96 max-w-[calc(100vw-2rem)] rounded-2xl p-4"
     >
       {open ? <QuickShareContent token={token} beforeShare={beforeShare} /> : null}

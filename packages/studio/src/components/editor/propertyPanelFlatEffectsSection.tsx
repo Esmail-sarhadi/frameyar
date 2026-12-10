@@ -24,6 +24,7 @@ import {
 } from "./propertyPanelFlatEffectSpecs";
 import { FlatEffectControl } from "./propertyPanelFlatEffectControl";
 import { presetPreviewHandlers } from "./propertyPanelPresetPreview";
+import { useT } from "../../i18n";
 
 export function activeColorGradingEffectCount(grading: NormalizedHfColorGrading): number {
   return EFFECT_SPECS.filter((effect) => grading.effects[effect.key] > 0.0001).length;
@@ -36,13 +37,14 @@ export function FlatEffectsAccessory({
   grading: NormalizedHfColorGrading;
   onCommitColorGrading: (next: NormalizedHfColorGrading) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   if (!activeColorGradingEffectCount(grading)) return null;
   return (
     <button
       type="button"
       data-flat-effects-reset="true"
-      title="Reset effects"
+      title={t("components.reset-effects")}
       onClick={(event) => {
         event.stopPropagation();
         track("button", "Reset effects");
@@ -75,6 +77,7 @@ export function FlatEffectsSection({
   onRequestEffectPreviews: (effects: readonly HfColorGradingActiveEffectKey[]) => void;
   onRequestPresetPreviews: () => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const activeEffects = EFFECT_SPECS.filter((effect) => grading.effects[effect.key] > 0.0001);
   const [catalogOpen, setCatalogOpen] = useState(activeEffects.length === 0);
@@ -188,15 +191,14 @@ export function FlatEffectsSection({
             }}
             className="flex min-h-[28px] items-center gap-1 text-[10px] font-medium text-accent-ink hover:text-accent-ink/80"
           >
-            <Plus size={11} /> Custom palette
-          </button>
+            <Plus size={11} /> {t("components.custom-palette")}</button>
         ) : (
           <>
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-panel-text-3">Custom palette</span>
+              <span className="text-[11px] text-panel-text-3">{t("components.custom-palette")}</span>
               <button
                 type="button"
-                title="Use default palette"
+                title={t("components.use-default-palette")}
                 onClick={() => onCommitColorGrading({ ...grading, palette: null })}
                 className="text-panel-text-4 hover:text-panel-text-1"
               >
@@ -237,7 +239,7 @@ export function FlatEffectsSection({
               {palette.length < 6 && (
                 <button
                   type="button"
-                  aria-label="Add palette color"
+                  aria-label={t("components.add-palette-color")}
                   onClick={() =>
                     onCommitColorGrading({
                       ...grading,
@@ -354,14 +356,13 @@ export function FlatEffectsSection({
         onClick={() => setCatalogOpen((open) => !open)}
         className="flex min-h-[30px] items-center gap-1 text-[10px] font-medium text-accent-ink hover:text-accent-ink/80"
       >
-        <Plus size={11} /> Add effect
-      </button>
+        <Plus size={11} /> {t("components.add-effect-2")}</button>
 
       {catalogOpen && (
         <div data-flat-effects-catalog="true" className="space-y-2">
           <div
             role="tablist"
-            aria-label="Effect families"
+            aria-label={t("components.effect-families")}
             className="grid grid-cols-4 gap-px overflow-hidden border border-panel-hairline bg-panel-hairline"
           >
             {EFFECT_GROUPS.map((group) => (

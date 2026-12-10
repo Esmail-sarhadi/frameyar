@@ -8,8 +8,10 @@ import { useLinkedClipPreferences } from "../utils/linkedClipPreferences";
 import { Tooltip } from "./ui";
 import { flatActive, flatIdle } from "./timelineToolbarStyles";
 import { menuClasses } from "./ui/menuStyle";
+import { useT } from "../i18n";
 
 function SyncIndicatorMenu({ x, y, onClose }: { x: number; y: number; onClose: () => void }) {
+  const t = useT();
   const menuRef = useContextMenuDismiss(onClose);
   useMenuKeyboardNav(menuRef);
   const visible = useLinkedClipPreferences((s) => s.syncIndicatorsVisible);
@@ -18,7 +20,7 @@ function SyncIndicatorMenu({ x, y, onClose }: { x: number; y: number; onClose: (
     <div
       ref={menuRef}
       role="menu"
-      aria-label="Linked clips"
+      aria-label={t("components.linked-clips")}
       className={`${menuClasses.panel} fixed z-200 min-w-[200px]`}
       style={{ left: x, top: y }}
     >
@@ -33,8 +35,7 @@ function SyncIndicatorMenu({ x, y, onClose }: { x: number; y: number; onClose: (
         }}
       >
         <span className="w-3 text-studio-accent">{visible ? "✓" : ""}</span>
-        Show out-of-sync indicators
-      </button>
+        {t("components.show-out-of-sync-indicators")}</button>
     </div>,
     document.body,
   );
@@ -42,6 +43,7 @@ function SyncIndicatorMenu({ x, y, onClose }: { x: number; y: number; onClose: (
 
 /** Premiere's Linked Selection; right-click holds the out-of-sync indicator preference. */
 export function LinkedSelectionToggle() {
+  const t = useT();
   const linkedSelection = useLinkedClipPreferences((s) => s.linkedSelection);
   const setLinkedSelection = useLinkedClipPreferences((s) => s.setLinkedSelection);
   const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
@@ -62,7 +64,7 @@ export function LinkedSelectionToggle() {
             e.preventDefault();
             setMenuAt({ x: e.clientX, y: e.clientY });
           }}
-          aria-label="Linked Selection"
+          aria-label={t("components.linked-selection")}
           aria-pressed={linkedSelection}
           className={linkedSelection ? flatActive : flatIdle}
         >

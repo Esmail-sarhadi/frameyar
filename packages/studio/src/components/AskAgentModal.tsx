@@ -78,7 +78,7 @@ export function AskAgentModal({
         ref={containerRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Copy prompt to AI agent"
+        aria-label={t("components.copy-prompt-to-ai-agent")}
         tabIndex={-1}
         className={`w-[480px] rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl outline-hidden ${
           anchorPoint ? "fixed" : ""
@@ -88,7 +88,7 @@ export function AskAgentModal({
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-800/60">
           <div>
-            <h3 className="text-sm font-medium text-neutral-200">Copy prompt to AI agent</h3>
+            <h3 className="text-sm font-medium text-neutral-200">{t("components.copy-prompt-to-ai-agent")}</h3>
             <p className="text-xs text-neutral-500 mt-0.5">
               {selectionLabel.length > 50 ? `${selectionLabel.slice(0, 49)}…` : selectionLabel}
             </p>
@@ -128,8 +128,7 @@ export function AskAgentModal({
           {contextPreview && (
             <details className="group">
               <summary className="text-[11px] text-neutral-500 cursor-pointer select-none hover:text-neutral-400">
-                Context included in prompt
-              </summary>
+                {t("components.context-included-in-prompt")}</summary>
               <pre className="mt-2 max-h-40 overflow-auto rounded-lg bg-neutral-900/80 px-3 py-2 text-[11px] leading-relaxed text-neutral-500 whitespace-pre-wrap wrap-break-word border border-neutral-800/50">
                 {contextPreview}
               </pre>
@@ -145,8 +144,7 @@ export function AskAgentModal({
             disabled={!value.trim()}
             onClick={handleSubmit}
           >
-            Copy prompt
-          </button>
+            {t("components.copy-prompt")}</button>
         </div>
       </div>
     </div>

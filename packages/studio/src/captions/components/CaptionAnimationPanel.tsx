@@ -128,7 +128,7 @@ function AnimationPhase({
         />
       </Row>
 
-      <Row label="Ease">
+      <Row label={t("captions.ease")}>
         <select
           value={ease}
           disabled={disabled}
@@ -144,7 +144,7 @@ function AnimationPhase({
         </select>
       </Row>
 
-      <Row label="Stagger">
+      <Row label={t("captions.stagger")}>
         <NumberField
           value={stagger}
           step={0.02}
@@ -157,7 +157,7 @@ function AnimationPhase({
       </Row>
 
       {showIntensity && (
-        <Row label="Intensity">
+        <Row label={t("captions.intensity")}>
           <div className="flex items-center gap-2">
             <input
               type="range"
@@ -242,7 +242,7 @@ export const CaptionAnimationPanel = memo(function CaptionAnimationPanel() {
   if (!group || !resolvedGroupId || !animation) {
     return (
       <div className="flex items-center justify-center h-full px-4 text-center">
-        <p className="text-xs text-neutral-500">Select a caption word to edit animations</p>
+        <p className="text-xs text-neutral-500">{t("captions.select-a-caption-word-to-edit")}</p>
       </div>
     );
   }
@@ -254,16 +254,14 @@ export const CaptionAnimationPanel = memo(function CaptionAnimationPanel() {
       {gated && (
         <div className="shrink-0 mx-3 mt-2 px-2 py-1.5 rounded-sm border border-amber-500/30 bg-amber-500/10">
           <p className="text-2xs text-warning-ink leading-snug">
-            Animation editing isn&apos;t applied to playback or saved yet, so these controls are
-            disabled.
-          </p>
+            {t("captions.animation-editing-isn-t-applied-to")}</p>
         </div>
       )}
 
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto px-3 py-2">
         <AnimationPhase
-          label="Entrance"
+          label={t("captions.entrance")}
           presets={ENTRANCE_PRESETS}
           animation={animation.entrance}
           disabled={gated}
@@ -271,7 +269,7 @@ export const CaptionAnimationPanel = memo(function CaptionAnimationPanel() {
         />
 
         <AnimationPhase
-          label="Highlight"
+          label={t("captions.highlight")}
           presets={HIGHLIGHT_PRESETS}
           animation={animation.highlight}
           showIntensity
@@ -297,8 +295,7 @@ export const CaptionAnimationPanel = memo(function CaptionAnimationPanel() {
           title={gated ? "Disabled until animation editing is applied to playback" : undefined}
           className="w-full py-1.5 rounded-sm border border-neutral-700 text-2xs text-neutral-300 hover:border-studio-accent/50 hover:text-accent-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-neutral-700 disabled:hover:text-neutral-300"
         >
-          Apply to all groups
-        </button>
+          {t("captions.apply-to-all-groups")}</button>
       </div>
     </div>
   );

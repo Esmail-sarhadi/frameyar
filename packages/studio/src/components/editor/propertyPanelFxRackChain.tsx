@@ -17,6 +17,7 @@ import { FxCarveModule, type AudioTrackOption } from "./propertyPanelFxCarveModu
 import { FxEqModule } from "./propertyPanelFxEqModule.js";
 import { FxPresetRun } from "./propertyPanelFxPresetRun.js";
 import type { AudioFxSignalPath } from "./audioFxSignalPath.js";
+import { useT } from "../../i18n";
 
 export interface FxRackChainProps {
   /** What the `In`/`Out` lines name — a clip's answer differs from a bus's. */
@@ -109,6 +110,7 @@ export function FxRackChain({
   presetRemoveAutomationHandler,
   signalPath,
 }: FxRackChainProps) {
+  const t = useT();
   return (
     <div className="hf-fx-chain space-y-1">
       {/* The rack IS the signal path, and saying so costs two lines. Without
@@ -201,7 +203,7 @@ export function FxRackChain({
         })
       )}
       <p className="hf-fx-term hf-fx-term-out flex items-baseline gap-1.5 px-1.5 font-mono text-[9px] uppercase tracking-wide text-panel-text-2">
-        <span className="hf-fx-term-cap text-panel-text-1">Out</span>
+        <span className="hf-fx-term-cap text-panel-text-1">{t("components.out")}</span>
         <span>{signalPath.outLabel}</span>
       </p>
     </div>

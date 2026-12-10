@@ -81,7 +81,7 @@ function GroupNameDialog({
     return (
       <div
         role="dialog"
-        aria-label="This track cannot be grouped"
+        aria-label={t("player.this-track-cannot-be-grouped")}
         className="z-200 w-64 rounded-md border border-[var(--timeline-tick-major)] bg-[var(--timeline-dialog-bg)] p-3 text-[11px] leading-snug text-[var(--timeline-text-soft)] shadow-xl"
         style={{ position: "fixed", ...groupDialogPosition(anchorRect) }}
         onPointerDown={(event) => event.stopPropagation()}
@@ -99,7 +99,7 @@ function GroupNameDialog({
   return (
     <div
       role="dialog"
-      aria-label="Name this group"
+      aria-label={t("player.name-this-group")}
       className="z-200 w-64 rounded-md border border-[var(--timeline-tick-major)] bg-[var(--timeline-dialog-bg)] p-3 text-[11px] text-[var(--timeline-text-soft)] shadow-xl"
       style={{ position: "fixed", ...groupDialogPosition(anchorRect) }}
       onPointerDown={(event) => event.stopPropagation()}
@@ -111,11 +111,11 @@ function GroupNameDialog({
         if (event.key === "Enter") confirm();
       }}
     >
-      <p className="mb-1.5 font-medium text-[var(--timeline-text-solid)]">Name this group</p>
+      <p className="mb-1.5 font-medium text-[var(--timeline-text-solid)]">{t("player.name-this-group")}</p>
       <input
         ref={inputRef}
         type="text"
-        aria-label="Group name"
+        aria-label={t("player.group-name")}
         value={label}
         onChange={(event) => setLabel(event.currentTarget.value)}
         className="w-full rounded-sm border border-[var(--timeline-border-strong)] bg-[var(--timeline-input-bg)] px-1.5 py-1 text-[11px] text-[var(--timeline-text-solid)] outline-hidden focus:border-[var(--timeline-accent)]"
@@ -137,8 +137,7 @@ function GroupNameDialog({
           className="rounded-sm border border-[var(--timeline-accent)] bg-[var(--timeline-accent-button-bg)] px-2 py-1 text-[10px] font-semibold text-[var(--timeline-accent)] hover:bg-[var(--timeline-accent-hover)]"
           onClick={confirm}
         >
-          Group
-        </button>
+          {t("player.group")}</button>
       </div>
     </div>
   );
@@ -215,8 +214,8 @@ export function TimelineFxButton(props: TimelineFxButtonProps) {
           type="button"
           tabIndex={-1}
           ref={buttonRef}
-          aria-label="Effects: group these clips first"
-          title="Group these clips to add effects to all of them"
+          aria-label={t("player.effects-group-these-clips-first")}
+          title={t("player.group-these-clips-to-add-effects")}
           className="flex h-6 items-center justify-center rounded-sm border-0 bg-transparent px-1 text-[10px] font-semibold text-[var(--timeline-text-faint)] hover:text-[var(--timeline-text-soft)]"
           onPointerDown={(event) => event.stopPropagation()}
           onClick={(event) => {

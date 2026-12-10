@@ -31,10 +31,7 @@ export const GsapAnimationSection = memo(function GsapAnimationSection({
       )}
       {unsupportedTimelinePattern && (
         <p className="mb-2 rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-warning-ink">
-          This timeline uses a computed key (window.__timelines[variable]) the editor can&apos;t
-          resolve statically. Use a string-literal key (window.__timelines[&quot;id&quot;]) or a
-          variable declaration (const tl = gsap.timeline()) to enable editing.
-        </p>
+          {t("components.this-timeline-uses-a-computed-key")}</p>
       )}
       {multipleTimelines || unsupportedTimelinePattern ? null : (
         <GsapAnimationList

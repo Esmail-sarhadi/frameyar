@@ -121,6 +121,7 @@ export function LayoutGeometryRows({
   onRemoveKeyframe,
   onConvertToKeyframes,
 }: GeometryRowsProps) {
+  const t = useT();
   const readOnlyPreview = usePreviewReadOnly();
   const readOnlyPreviewReason = usePreviewReadOnlyReason();
   const readOnlyTooltip = readOnlyPreview ? readOnlyPreviewReason : undefined;
@@ -174,7 +175,7 @@ export function LayoutGeometryRows({
         suffix={<KeyframeGutter property="height" displayValue={displayH} {...gutterProps} />}
       />
       <FlatRow
-        label="Angle"
+        label={t("components.angle")}
         value={`${displayR}°`}
         tier="default"
         disabled={manualRotationEditingDisabled}
@@ -223,7 +224,7 @@ export function LayoutFlexBlock({
       <div className="mb-[3px] text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
         {t("components.flex")}</div>
       <FlatSegmentedRow
-        label="Direction"
+        label={t("components.direction")}
         options={[
           { key: "row", node: "→ Row", label: "Row", active: direction === "row" },
           { key: "column", node: "Column", label: "Column", active: direction === "column" },

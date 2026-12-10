@@ -538,8 +538,8 @@ export function DomEditCropHandles({
         {hasCrop && repositionSize > 0 && (
           <button
             type="button"
-            aria-label="Reposition crop"
-            title="Reposition crop"
+            aria-label={t("components.reposition-crop")}
+            title={t("components.reposition-crop")}
             data-dom-edit-crop-handle="true"
             className="pointer-events-auto absolute rounded-full border-2 border-studio-accent bg-studio-accent/30 shadow-[0_0_0_1px_rgba(0,0,0,0.4)]"
             style={{

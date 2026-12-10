@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, type PointerEvent } from "react";
 import { formatTime } from "../lib/time";
 import { liveTime, usePlayerStore } from "../store/playerStore";
+import { useT } from "../../i18n";
 
 export const PreviewSeekBar = memo(function PreviewSeekBar({
   duration,
@@ -11,6 +12,7 @@ export const PreviewSeekBar = memo(function PreviewSeekBar({
   disabled: boolean;
   onSeek: (time: number, options?: { settled?: boolean }) => void;
 }) {
+  const t = useT();
   const inputRef = useRef<HTMLInputElement>(null);
   const settledRef = useRef(true);
 
@@ -45,7 +47,7 @@ export const PreviewSeekBar = memo(function PreviewSeekBar({
         step="any"
         defaultValue={0}
         disabled={disabled || duration <= 0}
-        aria-label="Seek preview"
+        aria-label={t("player.seek-preview")}
         onPointerDown={() => {
           settledRef.current = false;
         }}

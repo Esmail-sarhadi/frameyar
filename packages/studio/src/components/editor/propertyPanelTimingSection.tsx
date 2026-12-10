@@ -72,10 +72,10 @@ export function TimingSection({
   };
 
   return (
-    <Section title="Timing" icon={<Clock size={15} />}>
+    <Section title={t("components.timing")} icon={<Clock size={15} />}>
       <div className={RESPONSIVE_GRID}>
-        <MetricField label="Start" value={formatTimingValue(start)} onCommit={commitStart} />
-        <MetricField label="End" value={formatTimingValue(end)} onCommit={commitEnd} />
+        <MetricField label={t("components.start")} value={formatTimingValue(start)} onCommit={commitStart} />
+        <MetricField label={t("components.end")} value={formatTimingValue(end)} onCommit={commitEnd} />
       </div>
       <div className="mt-3">
         <MetricField
@@ -86,8 +86,7 @@ export function TimingSection({
       </div>
       {derived && (
         <p className="mt-2 text-[10px] leading-snug text-neutral-500">
-          Inferred from this element’s animation. Edit to pin an explicit clip range.
-        </p>
+          {t("components.inferred-from-this-element-s-animation-2")}</p>
       )}
     </Section>
   );

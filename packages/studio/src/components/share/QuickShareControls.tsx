@@ -3,6 +3,7 @@ import { Button } from "../ui";
 import { ShareAudience } from "./ShareAudience";
 import { Link, ArrowUpRight } from "@phosphor-icons/react";
 import type { QuickShareModel } from "./useQuickShare";
+import { useT } from "../../i18n";
 
 type Props = { model: QuickShareModel; snapshot: LocalShareSnapshot };
 export function ShareSettings({ model, snapshot }: Props) {
@@ -65,6 +66,7 @@ export function ShareActions({ model, snapshot, url }: Props & { url: string | n
   );
 }
 function CreateShare({ model, snapshot }: Props) {
+  const t = useT();
   const space = snapshot.spaces.find((item) => item.id === model.spaceId);
   const canCreate = snapshot.versionSharing && space?.canCreate && model.audience !== "";
   return (
@@ -88,8 +90,7 @@ function CreateShare({ model, snapshot }: Props) {
             });
         }}
       >
-        Create share link
-      </Button>
+        {t("components.create-share-link")}</Button>
     </>
   );
 }
@@ -120,6 +121,7 @@ function CopyShare({ model, snapshot, url }: Props & { url: string }) {
   );
 }
 function ManageShare({ model, snapshot, url }: Props & { url: string | null }) {
+  const t = useT();
   return (
     <div className="flex flex-wrap items-center justify-end gap-1">
       {model.audience && model.audience !== snapshot.share.audience ? (
@@ -136,8 +138,7 @@ function ManageShare({ model, snapshot, url }: Props & { url: string | null }) {
       ) : null}
       {snapshot.share.state === "link_off" ? (
         <Button disabled={model.busy} onClick={() => void model.run({ action: "on" })}>
-          Turn link on
-        </Button>
+          {t("components.turn-link-on")}</Button>
       ) : null}
       {url ? (
         <Button
@@ -146,14 +147,14 @@ function ManageShare({ model, snapshot, url }: Props & { url: string | null }) {
           disabled={model.busy}
           onClick={() => void model.run({ action: "off" })}
         >
-          Turn link off
-        </Button>
+          {t("components.turn-link-off")}</Button>
       ) : null}
     </div>
   );
 }
 
 export function ShareLogin({ model }: { model: QuickShareModel }) {
+  const t = useT();
   if (
     !model.errorCode ||
     ![
@@ -176,7 +177,7 @@ export function ShareLogin({ model }: { model: QuickShareModel }) {
         Sign in
       </Button>
       <p className="text-step-11 text-text-3">
-        Or run <code>hyperframes auth login</code> in your terminal, then return to Studio. Sharing
+        {t("components.or-run")}<code>hyperframes auth login</code> in your terminal, then return to Studio. Sharing
         reconnects automatically.
       </p>
     </>

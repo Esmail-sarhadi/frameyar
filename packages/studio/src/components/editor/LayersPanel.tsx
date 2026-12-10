@@ -49,6 +49,7 @@ import {
   previewStackingFamily,
 } from "./previewLayers";
 import { resolvePreviewSelection, selectionDataAttribute } from "./previewSelection";
+import { useT } from "../../i18n";
 
 // Rows this panel renders before it stops. A display budget, not a document limit.
 const LAYERS_PANEL_MAX_ROWS = 80;
@@ -130,6 +131,7 @@ const layerTimelineKey = (
   });
 
 export const LayersPanel = memo(function LayersPanel({ host }: { host?: LayersPanelHost }) {
+  const t = useT();
   const {
     previewIframeRef,
     activeCompPath,
@@ -464,8 +466,8 @@ export const LayersPanel = memo(function LayersPanel({ host }: { host?: LayersPa
     return (
       <div className="flex h-full flex-col items-center justify-center bg-panel-bg px-6 text-center">
         <Layers size={18} className="mb-3 text-panel-text-5" />
-        <p className="text-sm font-medium text-panel-text-1">No layers</p>
-        <p className="mt-1 text-xs text-neutral-500">Load a composition to see its element tree</p>
+        <p className="text-sm font-medium text-panel-text-1">{t("components.no-layers")}</p>
+        <p className="mt-1 text-xs text-neutral-500">{t("components.load-a-composition-to-see-its")}</p>
       </div>
     );
   }

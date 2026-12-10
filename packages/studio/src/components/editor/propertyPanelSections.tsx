@@ -228,14 +228,14 @@ function AdvancedTextControls({
     <div className="space-y-4">
       <div className={RESPONSIVE_GRID}>
         <SelectField
-          label="Line"
+          label={t("components.line")}
           value={getTextStyleValue(field, inheritedStyles, "line-height", "normal")}
           disabled={disabled}
           options={["normal", "1", "1.1", "1.2", "1.25", "1.3", "1.4", "1.5", "1.6", "1.75", "2"]}
           onChange={(n) => onCommit("line-height", normalizeTextMetricValue("line-height", n))}
         />
         <SelectField
-          label="Track"
+          label={t("components.track")}
           value={getTextStyleValue(field, inheritedStyles, "letter-spacing", "0px")}
           disabled={disabled}
           options={[
@@ -268,7 +268,7 @@ function AdvancedTextControls({
           options={["start", "left", "center", "right", "justify", "end"]}
         />
         <SelectField
-          label="Case"
+          label={t("components.case")}
           value={getTextStyleValue(field, inheritedStyles, "text-transform", "none")}
           disabled={disabled}
           onChange={(n) => onCommit("text-transform", n)}
@@ -459,7 +459,7 @@ export function TextSection({
     );
     if (hideOwnHeading) return content;
     return (
-      <Section title="Text" icon={<Type size={15} />} defaultCollapsed>
+      <Section title={t("components.text")} icon={<Type size={15} />} defaultCollapsed>
         {content}
       </Section>
     );
@@ -481,7 +481,7 @@ export function TextSection({
             className="inline-flex h-7 max-w-full items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 text-[11px] font-medium text-neutral-300 transition-colors hover:border-neutral-600 hover:text-text-0"
           >
             <Plus size={12} className="shrink-0" />
-            <span className="truncate">Add text</span>
+            <span className="truncate">{t("components.add-text")}</span>
           </button>
         </div>
         <div className="grid gap-2">
@@ -531,7 +531,7 @@ export function TextSection({
   );
   if (hideOwnHeading) return content;
   return (
-    <Section title="Text" icon={<Type size={15} />}>
+    <Section title={t("components.text")} icon={<Type size={15} />}>
       {content}
     </Section>
   );

@@ -6,6 +6,7 @@ import { Menu, MenuItem } from "./ui";
 import { cn } from "./ui/cn";
 import { flatIdle } from "./timelineToolbarStyles";
 import { keyHint, useStudioKeys } from "../player/components/studioShortcuts";
+import { useT } from "../i18n";
 
 function SelectIcon() {
   return (
@@ -25,6 +26,7 @@ interface ToolRow {
 
 /** One button for the active timeline tool; its menu switches tools or selects clips around the playhead. */
 export function TimelineToolPicker({ showSelectAroundPlayhead = true }) {
+  const t = useT();
   const activeTool = usePlayerStore((s) => s.activeTool);
   const keys = useStudioKeys();
   const store = () => usePlayerStore.getState();
@@ -65,7 +67,7 @@ export function TimelineToolPicker({ showSelectAroundPlayhead = true }) {
   const current = rows.find((row) => row.active) ?? rows[0];
   return (
     <Menu
-      aria-label="Timeline tools"
+      aria-label={t("components.timeline-tools")}
       trigger={
         <button
           type="button"

@@ -133,10 +133,10 @@ export const StudioHeader = memo(function StudioHeader({
               </span>
             </a>
           </Tooltip>
-          <Tooltip label="Inspector" side="bottom">
+          <Tooltip label={t("components.inspector")} side="bottom">
             <Button
               variant="ghost"
-              aria-label="Inspector"
+              aria-label={t("components.inspector")}
               aria-pressed={inspectorButtonActive}
               className={cn(
                 "h-full rounded-none",

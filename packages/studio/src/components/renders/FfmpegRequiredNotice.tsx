@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import type { FfmpegStatus } from "./useFfmpegStatus";
+import { useT } from "../../i18n";
 
 const DOWNLOAD_URL = "https://ffmpeg.org/download.html";
 const CUE_MS = 1600;
@@ -29,6 +30,7 @@ export const FfmpegRequiredNotice = memo(function FfmpegRequiredNotice({
   checking: boolean;
   onRecheck: () => void;
 }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   // A recheck that finds nothing changes no other pixel on screen, so without
   // this the button reads as broken at the exact moment the user is most
@@ -117,8 +119,7 @@ export const FfmpegRequiredNotice = memo(function FfmpegRequiredNotice({
           rel="noreferrer"
           className={`rounded-xs py-0.5 text-[10px] text-panel-text-2 underline-offset-2 transition-colors hover:text-panel-text-0 hover:underline ${FOCUS_RING}`}
         >
-          Other install options
-        </a>
+          {t("export.otherInstallOptions")}</a>
         {/* Last in the row and only ever appended, so appearing and vanishing
             moves nothing that sits before it. */}
         <span

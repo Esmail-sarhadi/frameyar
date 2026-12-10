@@ -46,6 +46,7 @@ import { logSelect } from "../../utils/selectDebug";
 import { useOffCanvasIndicators } from "./useOffCanvasIndicators";
 import { DomEditGestureReadout } from "./DomEditGestureReadout";
 import { usePlayerStore } from "../../player/store/playerStore";
+import { useT } from "../../i18n";
 
 // Re-exports for external consumers — preserving existing import paths.
 export {
@@ -158,6 +159,7 @@ export const DomEditOverlay = memo(function DomEditOverlay({
   onDeleteSelection,
   onApplyZIndex,
 }: DomEditOverlayProps) {
+  const t = useT();
   const readOnly = usePreviewReadOnly();
   const hostInput = canvasInput === "host";
   const previewFailed = usePlayerStore((state) => state.previewFailed);
@@ -471,7 +473,7 @@ export const DomEditOverlay = memo(function DomEditOverlay({
       inert={previewFailed}
       data-editing-text={inlineText.editing ? "true" : undefined}
       tabIndex={-1}
-      aria-label="Composition canvas"
+      aria-label={t("components.composition-canvas")}
       // Cursor follows marquee rect *state* (re-renders), not the mutable ref.
       style={marquee.marqueeRect ? { cursor: "crosshair" } : undefined}
       onPointerDownCapture={(event) => {

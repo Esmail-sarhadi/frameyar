@@ -34,8 +34,8 @@ export function DockStripActions({
     <div className="hf-dock-strip-actions">
       <Menu
         align="end"
-        aria-label="Panel menu"
-        trigger={<IconButton size="sm" aria-label="Panel menu" icon={<DotsThree size={16} />} />}
+        aria-label={t("components.panel-menu")}
+        trigger={<IconButton size="sm" aria-label={t("components.panel-menu")} icon={<DotsThree size={16} />} />}
       >
         {menuPanels.map((id) => (
           <MenuCheckboxItem
@@ -57,7 +57,7 @@ export function DockStripActions({
       />
       <IconButton
         size="sm"
-        aria-label="Close group"
+        aria-label={t("components.close-group")}
         icon={<X size={16} />}
         onClick={() => api.close()}
       />

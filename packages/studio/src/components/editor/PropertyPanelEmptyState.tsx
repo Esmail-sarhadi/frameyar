@@ -112,6 +112,7 @@ function DesktopOptionIcon({ id, className }: { id: DesktopOptionId; className: 
 }
 
 function FlatEmptyState() {
+  const t = useT();
   const { route } = useDesktopCardStore();
   const showDesktopRows = canShowDesktopUpsell(route);
   const os = route?.context.os ?? "darwin";
@@ -130,10 +131,9 @@ function FlatEmptyState() {
           <path d="M4 3l6 14 2-6 6-2z" strokeLinejoin="round" />
         </svg>
       </span>
-      <div className="text-[13px] font-semibold text-panel-text-0">Nothing selected</div>
+      <div className="text-[13px] font-semibold text-panel-text-0">{t("components.nothing-selected")}</div>
       <div className="max-w-[250px] text-[11px] leading-normal text-panel-text-3">
-        Click any element on the canvas to edit it, or drag to select several.
-      </div>
+        {t("components.click-any-element-on-the-canvas")}</div>
       {showDesktopRows && (
         <div
           className="mt-2 flex w-full flex-col gap-1.5"
@@ -268,8 +268,7 @@ function FlatMultiSelectState({
             className="flex h-[34px] flex-1 items-center justify-center gap-2 rounded-lg bg-panel-hover text-[11px] font-semibold text-panel-text-0"
           >
             <Layers size={13} />
-            Group selection
-          </button>
+            {t("components.group-selection")}</button>
           <button
             type="button"
             data-flat-multiselect-hide-all="true"
@@ -281,13 +280,11 @@ function FlatMultiSelectState({
             className="flex h-[34px] items-center gap-1.5 rounded-lg border border-panel-border-input bg-panel-input px-3 text-[11px] font-medium text-panel-text-2"
           >
             <Eye size={13} />
-            Hide all
-          </button>
+            {t("components.hide-all")}</button>
         </div>
       )}
       <span className="text-center text-[10px] text-panel-text-5">
-        Select a single element to edit its properties
-      </span>
+        {t("components.select-a-single-element-to-edit")}</span>
     </div>
   );
 }
@@ -307,6 +304,7 @@ export function PropertyPanelEmptyState({
   onHideAllSelected?: () => void;
   onClearSelection?: () => void;
 }) {
+  const t = useT();
   if (flat) {
     return multiSelectCount > 1 ? (
       <FlatMultiSelectState
@@ -331,20 +329,15 @@ export function PropertyPanelEmptyState({
               {multiSelectCount} elements selected
             </p>
             <p className="mt-2 max-w-[260px] text-xs leading-5 text-neutral-500">
-              Select a single element to edit its properties. Click an element in the preview or use
-              the timeline layer panel.
-            </p>
+              {t("components.select-a-single-element-to-edit-2")}</p>
           </>
         ) : (
           <>
             <Eye size={18} className="mb-3 text-neutral-600" />
             <p className="text-sm font-medium text-neutral-200">
-              Select an element in the preview.
-            </p>
+              {t("components.select-an-element-in-the-preview")}</p>
             <p className="mt-2 max-w-[260px] text-xs leading-5 text-neutral-500">
-              The inspector is tuned for element edits with safer geometry controls, color picking,
-              and cleaner grouped layer controls.
-            </p>
+              {t("components.the-inspector-is-tuned-for-element")}</p>
           </>
         )}
       </div>

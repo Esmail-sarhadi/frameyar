@@ -6,6 +6,7 @@ import { StudioFeedbackCard } from "./feedback/StudioFeedbackCard";
 import { buildAgentContextPreview } from "./editor/domEditingAgentPrompt";
 import type { useDomEditSession } from "../hooks/useDomEditSession";
 import type { useToast } from "../hooks/useToast";
+import { useT } from "../i18n";
 
 type LintFindings = ComponentProps<typeof LintModal>["findings"];
 
@@ -40,6 +41,7 @@ export const StudioOverlays = memo(function StudioOverlays({
   toasts,
   dismissToast,
 }: StudioOverlaysProps) {
+  const t = useT();
   return (
     <>
       {lintModal !== null && (
@@ -57,7 +59,7 @@ export const StudioOverlays = memo(function StudioOverlays({
           findings={consoleErrors}
           projectId={projectId}
           projectDir={projectDir}
-          title="Console errors in preview"
+          title={t("components.console-errors-in-preview")}
           promptIntro="Fix these runtime console errors from the composition preview"
           onClose={clearConsoleErrors}
         />

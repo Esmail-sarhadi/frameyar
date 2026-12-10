@@ -196,6 +196,7 @@ export function FlatGroupHeader({
    *  that sibling actually changed — gating explicitly avoids that replay. */
   animateEntrance?: boolean;
 }) {
+  const t = useT();
   if (!isOpen) {
     return (
       <button
@@ -232,7 +233,7 @@ export function FlatGroupHeader({
       <span className="text-[12px] font-semibold text-panel-text-0">{title}</span>
       <span className="flex items-center gap-2.5 text-panel-text-5">
         {accessory}
-        <button type="button" onClick={onToggleOpen} title="Collapse" className="text-panel-text-3">
+        <button type="button" onClick={onToggleOpen} title={t("components.collapse")} className="text-panel-text-3">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
             <path d="M2 4l4 4 4-4z" />
           </svg>

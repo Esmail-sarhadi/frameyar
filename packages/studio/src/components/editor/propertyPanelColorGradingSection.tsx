@@ -180,7 +180,7 @@ export function ColorGradingSection({
 
   return (
     <Section
-      title="Color grading"
+      title={t("components.color-grading")}
       icon={<Palette size={15} />}
       accessory={
         <div className="flex min-w-0 items-center gap-1.5">
@@ -222,7 +222,7 @@ export function ColorGradingSection({
             }}
             disabled={applyBusy}
             className="w-full min-w-0 rounded-md bg-panel-input px-3 py-2 text-[11px] font-medium text-panel-text-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
-            title="Choose where to copy these color grading settings"
+            title={t("components.choose-where-to-copy-these-color")}
           >
             <option value="source-file">{t("components.current-file-media")}</option>
             <option value="project">{t("components.all-project-media")}</option>
@@ -236,7 +236,7 @@ export function ColorGradingSection({
               void applyToScope();
             }}
             className="h-8 rounded-md bg-panel-input px-3 text-[11px] font-medium text-panel-text-2 transition-colors hover:bg-panel-hover hover:text-panel-text-1 disabled:cursor-not-allowed disabled:opacity-50"
-            title="Copy these color grading settings to the selected scope"
+            title={t("components.copy-these-color-grading-settings-to")}
           >
             {applyBusy ? "Applying" : "Apply"}
           </button>

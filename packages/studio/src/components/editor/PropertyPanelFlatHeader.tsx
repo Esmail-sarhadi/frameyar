@@ -92,7 +92,7 @@ export function PropertyPanelFlatHeader({
         )}
         <button
           type="button"
-          aria-label="Copy element info to clipboard"
+          aria-label={t("components.copy-element-info-to-clipboard")}
           title={copied ? "Copied!" : "Copy element info for any AI agent"}
           onClick={() => {
             track("button", "Copy element info");

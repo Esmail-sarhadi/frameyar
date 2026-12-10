@@ -132,16 +132,16 @@ export const ClipContextMenu = memo(function ClipContextMenu({
     <div
       ref={menuRef}
       role="menu"
-      aria-label="Clip actions"
+      aria-label={t("player.clip-actions")}
       className={`${menuClasses.panel} fixed z-200 min-w-[180px]`}
       style={{ left, top }}
     >
       {hostItems.length > 0 && (
-        <div role="group" aria-label="Host" className={menuClasses.group}>
+        <div role="group" aria-label={t("player.host")} className={menuClasses.group}>
           <HostItems items={hostItems} onClose={onClose} />
         </div>
       )}
-      <div role="group" aria-label="Time" className={menuClasses.group}>
+      <div role="group" aria-label={t("player.time")} className={menuClasses.group}>
         {splitLabel && (
           <button
             type="button"
@@ -175,7 +175,7 @@ export const ClipContextMenu = memo(function ClipContextMenu({
         )}
       </div>
 
-      <div role="group" aria-label="Sound" className={menuClasses.group}>
+      <div role="group" aria-label={t("player.sound")} className={menuClasses.group}>
         {tools && (
           <>
             <ClipMenuAudioItems part="gain" element={element} onClose={onClose} />
@@ -191,7 +191,7 @@ export const ClipContextMenu = memo(function ClipContextMenu({
         )}
       </div>
 
-      <div role="group" aria-label="Picture" className={menuClasses.group}>
+      <div role="group" aria-label={t("player.picture")} className={menuClasses.group}>
         {tools && (
           <ClipMenuToolItems
             group="picture"
@@ -202,7 +202,7 @@ export const ClipContextMenu = memo(function ClipContextMenu({
         )}
       </div>
 
-      <div role="group" aria-label="Clipboard" className={menuClasses.group}>
+      <div role="group" aria-label={t("player.clipboard")} className={menuClasses.group}>
         {onCopy && (
           <button
             type="button"
@@ -229,7 +229,7 @@ export const ClipContextMenu = memo(function ClipContextMenu({
               onClose();
             }}
           >
-            <span>Paste</span>
+            <span>{t("player.paste")}</span>
             <span className="text-neutral-500 text-[10px] ml-3">{keyHint("paste", keys)}</span>
           </button>
         )}

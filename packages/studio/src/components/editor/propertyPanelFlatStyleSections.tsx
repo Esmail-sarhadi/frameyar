@@ -176,7 +176,7 @@ function FlatStrokeRow({
   return (
     <>
       <FlatRow
-        label="Stroke width"
+        label={t("components.stroke-width")}
         value={widthDisplay}
         tier={resolveValueTier(styles["border-width"], "0px")}
         disabled={disabled}
@@ -200,7 +200,7 @@ function FlatStrokeRow({
         }}
       />
       <FlatSelectRow
-        label="Stroke style"
+        label={t("components.stroke-style")}
         value={borderStyleValue}
         // Valid border-style keywords — the ONLY way to set this, since a
         // free-text field here would require typing an exact CSS keyword
@@ -316,7 +316,7 @@ function FlatShadowBlendRows({
         onReset={() => void onSetStyle("box-shadow", "none")}
       />
       <FlatSelectRow
-        label="Blend"
+        label={t("components.blend")}
         value={blendValue}
         options={["normal", "multiply", "screen", "overlay", "darken", "lighten"]}
         tier={resolveValueTier(styles["mix-blend-mode"], "normal")}
@@ -443,11 +443,12 @@ function FlatOpacitySlider({
   disabled: boolean;
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const opacityValue = Math.round((parseNumericValue(styles.opacity) ?? 1) * 100);
 
   return (
     <FlatSlider
-      label="Opacity"
+      label={t("components.opacity")}
       value={opacityValue}
       min={0}
       max={100}

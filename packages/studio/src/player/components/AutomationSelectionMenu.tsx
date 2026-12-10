@@ -10,6 +10,7 @@ import { useContextMenuDismiss } from "../../hooks/useContextMenuDismiss";
 import { AUTOMATION_SHAPES, type AutomationShapeId } from "./automationShapes";
 import { menuClasses } from "../../components/ui/menuStyle";
 import { placeMenu, pointAnchor } from "../../components/ui/menuPosition";
+import { useT } from "../../i18n";
 
 interface AutomationSelectionMenuProps {
   x: number;
@@ -29,6 +30,7 @@ export const AutomationSelectionMenu = memo(function AutomationSelectionMenu({
   onSimplify,
   canSimplify,
 }: AutomationSelectionMenuProps) {
+  const t = useT();
   const menuRef = useContextMenuDismiss(onClose);
   const row =
     "block w-full px-2 py-1 text-left text-[11px] text-panel-text-1 hover:bg-panel-hover disabled:opacity-40";
@@ -70,8 +72,7 @@ export const AutomationSelectionMenu = memo(function AutomationSelectionMenu({
           onClose();
         }}
       >
-        Simplify
-      </button>
+        {t("player.simplify")}</button>
     </div>,
     document.body,
   );

@@ -147,8 +147,8 @@ export function PropertyPanelColorSecondary({
         <span className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Add secondary color selection"
-            title="Add secondary color selection"
+            aria-label={t("components.add-secondary-color-selection")}
+            title={t("components.add-secondary-color-selection")}
             disabled={secondaries.length >= SECONDARY_CAPABILITIES.max}
             onClick={addSecondary}
             className="text-panel-text-3 hover:text-panel-text-1 disabled:opacity-35"
@@ -157,8 +157,8 @@ export function PropertyPanelColorSecondary({
           </button>
           <button
             type="button"
-            aria-label="Remove selected secondary"
-            title="Remove selected secondary"
+            aria-label={t("components.remove-selected-secondary")}
+            title={t("components.remove-selected-secondary")}
             disabled={!selected}
             onClick={removeSelected}
             className="text-panel-text-3 hover:text-panel-text-1 disabled:opacity-35"
@@ -171,16 +171,15 @@ export function PropertyPanelColorSecondary({
       {!selected ? (
         <button
           type="button"
-          title="Add color selection"
+          title={t("components.add-color-selection")}
           onClick={addSecondary}
           className="w-full border border-dashed border-panel-border-input px-2 py-2 text-[10px] text-panel-text-4 hover:border-panel-accent/50 hover:text-panel-text-2"
         >
-          Add a color selection
-        </button>
+          {t("components.add-a-color-selection")}</button>
       ) : (
         <>
           <FlatToggle
-            label="Selection enabled"
+            label={t("components.selection-enabled")}
             checked={selected.enabled}
             onChange={(enabled) => replaceSelected({ ...selected, enabled })}
           />
@@ -232,8 +231,7 @@ export function PropertyPanelColorSecondary({
                   onClick={() => setShowMatte(true)}
                   className={showMatte ? "text-accent-ink" : "text-panel-text-4"}
                 >
-                  Selection matte
-                </button>
+                  {t("components.selection-matte")}</button>
               </div>
               {showMatte ? (
                 <canvas
@@ -241,15 +239,15 @@ export function PropertyPanelColorSecondary({
                   width={sampleFrame.width}
                   height={sampleFrame.height}
                   role="img"
-                  aria-label="Selected color matte"
+                  aria-label={t("components.selected-color-matte")}
                   className="block h-auto w-full border border-panel-hairline bg-black"
                 />
               ) : (
                 <button
                   type="button"
                   className="block w-full overflow-hidden border border-panel-hairline bg-black"
-                  title="Click a color to initialize this selection"
-                  aria-label="Sample color from captured frame"
+                  title={t("components.click-a-color-to-initialize-this")}
+                  aria-label={t("components.sample-color-from-captured-frame")}
                   onClick={(event) => {
                     const pointer: [] | [number, number] =
                       event.detail === 0 ? [] : [event.clientX, event.clientY];
@@ -276,8 +274,7 @@ export function PropertyPanelColorSecondary({
           )}
 
           <div className="text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-            Qualifier
-          </div>
+            {t("components.qualifier")}</div>
           <FlatSlider
             label={t("color.hue")}
             value={selected.key.hue.center}
@@ -297,7 +294,7 @@ export function PropertyPanelColorSecondary({
             }
           />
           <FlatSlider
-            label="Hue range"
+            label={t("components.hue-range")}
             value={selected.key.hue.range}
             min={SECONDARY_CAPABILITIES.hue.range.min}
             max={SECONDARY_CAPABILITIES.hue.range.max}
@@ -321,7 +318,7 @@ export function PropertyPanelColorSecondary({
             }
           />
           <FlatSlider
-            label="Hue softness"
+            label={t("components.hue-softness")}
             value={selected.key.hue.softness}
             min={SECONDARY_CAPABILITIES.hue.softness.min}
             max={Math.min(
@@ -412,8 +409,7 @@ export function PropertyPanelColorSecondary({
           })}
 
           <div className="pt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-            Correction
-          </div>
+            {t("components.correction")}</div>
           {CORRECTION_CONTROLS.map(([key, label, scale, suffix]) => {
             const limit = SECONDARY_CAPABILITIES.correction[key];
             const value = selected.correction[key] * scale;

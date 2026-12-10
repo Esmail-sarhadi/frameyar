@@ -3,6 +3,7 @@ import type { LocalShareAudience, LocalShareSnapshot } from "@hyperframes/studio
 import { Menu, MenuRadioGroup, MenuRadioItem } from "../ui";
 import { isAudience } from "./localShareClient";
 import type { QuickShareModel } from "./useQuickShare";
+import { useT } from "../../i18n";
 
 const AUDIENCES = {
   public: { label: "Anyone with the link", detail: "Anyone you send the link to", icon: Globe },
@@ -27,6 +28,7 @@ export function ShareAudience({
   model: QuickShareModel;
   snapshot: LocalShareSnapshot;
 }) {
+  const t = useT();
   const selected = model.audience ? AUDIENCES[model.audience] : null;
   const Icon = selected?.icon ?? Lock;
   const space = snapshot.spaces.find((item) => item.id === model.spaceId);
@@ -34,12 +36,12 @@ export function ShareAudience({
   if (snapshot.share.state !== "not_shared") choices.push("private");
   return (
     <Menu
-      aria-label="Who can access"
+      aria-label={t("components.who-can-access")}
       className="w-80 max-w-[calc(100vw-2rem)] rounded-xl p-1.5"
       trigger={
         <button
           type="button"
-          aria-label="Who can access"
+          aria-label={t("components.who-can-access")}
           disabled={model.busy || snapshot.share.state === "unavailable"}
           className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left text-step-13 hover:bg-hover disabled:opacity-40"
         >

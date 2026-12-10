@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useContextMenuDismiss } from "../../hooks/useContextMenuDismiss";
 import { menuClasses } from "../../components/ui/menuStyle";
 import { placeMenu, pointAnchor } from "../../components/ui/menuPosition";
+import { useT } from "../../i18n";
 
 interface TrackGapContextMenuProps {
   x: number;
@@ -46,6 +47,7 @@ export const TrackGapContextMenu = memo(function TrackGapContextMenu({
   onCloseAllGaps,
   onHoverAction,
 }: TrackGapContextMenuProps) {
+  const t = useT();
   const menuRef = useContextMenuDismiss(onClose);
 
   const { left, top } = placeMenu(pointAnchor(x, y), { width: 200, height: 68 });
@@ -85,7 +87,7 @@ export const TrackGapContextMenu = memo(function TrackGapContextMenu({
           onClose();
         }}
       >
-        <span>Close gap</span>
+        <span>{t("player.close-gap")}</span>
         {gapWidth != null && (
           <span className="text-neutral-500 text-[10px] ml-3">{gapWidth.toFixed(2)}s</span>
         )}
@@ -102,7 +104,7 @@ export const TrackGapContextMenu = memo(function TrackGapContextMenu({
           onClose();
         }}
       >
-        <span>Close all gaps</span>
+        <span>{t("player.close-all-gaps")}</span>
       </button>
     </div>,
     document.body,

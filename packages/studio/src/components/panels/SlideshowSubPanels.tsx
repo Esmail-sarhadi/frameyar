@@ -98,7 +98,7 @@ export function SlideList({
               <span className="flex gap-0.5 shrink-0">
                 <button
                   type="button"
-                  aria-label="Move slide up"
+                  aria-label={t("components.move-slide-up")}
                   title={t("components.move-up")}
                   disabled={slideIndex <= 0}
                   className="px-1 py-0.5 text-[10px] text-neutral-400 enabled:hover:text-text-0 enabled:active:scale-[0.95] disabled:opacity-30 disabled:cursor-not-allowed"
@@ -111,7 +111,7 @@ export function SlideList({
                 </button>
                 <button
                   type="button"
-                  aria-label="Move slide down"
+                  aria-label={t("components.move-slide-down")}
                   title={t("components.move-down")}
                   disabled={slideIndex === slides.length - 1}
                   className="px-1 py-0.5 text-[10px] text-neutral-400 enabled:hover:text-text-0 enabled:active:scale-[0.95] disabled:opacity-30 disabled:cursor-not-allowed"
@@ -128,7 +128,7 @@ export function SlideList({
         );
       })}
       {scenes.length === 0 && (
-        <p className="px-3 py-2 text-[11px] text-neutral-500 italic">No scenes found</p>
+        <p className="px-3 py-2 text-[11px] text-neutral-500 italic">{t("components.no-scenes-found")}</p>
       )}
     </div>
   );
@@ -154,6 +154,7 @@ export function SlideInspector({
   onMarkFragment,
   onRemoveFragment,
 }: SlideInspectorProps) {
+  const t = useT();
   const fragments = slide?.fragments ?? [];
   return (
     <div className="flex flex-col gap-3 px-3 py-2">
@@ -161,18 +162,18 @@ export function SlideInspector({
         Scene: {sceneId}
       </p>
       <div className="flex flex-col gap-1">
-        <label className="text-[11px] text-neutral-400">Notes</label>
+        <label className="text-[11px] text-neutral-400">{t("components.notes")}</label>
         <textarea
           className="bg-neutral-800 border border-neutral-700 rounded-sm px-2 py-1.5 text-[11px] text-text-0 resize-none placeholder-neutral-600 focus:border-studio-accent/60 focus:outline-hidden"
           rows={3}
-          placeholder="Speaker notes or script..."
+          placeholder={t("components.speaker-notes-or-script")}
           value={slide?.notes ?? ""}
           onChange={(e) => onSetNotes(e.target.value)}
         />
       </div>
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] text-neutral-400">Fragment hold-points</span>
+          <span className="text-[11px] text-neutral-400">{t("components.fragment-hold-points")}</span>
           <button
             type="button"
             className="text-[10px] px-2 py-0.5 rounded-sm bg-hover hover:bg-press text-neutral-200 transition-colors"
@@ -202,7 +203,7 @@ export function SlideInspector({
             ))}
           </div>
         ) : (
-          <p className="text-[10px] text-neutral-600 italic">No hold-points yet</p>
+          <p className="text-[10px] text-neutral-600 italic">{t("components.no-hold-points-yet")}</p>
         )}
       </div>
     </div>
@@ -234,6 +235,7 @@ export function BranchTree({
   selectedSequenceId,
   onSelectBranchSlide,
 }: BranchTreeProps) {
+  const t = useT();
   const [newLabel, setNewLabel] = useState("");
   const inputId = useId();
 
@@ -251,25 +253,24 @@ export function BranchTree({
           id={inputId}
           type="text"
           className="flex-1 bg-neutral-800 border border-neutral-700 rounded-sm px-2 py-1 text-[11px] text-text-0 placeholder-neutral-600 focus:border-studio-accent/60 focus:outline-hidden"
-          placeholder="New branch name..."
+          placeholder={t("components.new-branch-name")}
           value={newLabel}
           onChange={(e) => setNewLabel(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !isImeComposing(e)) handleCreate();
           }}
-          aria-label="New branch sequence name"
+          aria-label={t("components.new-branch-sequence-name")}
         />
         <button
           type="button"
           className="px-2 py-1 rounded-sm bg-hover hover:bg-press text-[11px] text-neutral-200 transition-colors shrink-0"
           onClick={handleCreate}
         >
-          Add
-        </button>
+          {t("components.add")}</button>
       </div>
 
       {sequences.length === 0 ? (
-        <p className="text-[10px] text-neutral-600 italic">No branches yet</p>
+        <p className="text-[10px] text-neutral-600 italic">{t("components.no-branches-yet")}</p>
       ) : (
         <div className="flex flex-col gap-3">
           {sequences.map((seq) => (
@@ -345,7 +346,7 @@ function BranchItem({
             role="button"
             tabIndex={0}
             className="flex-1 text-[11px] text-text-0 font-medium truncate cursor-pointer hover:text-neutral-300"
-            title="Click to rename"
+            title={t("components.click-to-rename")}
             onClick={() => setEditing(true)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -427,7 +428,7 @@ function BranchItem({
             </div>
           );
         })}
-        {scenes.length === 0 && <p className="text-[10px] text-neutral-600 italic">No scenes</p>}
+        {scenes.length === 0 && <p className="text-[10px] text-neutral-600 italic">{t("components.no-scenes")}</p>}
       </div>
     </div>
   );
@@ -453,6 +454,7 @@ export function HotspotTool({
   onAddHotspot,
   onRemoveHotspot,
 }: HotspotToolProps) {
+  const t = useT();
   const [targetSequenceId, setTargetSequenceId] = useState("");
   const [hotspotLabel, setHotspotLabel] = useState("");
   const hotspots = slide?.hotspots ?? [];
@@ -473,7 +475,7 @@ export function HotspotTool({
   if (!selectedSceneId) {
     return (
       <div className="px-3 py-2">
-        <p className="text-[11px] text-neutral-500 italic">Select a scene in the Slides list</p>
+        <p className="text-[11px] text-neutral-500 italic">{t("components.select-a-scene-in-the-slides")}</p>
       </div>
     );
   }
@@ -487,31 +489,29 @@ export function HotspotTool({
         </p>
         {!elementKey && (
           <p className="text-[10px] text-neutral-500 italic">
-            Click an element on the canvas to choose the hotspot target.
-          </p>
+            {t("components.click-an-element-on-the-canvas")}</p>
         )}
         {sequences.length === 0 && (
           <p className="text-[10px] text-neutral-500 italic">
-            Create a branch in the Branches section first. Hotspots jump to a branch.
-          </p>
+            {t("components.create-a-branch-in-the-branches")}</p>
         )}
-        <label className="text-[11px] text-neutral-400">Hotspot label</label>
+        <label className="text-[11px] text-neutral-400">{t("components.hotspot-label")}</label>
         <input
           type="text"
           className="bg-neutral-800 border border-neutral-700 rounded-sm px-2 py-1 text-[11px] text-text-0 placeholder-neutral-600 focus:border-studio-accent/60 focus:outline-hidden"
-          placeholder="Button label..."
+          placeholder={t("components.button-label")}
           value={hotspotLabel}
           onChange={(e) => setHotspotLabel(e.target.value)}
-          aria-label="Hotspot label"
+          aria-label={t("components.hotspot-label")}
         />
-        <label className="text-[11px] text-neutral-400">Target branch</label>
+        <label className="text-[11px] text-neutral-400">{t("components.target-branch")}</label>
         <select
           className="bg-neutral-800 border border-neutral-700 rounded-sm px-2 py-1 text-[11px] text-text-0 focus:border-studio-accent/60 focus:outline-hidden"
           value={targetSequenceId}
           onChange={(e) => setTargetSequenceId(e.target.value)}
-          aria-label="Target branch sequence"
+          aria-label={t("components.target-branch-sequence")}
         >
-          <option value="">Select branch</option>
+          <option value="">{t("components.select-branch")}</option>
           {sequences.map((seq) => (
             <option key={seq.id} value={seq.id}>
               {seq.label}
@@ -531,8 +531,7 @@ export function HotspotTool({
           className="px-3 py-1.5 rounded-sm bg-accent enabled:hover:bg-accent-hover enabled:active:scale-[0.98] text-on-accent text-[11px] font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           onClick={handleMakeHotspot}
         >
-          Make hotspot
-        </button>
+          {t("components.make-hotspot")}</button>
       </div>
 
       {hotspots.length > 0 && (

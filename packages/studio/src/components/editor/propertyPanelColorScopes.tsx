@@ -6,6 +6,7 @@ import {
 } from "./colorGradingFrameAnalysis";
 import { useColorGradingScopes } from "./useColorGradingScopes";
 import { RotateCw } from "../../icons/SystemIcons";
+import { useT } from "../../i18n";
 
 const MODES: Array<{ id: ColorGradingScopeMode; label: string }> = [
   { id: "histogram", label: "Histogram" },
@@ -179,6 +180,7 @@ export function PropertyPanelColorScopes({
   captureFrame: () => Promise<ColorGradingCapturedFrame | null>;
   refreshKey: string;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ColorGradingScopeMode>("waveform");
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -207,15 +209,15 @@ export function PropertyPanelColorScopes({
           onClick={() => setOpen((value) => !value)}
           className="flex min-h-7 flex-1 items-center justify-between text-left"
         >
-          <span className="text-[11px] text-panel-text-2">Scopes</span>
+          <span className="text-[11px] text-panel-text-2">{t("components.scopes")}</span>
           <span className="text-[9px] text-panel-text-5">{open ? status : "Off"}</span>
         </button>
         <span className="flex items-center gap-2">
           {open && (
             <button
               type="button"
-              aria-label="Refresh scopes"
-              title="Refresh scopes"
+              aria-label={t("components.refresh-scopes")}
+              title={t("components.refresh-scopes")}
               onClick={refresh}
               className="p-1 text-panel-text-4 hover:text-panel-text-1"
             >

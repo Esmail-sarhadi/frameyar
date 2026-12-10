@@ -162,7 +162,7 @@ export function FxEqModule({
         <button
           type="button"
           className="hf-fx-remove px-1 text-[11px] text-panel-text-2 hover:text-danger-ink"
-          aria-label="Remove Tone"
+          aria-label={t("components.remove-tone")}
           disabled={disabled}
           onClick={onRemove}
         >

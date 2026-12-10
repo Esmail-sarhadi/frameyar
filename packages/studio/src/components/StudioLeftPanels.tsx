@@ -12,6 +12,7 @@ import { isMediaFile } from "../utils/mediaTypes";
 import { useStudioShellContext } from "../contexts/StudioContext";
 import { useFileManagerContext } from "../contexts/FileManagerContext";
 import { getPersistedRenderSettings } from "./renders/renderSettings";
+import { useT } from "../i18n";
 
 interface StudioLeftPanelsProps {
   onSelectComposition: (comp: string) => void;
@@ -172,11 +173,11 @@ function CodeBody({
   revealOffset: React.ComponentProps<typeof SourceEditor>["revealOffset"];
   onChange: (content: string) => void;
 }) {
+  const t = useT();
   if (!editingFile) {
     return (
       <div className="flex items-center justify-center h-full text-neutral-600 text-sm">
-        Select a file to edit
-      </div>
+        {t("components.select-a-file-to-edit")}</div>
     );
   }
   if (isMediaFile(editingFile.path)) {

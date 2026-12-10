@@ -1,5 +1,6 @@
 import type { DragEventHandler } from "react";
 import { GUTTER, RULER_H } from "./timelineLayout";
+import { useT } from "../../i18n";
 
 interface TimelineEmptyStateProps {
   isDragOver: boolean;
@@ -16,6 +17,7 @@ export function TimelineEmptyState({
   onDragLeave,
   onDrop,
 }: TimelineEmptyStateProps) {
+  const t = useT();
   return (
     <div
       className={`h-full border-t bg-[var(--timeline-shell-bg)] flex flex-col select-none transition-colors duration-150 ${
@@ -69,7 +71,7 @@ export function TimelineEmptyState({
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span className="text-[13px] text-accent-ink">Drop media files to import</span>
+              <span className="text-[13px] text-accent-ink">{t("player.drop-media-files-to-import")}</span>
             </>
           ) : (
             <>

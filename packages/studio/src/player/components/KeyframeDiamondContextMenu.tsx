@@ -6,6 +6,7 @@ import type { TimelineElement } from "../store/playerStore";
 import type { TimelineKeyframeTarget } from "./timelineKeyframeIdentity";
 import { menuClasses } from "../../components/ui/menuStyle";
 import { placeMenu, pointAnchor } from "../../components/ui/menuPosition";
+import { useT } from "../../i18n";
 
 export interface KeyframeDiamondContextMenuState {
   x: number;
@@ -53,6 +54,7 @@ export function KeyframeDiamondContextMenu({
   onCopyProperties,
   onMoveToPlayhead,
 }: KeyframeDiamondContextMenuProps) {
+  const t = useT();
   const menuRef = useContextMenuDismiss(onClose);
   // The clicked diamond's identity, built once: the menu's mutating entries
   // all act on it, and they must not disagree about which keyframe was clicked.
@@ -94,7 +96,7 @@ export function KeyframeDiamondContextMenu({
     <div
       ref={menuRef}
       role="menu"
-      aria-label="Keyframe actions"
+      aria-label={t("player.keyframe-actions")}
       className={`${menuClasses.panel} fixed z-200 min-w-[180px] overflow-y-auto`}
       style={{ left, top, maxHeight: `calc(100vh - ${top + 8}px)` }}
     >
@@ -111,8 +113,7 @@ export function KeyframeDiamondContextMenu({
             onClose();
           }}
         >
-          Move to Playhead
-        </button>
+          {t("player.move-to-playhead")}</button>
       )}
 
       {onEditEase && (
@@ -158,8 +159,7 @@ export function KeyframeDiamondContextMenu({
             onClose();
           }}
         >
-          Delete Keyframe
-        </button>
+          {t("player.delete-keyframe")}</button>
       )}
 
       {/* Deleting every keyframe sat adjacent to the single delete and styled
@@ -177,8 +177,7 @@ export function KeyframeDiamondContextMenu({
           onClose();
         }}
       >
-        Delete All Keyframes
-      </button>
+        {t("player.delete-all-keyframes")}</button>
     </div>,
     document.body,
   );

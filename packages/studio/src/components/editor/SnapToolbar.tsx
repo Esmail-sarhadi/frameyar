@@ -5,9 +5,11 @@ import { usePlayerStore } from "../../player/store/playerStore";
 import { usePreviewOverlayContext } from "./PreviewOverlayProvider";
 import { ownsPlainKeys } from "@hyperframes/core/typing-target";
 import { keyHint, matchesKey, useStudioKeys } from "../../player/components/studioShortcuts";
+import { useT } from "../../i18n";
 
 // fallow-ignore-next-line complexity
 export const SnapToolbar = memo(function SnapToolbar() {
+  const t = useT();
   const keys = useStudioKeys();
   const [gridPopoverOpen, setGridPopoverOpen] = useState(false);
   const { state, actions } = usePreviewOverlayContext();
@@ -97,7 +99,7 @@ export const SnapToolbar = memo(function SnapToolbar() {
           title={
             motionPathArmed ? "Click the canvas to set the destination" : "Set motion destination"
           }
-          aria-label="Set motion destination"
+          aria-label={t("components.set-motion-destination")}
         >
           <Path size={16} weight={motionPathArmed ? "fill" : "regular"} />
         </button>
@@ -144,7 +146,7 @@ export const SnapToolbar = memo(function SnapToolbar() {
             ? `Snap enabled (${keyHint("snap", keys)})`
             : `Snap disabled (${keyHint("snap", keys)})`
         }
-        aria-label="Toggle snap"
+        aria-label={t("components.toggle-snap")}
       >
         <MagnetStraight size={16} weight={prefs.snapEnabled ? "fill" : "regular"} />
       </button>
@@ -169,7 +171,7 @@ export const SnapToolbar = memo(function SnapToolbar() {
               ? `Grid visible (${keyHint("grid", keys)}). Right-click for spacing options`
               : `Grid hidden (${keyHint("grid", keys)}). Right-click for spacing options`
           }
-          aria-label="Toggle grid"
+          aria-label={t("components.toggle-grid")}
         >
           <GridFour size={16} weight={prefs.gridVisible ? "fill" : "regular"} />
         </button>
@@ -180,8 +182,8 @@ export const SnapToolbar = memo(function SnapToolbar() {
             if (gridPopoverOpen) settleGridSpacing();
             setGridPopoverOpen((v) => !v);
           }}
-          title="Grid options"
-          aria-label="Grid options"
+          title={t("components.grid-options")}
+          aria-label={t("components.grid-options")}
           aria-expanded={gridPopoverOpen}
         >
           <svg width="7" height="7" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true">
@@ -195,7 +197,7 @@ export const SnapToolbar = memo(function SnapToolbar() {
             className="absolute right-0 top-full mt-1 rounded-lg bg-raised border border-border p-3 shadow-xl min-w-[180px]"
           >
             <label className="flex items-center justify-between text-xs text-white/80 mb-2">
-              <span>Grid spacing</span>
+              <span>{t("components.grid-spacing")}</span>
               <input
                 type="number"
                 min={10}
@@ -233,7 +235,7 @@ export const SnapToolbar = memo(function SnapToolbar() {
                 }}
                 className="accent-studio-accent"
               />
-              <span>Snap to grid</span>
+              <span>{t("components.snap-to-grid")}</span>
             </label>
           </div>
         )}

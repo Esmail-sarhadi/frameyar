@@ -348,7 +348,7 @@ export function ColorField({
                 setOpen(false);
               }}
               className="flex h-7 w-7 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-900 hover:text-neutral-200"
-              aria-label="Close color picker"
+              aria-label={t("components.close-color-picker")}
             >
               <X size={13} />
             </button>
@@ -421,7 +421,7 @@ export function ColorField({
             />
 
             <ColorSlider
-              label="Alpha"
+              label={t("components.alpha")}
               value={draftColor.alpha}
               min={0}
               max={1}
@@ -439,7 +439,7 @@ export function ColorField({
             />
 
             <label className="grid gap-1.5">
-              <span className={LABEL}>Hex</span>
+              <span className={LABEL}>{t("components.hex")}</span>
               <input
                 value={hexDraft}
                 onChange={(event) => handleHexChange(event.target.value)}
@@ -488,8 +488,7 @@ export function ColorField({
               data-color-mixed-indicator="true"
               className="rounded-sm bg-panel-hover px-1.5 py-0.5 text-[9px] font-medium text-panel-text-4"
             >
-              Mixed
-            </span>
+              {t("components.mixed")}</span>
           )}
         </button>
         {picker}
@@ -531,8 +530,7 @@ export function ColorField({
             data-color-mixed-indicator="true"
             className="rounded-sm bg-panel-hover px-1.5 py-0.5 text-[9px] font-medium text-panel-text-4"
           >
-            Mixed
-          </span>
+            {t("components.mixed")}</span>
         )}
       </button>
       {picker}

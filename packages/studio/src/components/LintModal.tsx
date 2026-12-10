@@ -122,8 +122,7 @@ export function LintModal({
         <div className="flex-1 overflow-y-auto px-5 py-3">
           {!hasIssues && (
             <div className="py-8 text-center text-neutral-500 text-sm">
-              No errors or warnings found. Your composition looks good!
-            </div>
+              {t("components.no-errors-or-warnings-found-your")}</div>
           )}
           {errors.map((f, i) => (
             <LintFindingRow key={`e-${i}`} finding={f} tone="error" />

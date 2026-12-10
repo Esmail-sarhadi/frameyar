@@ -52,8 +52,7 @@ function ConflictReview({
               Review both versions of {conflict.error.filePath}
             </h2>
             <p className="mt-1 text-xs text-neutral-400">
-              Reviewing or exporting does not change either version.
-            </p>
+              {t("components.reviewing-or-exporting-does-not-change")}</p>
           </div>
           <button type="button" onClick={onClose} className="rounded-sm px-2 py-1 text-neutral-400">
             {t("common.close")}</button>
@@ -72,8 +71,7 @@ function ConflictReview({
                     className="rounded-sm border border-neutral-700 px-2 py-1 text-[11px]"
                     onClick={() => void navigator.clipboard.writeText(side.content)}
                   >
-                    Copy
-                  </button>
+                    {t("components.copy")}</button>
                   <button
                     type="button"
                     className="rounded-sm border border-neutral-700 px-2 py-1 text-[11px]"
@@ -81,8 +79,7 @@ function ConflictReview({
                       downloadText(`${conflict.error.filePath}.${side.suffix}.html`, side.content)
                     }
                   >
-                    Download
-                  </button>
+                    {t("components.download")}</button>
                 </div>
               </div>
               <textarea
@@ -130,8 +127,7 @@ function FailedDraftReview({
               Recover unsaved Studio draft for {path}
             </h2>
             <p className="mt-1 text-xs text-neutral-400">
-              Copy or download this draft before choosing to discard it.
-            </p>
+              {t("components.copy-or-download-this-draft-before")}</p>
           </div>
           <button type="button" onClick={onClose} className="rounded-sm px-2 py-1 text-neutral-400">
             {t("common.close")}</button>
@@ -142,15 +138,13 @@ function FailedDraftReview({
             className="rounded-sm border border-neutral-700 px-2 py-1 text-[11px]"
             onClick={() => void navigator.clipboard.writeText(content)}
           >
-            Copy
-          </button>
+            {t("components.copy")}</button>
           <button
             type="button"
             className="rounded-sm border border-neutral-700 px-2 py-1 text-[11px]"
             onClick={() => downloadText(`${path}.studio.html`, content)}
           >
-            Download
-          </button>
+            {t("components.download")}</button>
         </div>
         <textarea
           readOnly
@@ -167,6 +161,7 @@ export function ExternalFileConflictBanner({
 }: {
   coordinator: ExternalFileChangeCoordinatorHandle;
 }) {
+  const t = useT();
   const [reviewing, setReviewing] = useState(false);
   const blocked = coordinator.blocked;
   if (!blocked) return null;
@@ -186,26 +181,22 @@ export function ExternalFileConflictBanner({
         </span>
         {conflict && (
           <button type="button" onClick={() => setReviewing(true)} className="underline">
-            Review or export both
-          </button>
+            {t("components.review-or-export-both")}</button>
         )}
         {failure?.studioContent != null && (
           <button type="button" onClick={() => setReviewing(true)} className="underline">
-            Review or export Studio draft
-          </button>
+            {t("components.review-or-export-studio-draft")}</button>
         )}
         {failure && !failure.recovered && failure.studioContent != null && (
           <button type="button" onClick={() => void coordinator.retry()} className="underline">
-            Retry save
-          </button>
+            {t("components.retry-save")}</button>
         )}
         <button
           type="button"
           onClick={() => void coordinator.useExternalFile()}
           className="rounded-sm border border-amber-200/30 px-2 py-1"
         >
-          Discard Studio edits and reload file
-        </button>
+          {t("components.discard-studio-edits-and-reload-file")}</button>
         {conflict && (
           <button
             type="button"
@@ -220,8 +211,7 @@ export function ExternalFileConflictBanner({
             }}
             className="rounded-sm border border-red-300/40 px-2 py-1 text-red-100"
           >
-            Overwrite file with Studio version
-          </button>
+            {t("components.overwrite-file-with-studio-version")}</button>
         )}
         {failure?.recovered && failure.studioContent != null && (
           <button
@@ -237,8 +227,7 @@ export function ExternalFileConflictBanner({
             }}
             className="rounded-sm border border-red-300/40 px-2 py-1 text-red-100"
           >
-            Overwrite file with recovered Studio draft
-          </button>
+            {t("components.overwrite-file-with-recovered-studio-draft")}</button>
         )}
       </div>
       {reviewing && conflict && (

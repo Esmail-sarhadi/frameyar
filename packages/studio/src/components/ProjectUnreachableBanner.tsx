@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { studioApiFetch } from "../utils/studioApiFetch";
+import { useT } from "../i18n";
 
 interface ServedProject {
   id: string;
@@ -28,6 +29,7 @@ interface ProjectUnreachableBannerProps {
  * one, and nothing here is lost.
  */
 export function ProjectUnreachableBanner({ projectId }: ProjectUnreachableBannerProps) {
+  const t = useT();
   const [served, setServed] = useState<ServedProject[] | null>(null);
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export function ProjectUnreachableBanner({ projectId }: ProjectUnreachableBanner
       {soleProject ? (
         <>
           <span>
-            This Studio is serving <strong>{servedLabel}</strong>. This tab was opened for{" "}
+            {t("components.this-studio-is-serving")}<strong>{servedLabel}</strong>. This tab was opened for{" "}
             <strong>{projectId}</strong>.
           </span>
           {/* Reloading re-runs the mount-time hash check, which rewrites the hash
@@ -82,7 +84,7 @@ export function ProjectUnreachableBanner({ projectId }: ProjectUnreachableBanner
           </button>
         </>
       ) : (
-        <span>Couldn&apos;t open this project. It may have been renamed, moved, or deleted.</span>
+        <span>{t("components.couldn-t-open-this-project-it")}</span>
       )}
     </div>
   );

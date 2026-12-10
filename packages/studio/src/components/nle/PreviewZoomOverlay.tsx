@@ -73,6 +73,7 @@ function ZoomPercentInput({
   onSubmit: (zoomPercent: number) => void;
   onDone: () => void;
 }) {
+  const t = useT();
   const [text, setText] = useState(() => String(Math.round(zoomPercent)));
   return (
     <input
@@ -91,7 +92,7 @@ function ZoomPercentInput({
       }}
       onBlur={onDone}
       inputMode="decimal"
-      aria-label="Zoom percentage"
+      aria-label={t("components.zoom-percentage")}
       className="w-12 rounded bg-white/10 px-1 py-0.5 text-xs tabular-nums text-white outline-hidden focus:ring-1 focus:ring-studio-accent"
       data-testid="preview-zoom-input"
     />
@@ -219,7 +220,7 @@ export function PreviewZoomOverlay({
             type="button"
             className="rounded px-1 py-0.5 tabular-nums hover:bg-white/10 transition-colors"
             onClick={() => setEditing(true)}
-            aria-label="Type a zoom percentage"
+            aria-label={t("components.type-a-zoom-percentage")}
             data-testid="preview-zoom-readout"
           >
             {zoomChipLabel(zoom.zoomPercent)}
@@ -235,7 +236,7 @@ export function PreviewZoomOverlay({
             onZoom(DEFAULT_PREVIEW_ZOOM);
             viewportRef.current?.focus();
           }}
-          aria-label="Fit the whole frame in view"
+          aria-label={t("components.fit-the-whole-frame-in-view")}
           data-testid="preview-zoom-fit"
         >
           {t("preview.fit")}</button>

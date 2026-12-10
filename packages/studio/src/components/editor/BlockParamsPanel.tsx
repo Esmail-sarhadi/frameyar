@@ -4,6 +4,7 @@ import { useFileManagerContextOptional } from "../../contexts/FileManagerContext
 import { useStudioPlaybackContext } from "../../contexts/StudioContext";
 import { trackBlockParamCommit } from "../../telemetry/events";
 import { serializeStudioFileMutation } from "../../utils/studioFileMutationCoordinator";
+import { useT } from "../../i18n";
 
 interface BlockParamsPanelProps {
   blockName: string;
@@ -22,6 +23,7 @@ export const BlockParamsPanel = memo(function BlockParamsPanel({
   compositionPath,
   onClose,
 }: BlockParamsPanelProps) {
+  const t = useT();
   const fileManager = useFileManagerContextOptional();
   const { setRefreshKey } = useStudioPlaybackContext();
   const [values, setValues] = useState<Record<string, string>>(() => {
@@ -143,7 +145,7 @@ export const BlockParamsPanel = memo(function BlockParamsPanel({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close block parameters"
+          aria-label={t("components.close-block-parameters")}
           className="p-1.5 -m-1 text-neutral-500 hover:text-neutral-300 active:scale-[0.97] transition-colors"
         >
           <svg
@@ -164,15 +166,13 @@ export const BlockParamsPanel = memo(function BlockParamsPanel({
 
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         <div className="text-[9px] font-medium text-neutral-500 uppercase tracking-wider">
-          Parameters
-        </div>
+          {t("components.parameters")}</div>
         {params.length === 0 && (
-          <div className="text-[10px] text-neutral-500">This block has no editable parameters.</div>
+          <div className="text-[10px] text-neutral-500">{t("components.this-block-has-no-editable-parameters")}</div>
         )}
         {!fileManager && params.length > 0 && (
           <div className="text-[10px] text-warning-ink">
-            Block params can't be edited here: no project file access.
-          </div>
+            {t("components.block-params-can-t-be-edited")}</div>
         )}
         {params.map((param) => (
           <ParamControl

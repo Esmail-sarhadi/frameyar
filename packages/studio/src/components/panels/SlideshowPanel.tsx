@@ -69,6 +69,7 @@ import {
   addHotspot,
   removeHotspot,
 } from "./slideshowPanelHelpers";
+import { useT } from "../../i18n";
 
 // ── Notes-attribution controller (pure, testable) ─────────────────────────
 //
@@ -179,6 +180,7 @@ export interface SlideshowPanelProps {
 type SectionKey = "slides" | "inspector" | "branches" | "hotspot";
 
 export function SlideshowPanel({ scenes, onPersist, onPersistNotes }: SlideshowPanelProps) {
+  const t = useT();
   const { editingFile } = useFileManagerContext();
   const compHtml = editingFile?.content ?? null;
 
@@ -436,7 +438,7 @@ export function SlideshowPanel({ scenes, onPersist, onPersistNotes }: SlideshowP
           role="alert"
           className="flex items-center justify-between gap-2 px-3 py-2 bg-danger/15 border-b border-red-500/40"
         >
-          <span className="text-[11px] text-danger-ink">Changes not saved</span>
+          <span className="text-[11px] text-danger-ink">{t("components.changes-not-saved")}</span>
           <button
             type="button"
             disabled={retrying}
@@ -485,8 +487,7 @@ export function SlideshowPanel({ scenes, onPersist, onPersistNotes }: SlideshowP
         expanded={expandedSections.has("inspector")}
         onToggle={() => toggleSection("inspector")}
       >
-        Slide Inspector
-      </SectionHeader>
+        {t("components.slide-inspector")}</SectionHeader>
       {expandedSections.has("inspector") && (
         <>
           {selectedSceneId ? (
@@ -500,8 +501,7 @@ export function SlideshowPanel({ scenes, onPersist, onPersistNotes }: SlideshowP
             />
           ) : (
             <p className="px-3 py-2 text-[11px] text-neutral-500 italic">
-              Select a scene above to inspect
-            </p>
+              {t("components.select-a-scene-above-to-inspect")}</p>
           )}
         </>
       )}
@@ -530,8 +530,7 @@ export function SlideshowPanel({ scenes, onPersist, onPersistNotes }: SlideshowP
         expanded={expandedSections.has("hotspot")}
         onToggle={() => toggleSection("hotspot")}
       >
-        Hotspot Tool
-      </SectionHeader>
+        {t("components.hotspot-tool")}</SectionHeader>
       {expandedSections.has("hotspot") && (
         <HotspotTool
           selectedSceneId={selectedSceneId}

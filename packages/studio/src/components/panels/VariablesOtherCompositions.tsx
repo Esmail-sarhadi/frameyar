@@ -103,6 +103,7 @@ export function VariablesOtherCompositions({
   recordEdit: RecordEditFn;
   reloadPreview: () => void;
 }) {
+  const t = useT();
   const [selfRefresh, setSelfRefresh] = useState(0);
   const groups = useProjectCompositionVariables(
     compositionPaths,
@@ -141,8 +142,7 @@ export function VariablesOtherCompositions({
   return (
     <div className="space-y-3 border-t border-neutral-800 pt-3">
       <p className="text-[9px] font-medium uppercase tracking-wider text-neutral-600">
-        Other compositions
-      </p>
+        {t("components.other-compositions")}</p>
       {groups.map((group) => (
         <CompositionSection
           key={group.path}

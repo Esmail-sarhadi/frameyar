@@ -176,8 +176,7 @@ export function TimelineFxPopover({
             onOpenRack();
           }}
         >
-          + effect
-        </button>
+          {t("components.effect")}</button>
         <button
           type="button"
           className="hover:text-text-0"
@@ -186,8 +185,7 @@ export function TimelineFxPopover({
             onOpenRack();
           }}
         >
-          Open rack ›
-        </button>
+          {t("components.open-rack")}</button>
       </div>
     </div>
   );

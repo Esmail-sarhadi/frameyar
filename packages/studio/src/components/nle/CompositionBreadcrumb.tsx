@@ -1,5 +1,6 @@
 import { ArrowLeft, CaretRight } from "@phosphor-icons/react";
 import { trackStudioEvent } from "../../utils/studioTelemetry";
+import { useT } from "../../i18n";
 
 export interface CompositionLevel {
   /** Unique id — "master" or composition file path */
@@ -16,11 +17,12 @@ interface CompositionBreadcrumbProps {
 }
 
 export function CompositionBreadcrumb({ stack, onNavigate }: CompositionBreadcrumbProps) {
+  const t = useT();
   if (stack.length <= 1) return null;
 
   return (
     <nav
-      aria-label="Composition navigation"
+      aria-label={t("components.composition-navigation")}
       className="flex items-center gap-1 px-2 h-8 border-b border-hairline bg-bg-1 shrink-0"
     >
       {/* Back button — always goes to parent */}
@@ -31,8 +33,8 @@ export function CompositionBreadcrumb({ stack, onNavigate }: CompositionBreadcru
           onNavigate(stack.length - 2);
         }}
         className="flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-xs text-text-3 hover:text-text-0 hover:bg-hover active:scale-[0.98] transition-colors"
-        title="Back (Esc, or double-click empty timeline)"
-        aria-label="Back to parent composition"
+        title={t("components.back-esc-or-double-click-empty")}
+        aria-label={t("components.back-to-parent-composition")}
       >
         <ArrowLeft size={12} weight="bold" />
       </button>

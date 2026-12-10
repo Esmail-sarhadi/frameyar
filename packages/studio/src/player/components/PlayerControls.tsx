@@ -12,6 +12,7 @@ import { keyHint, useStudioKeys, type ShortcutSection } from "./studioShortcuts"
 import { SpeedMenu } from "./SpeedMenu";
 import { VolumeControl } from "./VolumeControl";
 import { PreviewSeekBar } from "./PreviewSeekBar";
+import { useT } from "../../i18n";
 
 /* ── Icon sub-components ─────────────────────────────────────────── */
 
@@ -68,8 +69,9 @@ const LoopButton = memo(function LoopButton({
   disabled: boolean;
   setLoopEnabled: (v: boolean) => void;
 }) {
+  const t = useT();
   return (
-    <Tooltip label="Loop playback">
+    <Tooltip label={t("player.loop-playback")}>
       <button
         type="button"
         onClick={() => {

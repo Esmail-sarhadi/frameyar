@@ -13,6 +13,7 @@ import { useAssetPreviewStore } from "../../utils/assetPreviewStore";
 import { findClipForAsset, isPointerClick } from "../../utils/assetClickBehavior";
 import { basename, ext, truncateMiddle, formatDuration, type CopyFeedback } from "./assetHelpers";
 import { resolveMediaPreviewUrl } from "../../player/components/thumbnailUtils";
+import { useT } from "../../i18n";
 
 /** Drag payload writer shared by the asset tile and the font row: copy effect
  *  plus the timeline-asset MIME and a plain-text path fallback. */
@@ -134,6 +135,7 @@ export function AssetCard({
   onRename,
   onAddAssetToTimeline,
 }: AssetCardProps) {
+  const t = useT();
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
   const [hovered, setHovered] = useState(false);
   const [imgError, setImgError] = useState(false);
@@ -262,8 +264,7 @@ export function AssetCard({
           {/* "Added" badge — top-left */}
           {used && (
             <span className="absolute top-1 left-1 text-[9px] font-semibold leading-none px-1.5 py-[3px] rounded-sm bg-neutral-950/80 text-panel-text-1">
-              Added
-            </span>
+              {t("components.added")}</span>
           )}
 
           {/* Duration badge — top-right, media only */}
