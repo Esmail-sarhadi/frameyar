@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f2ea" />
+  <title data-i18n="meta.title">فریم‌یار — ویدیو بساز، با HTML</title>
+  <meta name="description" data-i18n="meta.description" content="استودیوی ویدیوی متن‌باز، فارسی و محلی. بدون ورود، بدون تله‌متری." />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/Vazirmatn[wght].woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="a11y.skip">پرش به محتوا</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Frameyar">
+      <img src="assets/logo.svg" alt="" width="34" height="34" />
+      <span class="brand-word" data-i18n="brand.name">فریم‌یار</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#why" data-i18n="nav.why">چرا فریم‌یار</a>
+      <a href="#features" data-i18n="nav.features">قابلیت‌ها</a>
+      <a href="#templates" data-i18n="nav.templates">قالب‌ها</a>
+      <a href="#join" data-i18n="nav.join">همکاری</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="tour-open-top" type="button" aria-haspopup="dialog">
+        <span data-i18n="nav.tour">تور</span>
+      </button>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Change language">
+        <span id="lang-label">EN</span>
+      </button>
+      <a class="btn btn-ink btn-sm" href="https://github.com/Esmail-sarhadi" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">گیت هاب</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="hero.eyebrow">استودیوی ویدیوی تو، روی ماشین تو</span></p>
+        <h1 id="hero-title" data-i18n="hero.title">ویدیوی معرفی محصولت را<br /><em>خودت بساز</em></h1>
+        <p class="lead" data-i18n="hero.lead">HTML بنویس، قالب انتخاب کن، رندر بگیر. فریمیار فارسی، راستبهچپ و کاملاً محلی است — نه حساب کاربری، نه تلهمتری، نه ارسال داده.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="tour-open-hero" type="button" data-i18n="hero.ctaTour">تور را شروع کن</button>
+          <a class="btn btn-ghost" href="#templates" data-i18n="hero.ctaWork">ببین چه ساخته میشود</a>
+        </div>
+        <ul class="proof" aria-label="Facts">
+          <li><strong data-i18n="hero.fact1">متن باز</strong><span data-i18n="hero.fact1sub">هسته Apache-2.0</span></li>
+          <li><strong data-i18n="hero.fact2">آفلاین</strong><span data-i18n="hero.fact2sub">فونت و GSAP محلی</span></li>
+          <li><strong data-i18n="hero.fact3">ده قالب</strong><span data-i18n="hero.fact3sub">آماده برای ویرایش</span></li>
+        </ul>
+      </div>
+      <div class="hero-stage">
+        <div class="stage-frame">
+          <video class="stage-video" src="assets/videos/hero.mp4" poster="assets/posters/hero.webp" autoplay muted loop playsinline preload="metadata" aria-label="Sample intro video"></video>
+          <div class="stage-badge"><span class="pulse"></span><span data-i18n="hero.badge">رندر واقعی · ۵ ثانیه</span></div>
+        </div>
+        <div class="chip chip-a" data-i18n="hero.chipA">فارسی و انگلیسی</div>
+        <div class="chip chip-b" data-i18n="hero.chipB">بدون حساب کاربری</div>
+        <div class="chip chip-c" data-i18n="hero.chipC">خروجی MP4</div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML + CSS</span><span class="dot"></span><span>GSAP local</span><span class="dot"></span><span>فریم‌یار</span><span class="dot"></span><span>RTL / LTR</span><span class="dot"></span><span>FFmpeg</span><span class="dot"></span>
+        <span>HTML + CSS</span><span class="dot"></span><span>GSAP local</span><span class="dot"></span><span>فریم‌یار</span><span class="dot"></span><span>RTL / LTR</span><span class="dot"></span><span>FFmpeg</span><span class="dot"></span>
+      </div>
+    </div>
+
+    <section class="section split" id="why">
+      <div class="section-head">
+        <p class="kicker" data-i18n="why.kicker">مسئله</p>
+        <h2 data-i18n="why.title">ابزار ویدیو برای یک جمله،<br />یک دنیا تنظیم میخواهد</h2>
+      </div>
+      <div class="section-body">
+        <p data-i18n="why.p1">برای معرفی یک محصول معمولاً باید دوربین، نور، تدوینگر، فونت فارسی و سرویس ابری را هماهنگ کنی. تازه فارسی هم آخر سر خراب میشود.</p>
+        <p data-i18n="why.p2">فریم‌یار این مسیر را کوتاه میکند: صحنهها HTMLاند، حرکت GSAP محلی است، و فونت داخل قالب است. آنچه مینویسی همان چیزی است که رندر میشود.</p>
+        <div class="quote-strip">
+          <img src="assets/logo.svg" alt="" width="26" height="26" />
+          <p data-i18n="why.quote">ویدیو بساز، با HTML.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head wide">
+        <p class="kicker" data-i18n="features.kicker">قابلیت‌ها</p>
+        <h2 data-i18n="features.title">ساده برای شروع،<br />جدی برای خروجی</h2>
+      </div>
+      <div class="bento">
+        <article class="tile tile-lg">
+          <span class="tile-num">01</span>
+          <h3 data-i18n="features.f1t">ویرایشگر داخل مرورگر</h3>
+          <p data-i18n="features.f1b">کامپوزیشنها، تایم لاین، پیش نمایش زنده و پنل کد. همانطور که یک پروژه واقعی کار میکند.</p>
+          <video src="assets/videos/features.mp4" poster="assets/posters/features.webp" muted loop playsinline preload="none"></video>
+        </article>
+        <article class="tile">
+          <span class="tile-num">02</span>
+          <h3 data-i18n="features.f2t">رندر محلی</h3>
+          <p data-i18n="features.f2b">کروم و FFmpeg روی همین ماشین. نه صف، نه اعتبار، نه آپلود.</p>
+        </article>
+        <article class="tile">
+          <span class="tile-num">03</span>
+          <h3 data-i18n="features.f3t">فارسی، راستبهچپ</h3>
+          <p data-i18n="features.f3b">جهت متن، فونت Vazirmatn و قالبهای آماده دوزبانه.</p>
+        </article>
+        <article class="tile tile-wide">
+          <span class="tile-num">04</span>
+          <h3 data-i18n="features.f4t">دستیار تو، نه سرویس ما</h3>
+          <p data-i18n="features.f4b">پرامپت را کپی کن و در ایجنت خودت بچسبان. هیچ مدلی به سرور ما نمیرود.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="section-head"><p class="kicker" data-i18n="how.kicker">چگونه کار میکند</p><h2 data-i18n="how.title">سه قدم تا یک ویدیو</h2></div>
+      <ol class="steps">
+        <li><span>01</span><h3 data-i18n="how.s1t">قالب را انتخاب کن</h3><p data-i18n="how.s1b">از ده صحنه آماده داخل استودیو، یا از خط فرمان.</p></li>
+        <li><span>02</span><h3 data-i18n="how.s2t">متنها را عوض کن</h3><p data-i18n="how.s2b">HTML سادهای که دقیقاً همان چیزی است که میبینی.</p></li>
+        <li><span>03</span><h3 data-i18n="how.s3t">رندر بگیر</h3><p data-i18n="how.s3b">MP4 با کیفیت کامل، افقی یا عمودی، بدون ترک ماشین.</p></li>
+      </ol>
+      <div class="code-line"><span class="prompt">$</span><code>frameyar init launch —example frameyar-launch &amp;&amp; frameyar render</code><button class="copy" id="copy-cmd" type="button" data-i18n="how.copy">کپی</button></div>
+    </section>
+
+    <section class="section" id="templates">
+      <div class="section-head wide"><p class="kicker" data-i18n="templates.kicker">قالبها</p><h2 data-i18n="templates.title">نمونههای واقعی،<br />رندرشده توسط خود فریمیار</h2></div>
+      <div class="gallery">
+        <figure class="card-video"><video src="assets/videos/launch.mp4" poster="assets/posters/launch.webp" muted loop playsinline preload="none"></video><figcaption><span data-i18n="tpl.launch">داستان محصول · ۱۵ ثانیه</span></figcaption></figure>
+        <figure class="card-video"><video src="assets/videos/story.mp4" poster="assets/posters/story.webp" muted loop playsinline preload="none"></video><figcaption><span data-i18n="tpl.story">استوری عمودی · ۱۰ ثانیه</span></figcaption></figure>
+        <figure class="card-video"><video src="assets/videos/quote.mp4" poster="assets/posters/quote.webp" muted loop playsinline preload="none"></video><figcaption><span data-i18n="tpl.quote">نقلقول · ۶ ثانیه</span></figcaption></figure>
+        <figure class="card-video"><video src="assets/videos/bilingual.mp4" poster="assets/posters/bilingual.webp" muted loop playsinline preload="none"></video><figcaption><span data-i18n="tpl.bilingual">زیرنویس دوزبانه · ۸ ثانیه</span></figcaption></figure>
+      </div>
+      <p class="gallery-note" data-i18n="templates.note">همه ویدیوها با همان بیلد فریمیار رندر شدهاند که میتوانی دانلود کنی.</p>
+    </section>
+
+    <section class="band" id="open">
+      <div class="band-inner">
+        <img src="assets/logo.svg" alt="" width="70" height="70" />
+        <div>
+          <h2 data-i18n="open.title">متن باز، بدون تله telemetry</h2>
+          <p data-i18n="open.body">هسته تحت Apache-2.0 است. کلید تلهمتری خالی شده و رفتارش با تست ثابت شده است. میتوانی کد را بخوانی، تغییر بدهی و توزیع کنی.</p>
+        </div>
+        <a class="btn btn-light" href="https://github.com/Esmail-sarhadi" target="_blank" rel="noopener noreferrer" data-i18n="open.cta">سورس را ببین</a>
+      </div>
+    </section>
+
+    <section class="section join" id="join">
+      <div class="join-copy">
+        <p class="kicker" data-i18n="join.kicker">همکاری</p>
+        <h2 data-i18n="join.title">بیا فریمیار را<br />با هم بسازیم</h2>
+        <p data-i18n="join.body">قالب تازهای نوشتهای؟ ایدهای برای ویرایشگر داری؟مشکل فارسی را حل کردهای؟Issue بزن یا Pull Request بفرست.</p>
+        <div class="join-actions">
+          <a class="btn btn-primary" href="https://github.com/Esmail-sarhadi" target="_blank" rel="noopener noreferrer" data-i18n="join.repo">برو به ریپو</a>
+          <button class="btn btn-ghost" id="tour-open-join" type="button" data-i18n="join.tour">اول تور را بگرد</button>
+        </div>
+      </div>
+      <div class="join-art" aria-hidden="true">
+        <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
+        <img src="assets/logo.svg" alt="" width="110" height="110" />
+        <span class="spark">✦</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footer.made">ساخته شده توسط اسماعیل سحرخیز</span>
+    <span data-i18n="footer.stack">فریمیار · متن باز · محلی</span>
+    <a href="#top" data-i18n="footer.top">بالا</a>
+  </footer>
+
+  <button class="tour-fab" id="tour-fab" type="button" aria-haspopup="dialog" data-i18n="tour.fab">تور</button>
+
+  <dialog class="tour" id="tour-dialog" aria-labelledby="tour-title">
+    <div class="tour-shell">
+      <div class="tour-top">
+        <span class="tour-brand"><img src="assets/logo.svg" alt="" width="24" height="24" /> فریمیار</span>
+        <button class="tour-close" id="tour-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="tour-progress"><span id="tour-progress-bar"></span></div>
+      <p class="tour-step" id="tour-step-label">۱ / ۵</p>
+      <h2 id="tour-title"></h2>
+      <div id="tour-body" class="tour-body" aria-live="polite"></div>
+      <div class="tour-actions">
+        <button class="btn btn-ghost btn-sm" id="tour-prev" type="button" data-i18n="tour.prev">قبلی</button>
+        <button class="btn btn-primary btn-sm" id="tour-next" type="button" data-i18n="tour.next">بعدی</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
