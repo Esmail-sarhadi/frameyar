@@ -12,7 +12,7 @@ export function LocaleToggle() {
   const locale = useStudioLocale();
   const next = NEXT[locale];
   const nextName = translate(next, next === "fa" ? "locale.name.fa" : "locale.name.en");
-  const label = `${translate(locale, "locale.label")}: ${nextName}`;
+  const label = translate(locale, "locale.toggle", { name: nextName });
   return (
     <Tooltip label={label} side="bottom">
       <IconButton

@@ -51,7 +51,7 @@ export const VolumeControl = memo(function VolumeControl({
   const t = useT();
   const percentage = Math.round(audioVolume * 100);
   const silent = audioMuted || audioVolume === 0;
-  const muteLabel = silent ? "Unmute audio" : "Mute audio";
+  const muteLabel = silent ? t("player.unmuteAudio") : t("player.muteAudio");
 
   return (
     <div className="group flex shrink-0 items-center">
@@ -72,7 +72,7 @@ export const VolumeControl = memo(function VolumeControl({
             disabled={disabled}
             aria-label={t("player.preview-volume")}
             aria-valuetext={`${percentage}%`}
-            title={`Preview volume: ${percentage}%`}
+            title={t("player.volume", { percent: percentage })}
             onChange={(event) => {
               const volume = Number(event.currentTarget.value) / 100;
               setAudioVolume(volume);

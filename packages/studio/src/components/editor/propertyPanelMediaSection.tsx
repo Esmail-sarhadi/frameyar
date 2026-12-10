@@ -209,7 +209,7 @@ export function MediaSection({
                 <div className="grid min-w-0 gap-1.5">
                   <span className={LABEL}>{t("components.bg-plate")}</span>
                   <SegmentedControl
-                    trackName="BG plate"
+                    trackName={t("track.bgPlate")}
                     value={createPlate ? "on" : "off"}
                     onChange={(next) => setCreatePlate(next === "on")}
                     options={[
@@ -276,7 +276,7 @@ export function MediaSection({
             <div className="grid min-w-0 gap-1.5">
               <span className={LABEL}>{t("components.playback-rate")}</span>
               <SliderControl
-                trackName="Playback rate"
+                trackName={t("track.playbackRate")}
                 value={playbackRate * 100}
                 min={25}
                 max={300}
@@ -292,7 +292,7 @@ export function MediaSection({
             <div className="grid min-w-0 gap-1.5">
               <span className={LABEL}>{t("components.media-start")}</span>
               <SliderControl
-                trackName="Media start"
+                trackName={t("track.mediaStart")}
                 value={Math.round(mediaStart * 100)}
                 min={0}
                 max={mediaStartMax * 100}
@@ -338,7 +338,7 @@ export function MediaSection({
               <div className="grid min-w-0 gap-1.5">
                 <span className={LABEL}>{t("components.has-audio-track")}</span>
                 <SegmentedControl
-                  trackName="Has audio track"
+                  trackName={t("track.hasAudioTrack")}
                   value={hasAudio ? "yes" : "no"}
                   onChange={(next) => void commitHasAudioToggle(mediaEdit, next === "yes")}
                   options={[

@@ -177,7 +177,7 @@ export function StyleSections({
         <Section title={t("components.flex")} icon={<Layers size={15} />} defaultCollapsed>
           <div className="space-y-4">
             <SegmentedControl
-              trackName="Flex direction"
+              trackName={t("track.flexDirection")}
               disabled={styleEditingDisabled}
               value={styles["flex-direction"] || "row"}
               onChange={(next) => onSetStyle("flex-direction", next)}
@@ -322,7 +322,7 @@ export function StyleSections({
             <div className="grid min-w-0 gap-1.5">
               <span className={LABEL}>{t("components.layer-blur")}</span>
               <SliderControl
-                trackName="Layer blur"
+                trackName={t("track.layerBlur")}
                 value={filterBlurValue}
                 min={0}
                 max={Math.max(40, Math.ceil(filterBlurValue))}
@@ -338,7 +338,7 @@ export function StyleSections({
             <div className="grid min-w-0 gap-1.5">
               <span className={LABEL}>{t("components.backdrop")}</span>
               <SliderControl
-                trackName="Backdrop blur"
+                trackName={t("track.backdropBlur")}
                 value={backdropBlurValue}
                 min={0}
                 max={Math.max(60, Math.ceil(backdropBlurValue))}
@@ -389,7 +389,7 @@ export function StyleSections({
           <div className="grid min-w-0 gap-1.5">
             <span className={LABEL}>{t("components.mask-inset")}</span>
             <SliderControl
-              trackName="Mask inset"
+              trackName={t("track.maskInset")}
               value={clipInsetValue}
               min={0}
               max={Math.max(120, Math.ceil(clipInsetValue))}
@@ -461,7 +461,7 @@ export function StyleSections({
       <Section title={t("components.fill")} icon={<Palette size={15} />}>
         <div className="space-y-4">
           <SegmentedControl
-            trackName="Fill type"
+            trackName={t("track.fillType")}
             disabled={styleEditingDisabled}
             value={preferredFillMode}
             onChange={handleFillModeChange}

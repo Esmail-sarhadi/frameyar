@@ -258,10 +258,10 @@ export const PlayerControls = memo(function PlayerControls({
           </button>
         </Tooltip>
 
-        <Tooltip label={isPlaying ? "Pause" : "Play"}>
+        <Tooltip label={isPlaying ? t("player.pause") : t("player.play")}>
           <button
             type="button"
-            aria-label={isPlaying ? "Pause" : "Play"}
+            aria-label={isPlaying ? t("player.pause") : t("player.play")}
             onClick={() => {
               trackStudioEvent("playback", { action: isPlaying ? "pause" : "play" });
               onTogglePlay();

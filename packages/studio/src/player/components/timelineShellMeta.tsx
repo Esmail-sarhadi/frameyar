@@ -11,6 +11,7 @@ import {
 import { TimelineRazorGuideOverlay } from "./TimelineRazorInteraction";
 import { LABEL_COL_W } from "./timelineLayout";
 import type { TimelineTheme } from "./timelineTheme";
+import { savedStudioLocale, translate } from "../../i18n";
 
 type ViewportHandlers = Pick<
   TimelineViewportProps,
@@ -51,7 +52,7 @@ export function buildTimelineShellMeta(input: TimelineShellMetaInputs): Timeline
     emptyState: { isDragOver: input.isDragOver, onFileDrop: input.hasFileDrop, ...drop },
     container: {
       ref: input.setContainerRef,
-      "aria-label": "Timeline track view",
+          "aria-label": translate(savedStudioLocale(), "timeline.trackView"),
       "data-timeline-element-count": input.elementCount,
       isDragOver: input.isDragOver,
       activeTool,

@@ -71,7 +71,7 @@ export function TimelineToolPicker({ showSelectAroundPlayhead = true }) {
       trigger={
         <button
           type="button"
-          aria-label={`Timeline tool: ${current.label}`}
+          aria-label={t("timeline.toolLabel", { tool: current.label })}
           className={cn(flatIdle, "gap-0.5")}
         >
           {current.icon}

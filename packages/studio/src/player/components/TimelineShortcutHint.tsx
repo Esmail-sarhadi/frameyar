@@ -1,10 +1,12 @@
 import type { TimelineTheme } from "./timelineTheme";
+import { useT } from "../../i18n";
 
 interface TimelineShortcutHintProps {
   theme: TimelineTheme;
 }
 
 export function TimelineShortcutHint({ theme }: TimelineShortcutHintProps) {
+  const t = useT();
   return (
     <div className="absolute bottom-2 right-3 pointer-events-none z-20">
       <div
@@ -18,7 +20,7 @@ export function TimelineShortcutHint({ theme }: TimelineShortcutHintProps) {
           Shift
         </kbd>
         <span className="text-[9px]" style={{ color: theme.textSecondary }}>
-          + drag/click to edit range
+          {t("timeline.rangeHint")}
         </span>
       </div>
     </div>

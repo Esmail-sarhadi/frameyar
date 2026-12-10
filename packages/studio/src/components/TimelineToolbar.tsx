@@ -578,7 +578,7 @@ export const TimelineToolbar = memo(function TimelineToolbar({
             className="ml-1 w-[38px] text-right font-mono text-[11px] tabular-nums text-neutral-500 select-none"
             aria-label={t("components.timeline-zoom-level")}
           >
-            {showsFit ? "Fit" : `${displayedTimelineZoomPercent}%`}
+            {showsFit ? t("preview.fitShort") : `${displayedTimelineZoomPercent}%`}
           </span>
         </div>
       </div>

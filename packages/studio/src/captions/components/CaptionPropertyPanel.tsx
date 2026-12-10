@@ -215,7 +215,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
               <NumberField
                 value={x}
                 mixed={xMixed}
-                ariaLabel="X position"
+                ariaLabel={t("track.xPosition")}
                 onCommit={(v) => handleStyleChange({ x: v })}
               />
             </Row>
@@ -223,7 +223,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
               <NumberField
                 value={y}
                 mixed={yMixed}
-                ariaLabel="Y position"
+                ariaLabel={t("track.yPosition")}
                 onCommit={(v) => handleStyleChange({ y: v })}
               />
             </Row>

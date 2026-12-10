@@ -160,7 +160,7 @@ export const TimelineClip = memo(function TimelineClip({
       data-active={isActive ? "" : undefined}
       aria-hidden={isGestureActor ? "true" : undefined}
       tabIndex={isGestureActor ? undefined : tabIndex}
-      aria-label={`${displayLabel}, ${startLabel} to ${endLabel} seconds`}
+      aria-label={t("clip.titleRange", { name: displayLabel, start: startLabel, end: endLabel })}
       aria-pressed={isGestureActor ? undefined : isSelected}
       aria-keyshortcuts={isGestureActor || !capabilities.canMove ? undefined : "Space"}
       aria-description={
@@ -173,7 +173,7 @@ export const TimelineClip = memo(function TimelineClip({
       title={
         isComposition
           ? `${el.compositionSrc} • Double-click to open`
-          : `${displayLabel} • ${startLabel}s to ${endLabel}s`
+          : t("clip.titleDot", { name: displayLabel, start: startLabel, end: endLabel })
       }
       onPointerEnter={onHoverStart}
       onPointerLeave={onHoverEnd}

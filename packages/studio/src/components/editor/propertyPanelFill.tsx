@@ -346,7 +346,7 @@ export function GradientField({
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <SegmentedControl
-            trackName="Gradient type"
+            trackName={t("track.gradientType")}
             disabled={disabled}
             value={parsed.kind}
             onChange={(next) => patch({ kind: next as GradientModel["kind"] })}
@@ -429,7 +429,7 @@ export function GradientField({
           <div className="grid min-w-0 gap-1.5">
             <span className={LABEL}>{t("components.center-x")}</span>
             <SliderControl
-              trackName="Center X"
+              trackName={t("track.centerX")}
               value={parsed.centerX}
               min={0}
               max={100}
@@ -443,7 +443,7 @@ export function GradientField({
           <div className="grid min-w-0 gap-1.5">
             <span className={LABEL}>{t("components.center-y")}</span>
             <SliderControl
-              trackName="Center Y"
+              trackName={t("track.centerY")}
               value={parsed.centerY}
               min={0}
               max={100}

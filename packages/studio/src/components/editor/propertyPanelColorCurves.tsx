@@ -144,7 +144,7 @@ export function ColorCurves({
             />
             <GradingNumberField
               label={t("components.output")}
-              ariaLabel="Curve point output"
+              ariaLabel={t("track.curvePointOutput")}
               value={formatPointValue(selectedPoint[1], tab, "output")}
               min={tab.min}
               max={tab.max}

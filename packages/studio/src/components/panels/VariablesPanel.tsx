@@ -547,7 +547,7 @@ export const VariablesPanel = memo(function VariablesPanel({
         {addOpen ? (
           <DeclarationForm
             initial={EMPTY_DRAFT}
-            submitLabel="Add variable"
+            submitLabel={t("vars.addVariable")}
             onSubmit={handleAdd}
             onCancel={() => setAddOpen(false)}
           />

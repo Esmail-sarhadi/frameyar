@@ -382,8 +382,8 @@ export const AnimationCard = memo(function AnimationCard({
                   <AddPropertyTrigger
                     adding={addingFromProp}
                     available={availableFromProps}
-                    addLabel="+ From property"
-                    addTitle="Add a from-state property"
+                    addLabel={t("track.addFromProperty")}
+                    addTitle={t("track.addFromStateTitle")}
                     onAdd={(prop) => onAddFromProperty?.(animation.id, prop)}
                     onOpen={() => setAddingFromProp(true)}
                     onClose={() => setAddingFromProp(false)}
@@ -454,8 +454,8 @@ export const AnimationCard = memo(function AnimationCard({
               <AddPropertyTrigger
                 adding={addingProp}
                 available={availableProps}
-                addLabel="+ Effect"
-                addTitle="Add another animated property to this effect"
+                addLabel={t("track.addEffect")}
+                addTitle={t("track.addAnimatedPropTitle")}
                 onAdd={(prop) => onAddProperty(animation.id, prop)}
                 onOpen={() => setAddingProp(true)}
                 onClose={() => setAddingProp(false)}

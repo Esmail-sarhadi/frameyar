@@ -106,10 +106,17 @@ export const SnapToolbar = memo(function SnapToolbar() {
       )}
       {(
         [
-          ["rulerVisible", "Ruler", Ruler],
-          ["safeMarginsVisible", t("ui.safe-margins"), FrameCorners],
+          ["rulerVisible", t("snap.rulerLabel"), t("snap.rulerToggle"), t("snap.rulerOn"), t("snap.rulerOff"), Ruler],
+          [
+            "safeMarginsVisible",
+            t("snap.safeLabel"),
+            t("snap.safeToggle"),
+            t("snap.safeOn"),
+            t("snap.safeOff"),
+            FrameCorners,
+          ],
         ] as const
-      ).map(([key, label, Icon]) => {
+      ).map(([key, label, toggleLabel, onLabel, offLabel, Icon]) => {
         const visible = key === "rulerVisible" ? rulerVisible : safeMarginsVisible;
         const toggle = key === "rulerVisible" ? actions.toggleRulers : actions.toggleSafeMargins;
         return (
@@ -125,8 +132,8 @@ export const SnapToolbar = memo(function SnapToolbar() {
               toggle();
               trackPreviewFeatureUsed(key === "rulerVisible" ? "ruler" : "safe_margins", "button");
             }}
-            title={`${label} ${visible ? "on" : "off"}`}
-            aria-label={`Toggle ${label.toLowerCase()}`}
+            title={visible ? onLabel : offLabel}
+            aria-label={toggleLabel}
             aria-pressed={visible}
           >
             <Icon size={16} weight={visible ? "fill" : "regular"} />
@@ -143,8 +150,8 @@ export const SnapToolbar = memo(function SnapToolbar() {
         onClick={toggleSnap}
         title={
           prefs.snapEnabled
-            ? `Snap enabled (${keyHint("snap", keys)})`
-            : `Snap disabled (${keyHint("snap", keys)})`
+            ? t("snap.enabled", { key: keyHint("snap", keys) })
+            : t("snap.disabled", { key: keyHint("snap", keys) })
         }
         aria-label={t("components.toggle-snap")}
       >
@@ -168,8 +175,8 @@ export const SnapToolbar = memo(function SnapToolbar() {
           }}
           title={
             prefs.gridVisible
-              ? `Grid visible (${keyHint("grid", keys)}). Right-click for spacing options`
-              : `Grid hidden (${keyHint("grid", keys)}). Right-click for spacing options`
+              ? t("snap.gridVisible", { key: keyHint("grid", keys) })
+              : t("snap.gridHidden", { key: keyHint("grid", keys) })
           }
           aria-label={t("components.toggle-grid")}
         >

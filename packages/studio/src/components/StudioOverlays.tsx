@@ -60,7 +60,7 @@ export const StudioOverlays = memo(function StudioOverlays({
           projectId={projectId}
           projectDir={projectDir}
           title={t("components.console-errors-in-preview")}
-          promptIntro="Fix these runtime console errors from the composition preview"
+          promptIntro={t("agent.fixConsoleErrorsIntro")}
           onClose={clearConsoleErrors}
         />
       )}

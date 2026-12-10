@@ -1,5 +1,6 @@
 import { createContext } from "react";
 import { setStudioTheme, useShownStudioTheme } from "../utils/studioTheme";
+import { useT } from "../i18n";
 import { IconButton, Tooltip } from "./ui";
 
 // hyperframes.dev's theme toggle: the same sun and moon, revealing the new theme in a circle from
@@ -53,7 +54,8 @@ const iconProps = {
 
 export function ThemeToggle() {
   const isDark = useShownStudioTheme() === "dark";
-  const label = `Switch to ${isDark ? "light" : "dark"} theme`;
+  const t = useT();
+  const label = t("theme.switchTo", { theme: t(isDark ? "theme.light" : "theme.dark") });
 
   function toggle(e: React.MouseEvent<HTMLButtonElement>) {
     const apply = () => setStudioTheme(isDark ? "light" : "dark");

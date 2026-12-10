@@ -1,4 +1,5 @@
 import type { DockviewApi } from "dockview-react";
+import { savedStudioLocale, translate } from "../../i18n";
 
 const SASH_STEP = 16;
 const SASH_STEP_SHIFT = 64;
@@ -19,7 +20,10 @@ function decorateSashes(root: HTMLElement) {
     sash.tabIndex = 0;
     sash.setAttribute("role", "separator");
     sash.setAttribute("aria-orientation", axis === "horizontal" ? "vertical" : "horizontal");
-    sash.setAttribute("aria-label", axis === "horizontal" ? "Resize columns" : "Resize rows");
+    sash.setAttribute(
+      "aria-label",
+      translate(savedStudioLocale(), axis === "horizontal" ? "dock.resizeColumns" : "dock.resizeRows"),
+    );
   }
 }
 

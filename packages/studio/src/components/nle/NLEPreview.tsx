@@ -33,7 +33,7 @@ import { PREVIEW_STAGE_INSET_PX, resolvePreviewStageSize, shadowIframeStyle } fr
 import { usePreviewFirstFrameTelemetry } from "../../player/hooks/usePreviewFirstFrameTelemetry";
 import { PreviewPoster, usePreviewPoster } from "./PreviewPoster";
 import { usePlayerStore } from "../../player/store/playerStore";
-import { useT } from "../../i18n";
+import { savedStudioLocale, translate, useT } from "../../i18n";
 interface NLEPreviewProps extends Pick<
   NLEContextValue,
   | "projectId"
@@ -260,7 +260,7 @@ export const NLEPreview = memo(function NLEPreview({
           }
           // Live per-frame readout — without this the HUD shows an empty pill
           // on the first-ever zoom and a stale percentage mid-gesture.
-          hud.textContent = isPreviewAtFit(clamped) ? "Fit" : `${Math.round(clamped.zoomPercent)}%`;
+          hud.textContent = isPreviewAtFit(clamped) ? translate(savedStudioLocale(), "preview.fitShort") : `${Math.round(clamped.zoomPercent)}%`;
         }
       }
 
@@ -280,7 +280,7 @@ export const NLEPreview = memo(function NLEPreview({
         if (showHud) {
           const hud = hudRef.current;
           if (hud) {
-            hud.textContent = isPreviewAtFit(final) ? "Fit" : `${Math.round(final.zoomPercent)}%`;
+            hud.textContent = isPreviewAtFit(final) ? translate(savedStudioLocale(), "preview.fitShort") : `${Math.round(final.zoomPercent)}%`;
             if (hudTimerRef.current) clearTimeout(hudTimerRef.current);
             hudTimerRef.current = setTimeout(() => {
               if (hudRef.current) hudRef.current.style.opacity = "0";

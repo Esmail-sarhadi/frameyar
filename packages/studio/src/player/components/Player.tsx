@@ -34,6 +34,7 @@ import { retirePreviewEditingClient, watchStudioNavigations } from "../lib/previ
 import { type AssetWaitState, waitForPreviewAssets } from "./previewAssetWait";
 import { getShaderTransitionLoading, isRecord, previewReadiness } from "./previewReadiness";
 import { afterRegistration } from "./playerModule";
+import { useT } from "../../i18n";
 if (typeof window !== "undefined") installAcceleratedCanvasTracker();
 
 interface PlayerProps {
@@ -121,6 +122,7 @@ export const Player = forwardRef<HTMLIFrameElement, PlayerProps>(
     },
     ref,
   ) => {
+    const t = useT();
     const containerRef = useRef<HTMLDivElement>(null);
     const loadCountRef = useRef(0);
     const assetPollRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -547,7 +549,7 @@ export const Player = forwardRef<HTMLIFrameElement, PlayerProps>(
           >
             <HyperframesLoader
               title="Loading composition"
-              detail="Preparing the Studio preview."
+              detail={t("player.preparingPreview")}
               size={56}
             />
           </div>
@@ -568,7 +570,7 @@ export const Player = forwardRef<HTMLIFrameElement, PlayerProps>(
             <div className="flex flex-col items-center gap-3">
               <HyperframesLoader
                 title="Preparing preview assets"
-                detail="Waiting for media and motion assets before playback starts."
+                detail={t("player.waitingForAssets")}
                 size={56}
               />
               {assetWaitLong && (

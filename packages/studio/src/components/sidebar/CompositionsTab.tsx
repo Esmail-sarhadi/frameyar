@@ -240,7 +240,7 @@ function CompCard({
       role="button"
       tabIndex={0}
       draggable
-      aria-label={`Open composition ${name}`}
+      aria-label={t("comp.openNamed", { name })}
       aria-pressed={isActive}
       onDragStart={(event) => {
         draggedRef.current = true;
@@ -350,10 +350,10 @@ function CompCard({
         </button>
       )}
       {onRender && (
-        <Tooltip label={isRendering ? t("ui.a-render-is-already-in-progress") : `Render ${name}`}>
+        <Tooltip label={isRendering ? t("ui.a-render-is-already-in-progress") : t("comp.renderNamed", { name })}>
           <button
             type="button"
-            aria-label={isRendering ? t("ui.a-render-is-already-in-progress") : `Render ${name}`}
+            aria-label={isRendering ? t("ui.a-render-is-already-in-progress") : t("comp.renderNamed", { name })}
             disabled={isRendering}
             onClick={(e) => {
               e.stopPropagation();
@@ -416,12 +416,13 @@ export const CompositionsTab = memo(function CompositionsTab({
   isRendering,
   lintFindingsByFile,
 }: CompositionsTabProps) {
+  const t = useT();
   const thumbnailRevisions = usePlayerStore((state) => state.thumbnailRevisions);
   const previewBooted = usePlayerStore((state) => state.previewBooted);
   if (compositions.length === 0) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center px-4 gap-2">
-        <StarterScenesNudge sentence="No compositions yet: a composition is an HTML scene in your project" />
+        <StarterScenesNudge sentence={t("shell.noCompositions")} />
       </div>
     );
   }
@@ -446,7 +447,7 @@ export const CompositionsTab = memo(function CompositionsTab({
       ))}
       {compositions.length === 1 && (
         <div className="px-4 py-3 flex flex-col items-center gap-2 border-t border-neutral-800/60">
-          <StarterScenesNudge sentence="Only one composition so far: starter scenes are the fastest way to add more" />
+          <StarterScenesNudge sentence={t("shell.oneComposition")} />
         </div>
       )}
     </div>
