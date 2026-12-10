@@ -10,6 +10,7 @@ import { InspectorIcon } from "./icons/InspectorIcon";
 import { HyperframesLogo } from "./ui/HyperframesLogo";
 import { ShowThemeToggle, ThemeToggle } from "./ThemeToggle";
 import { LocaleToggle } from "./LocaleToggle";
+import { StudioTour } from "./StudioTour";
 import { useStudioLocale, useT } from "../i18n";
 
 interface StudioHeaderProps {
@@ -162,6 +163,7 @@ export const StudioHeader = memo(function StudioHeader({
           </Tooltip>
         </div>
         {showThemeToggle && <ThemeToggle />}
+        <StudioTour />
         <LocaleToggle />
         <Dock.WindowMenu />
         <QuickShare beforeShare={beforeShare} />
