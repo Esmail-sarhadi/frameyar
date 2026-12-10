@@ -26,6 +26,7 @@ import type { CommitDomAttributeBatch } from "../../hooks/domEditCommitTypes";
 import { useLinkedSpeedCommit, withLinkedPlaybackRate } from "./linkedSpeedEdits";
 import { commitCutout, commitHasAudioToggle, commitMutedToggle } from "./mediaAudioEdits";
 import { authoredSrcPath } from "../../player/components/thumbnailUtils";
+import { useT } from "../../i18n";
 
 // fallow-ignore-next-line complexity
 export function MediaSection({
@@ -56,6 +57,7 @@ export function MediaSection({
     },
   ) => Promise<BackgroundRemovalResult>;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const setRate = withLinkedPlaybackRate(
     onSetAttribute,
@@ -144,7 +146,7 @@ export function MediaSection({
         {srcAttr && (
           <div className="min-w-0">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-[11px] font-medium text-neutral-500">Source</div>
+              <div className="text-[11px] font-medium text-neutral-500">{t("components.source-2")}</div>
               <button
                 type="button"
                 onClick={() => {
@@ -172,7 +174,7 @@ export function MediaSection({
           <div className="grid min-w-0 max-w-full gap-2 overflow-hidden rounded-md bg-panel-input/30 p-2">
             <div className="flex min-w-0 items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className={LABEL}>Cutout</div>
+                <div className={LABEL}>{t("components.cutout")}</div>
                 <div className="mt-0.5 truncate text-[10px] text-panel-text-4">
                   Create transparent {isVideo ? "WebM video" : "PNG image"}
                 </div>
@@ -198,14 +200,14 @@ export function MediaSection({
 
             <div className="grid grid-cols-2 gap-2">
               <SelectField
-                label="Quality"
+                label={t("media.quality")}
                 value={quality}
                 onChange={(next) => setQuality(next as typeof quality)}
                 options={["fast", "balanced", "best"]}
               />
               {isVideo ? (
                 <div className="grid min-w-0 gap-1.5">
-                  <span className={LABEL}>BG plate</span>
+                  <span className={LABEL}>{t("components.bg-plate")}</span>
                   <SegmentedControl
                     trackName="BG plate"
                     value={createPlate ? "on" : "off"}
@@ -257,7 +259,7 @@ export function MediaSection({
         {(isVideo || isAudio) && (
           <>
             <div className="grid min-w-0 gap-1.5">
-              <span className={LABEL}>Volume</span>
+              <span className={LABEL}>{t("components.volume")}</span>
               <SliderControl
                 trackName="Volume"
                 value={volumeFaderPosition}
@@ -289,7 +291,7 @@ export function MediaSection({
             </div>
 
             <div className="grid min-w-0 gap-1.5">
-              <span className={LABEL}>Media start</span>
+              <span className={LABEL}>{t("components.media-start")}</span>
               <SliderControl
                 trackName="Media start"
                 value={Math.round(mediaStart * 100)}
@@ -306,7 +308,7 @@ export function MediaSection({
 
             <div className={RESPONSIVE_GRID}>
               <div className="grid min-w-0 gap-1.5">
-                <span className={LABEL}>Loop</span>
+                <span className={LABEL}>{t("components.loop")}</span>
                 <SegmentedControl
                   trackName="Loop"
                   value={hasLoop ? "on" : "off"}
@@ -320,7 +322,7 @@ export function MediaSection({
                 />
               </div>
               <div className="grid min-w-0 gap-1.5">
-                <span className={LABEL}>Muted</span>
+                <span className={LABEL}>{t("components.muted")}</span>
                 <SegmentedControl
                   trackName="Muted"
                   value={hasMuted ? "on" : "off"}
@@ -335,7 +337,7 @@ export function MediaSection({
 
             {isVideo && (
               <div className="grid min-w-0 gap-1.5">
-                <span className={LABEL}>Has audio track</span>
+                <span className={LABEL}>{t("components.has-audio-track")}</span>
                 <SegmentedControl
                   trackName="Has audio track"
                   value={hasAudio ? "yes" : "no"}
@@ -354,7 +356,7 @@ export function MediaSection({
           <>
             <div className={RESPONSIVE_GRID}>
               <SelectField
-                label="Fit"
+                label={t("preview.fit")}
                 value={objectFit}
                 onChange={(next) => {
                   void onSetStyle("object-fit", next);
@@ -362,7 +364,7 @@ export function MediaSection({
                 options={["contain", "cover", "fill", "none", "scale-down"]}
               />
               <SelectField
-                label="Position"
+                label={t("layout.position")}
                 value={objectPosition}
                 onChange={(next) => {
                   void onSetStyle("object-position", next);

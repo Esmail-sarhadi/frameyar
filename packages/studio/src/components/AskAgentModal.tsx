@@ -3,6 +3,7 @@ import { isMacPlatform } from "@hyperframes/core/key-combo";
 import { useMountEffect } from "../hooks/useMountEffect";
 import { type AgentModalAnchorPoint, clampNumber } from "../utils/studioHelpers";
 import { useDialogBehavior } from "./ui/useDialogBehavior";
+import { useT } from "../i18n";
 
 function getAgentModalPositionStyle(
   anchorPoint: AgentModalAnchorPoint | null,
@@ -41,6 +42,7 @@ export function AskAgentModal({
   onSubmit,
   onClose,
 }: AskAgentModalProps) {
+  const t = useT();
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -94,7 +96,7 @@ export function AskAgentModal({
           <button
             className="p-1 rounded-md text-neutral-500 hover:text-neutral-300 hover:bg-neutral-800/50 active:scale-[0.98]"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("common.close")}
           >
             <svg
               width="14"

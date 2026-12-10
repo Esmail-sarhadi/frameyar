@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { ClipPathInsetSides } from "./clipPathHelpers";
 import { CROP_ASPECT_PRESETS, centredCropInsets } from "./cropPresets";
+import { useT } from "../../i18n";
 
 interface CropPresetBarProps {
   left: number;
@@ -24,6 +25,7 @@ export function CropPresetBar({
   onApply,
   onDone,
 }: CropPresetBarProps) {
+  const t = useT();
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onDone();
@@ -55,8 +57,7 @@ export function CropPresetBar({
         </button>
       ))}
       <button type="button" className={CHIP} onClick={() => onApply(null)}>
-        Reset
-      </button>
+        {t("common.reset")}</button>
       <button
         type="button"
         className="rounded-sm border border-studio-accent bg-studio-accent px-1.5 py-0.5 text-[10px] font-semibold text-black"

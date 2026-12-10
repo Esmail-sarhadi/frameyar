@@ -14,6 +14,7 @@ import type { Composition, CompositionVariable } from "@hyperframes/sdk";
 import type { DomEditSelection } from "../editor/domEditingTypes";
 
 import { variableDefaultText, VARIABLES_INPUT_CLASS } from "./VariablesValueControls";
+import { useT } from "../../i18n";
 
 // <source> is deliberately excluded: rewriting a <source> child's src after
 // the parent media element ran resource selection is a spec no-op.
@@ -182,6 +183,7 @@ export function VariablesBindElement({
   sdkSession: Composition;
   onBind: (action: BindAction, id: string) => void;
 }) {
+  const t = useT();
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [idDraft, setIdDraft] = useState("");
   const actions = useMemo(() => buildBindActions(selection, sdkSession), [selection, sdkSession]);
@@ -229,8 +231,7 @@ export function VariablesBindElement({
               onClick={() => setActiveKey(null)}
               className="h-6 rounded-sm px-2 text-[10px] text-neutral-500 hover:text-neutral-300"
             >
-              Cancel
-            </button>
+              {t("common.cancel")}</button>
             <button
               type="button"
               disabled={idIsEmpty}

@@ -12,6 +12,7 @@ import {
   readGsapTransform,
   writeTransform,
 } from "./CaptionOverlayUtils";
+import { useT } from "../../i18n";
 
 /** True when the given style key differs across the selected segments. */
 function isMixedValue(
@@ -46,6 +47,7 @@ interface CaptionPropertyPanelProps {
 export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
   iframeRef,
 }: CaptionPropertyPanelProps) {
+  const t = useT();
   const model = useCaptionStore((s) => s.model);
   const selectedSegmentIds = useCaptionStore((s) => s.selectedSegmentIds);
   const selectedGroupId = useCaptionStore((s) => s.selectedGroupId);
@@ -185,8 +187,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
                 : "text-neutral-500 border border-neutral-800 hover:text-neutral-300 hover:border-neutral-600",
             ].join(" ")}
           >
-            Style
-          </button>
+            {t("captions.style")}</button>
           <button
             type="button"
             role="tab"
@@ -199,8 +200,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
                 : "text-neutral-500 border border-neutral-800 hover:text-neutral-300 hover:border-neutral-600",
             ].join(" ")}
           >
-            Animation
-          </button>
+            {t("captions.animation")}</button>
         </div>
       </div>
 
@@ -210,7 +210,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
       {/* Style tab — Transform only */}
       {activeTab === "style" && (
         <div className="flex-1 overflow-y-auto px-3 py-2">
-          <Section label="Position">
+          <Section label={t("layout.position")}>
             <Row label="X">
               <NumberField
                 value={x}
@@ -230,7 +230,7 @@ export const CaptionPropertyPanel = memo(function CaptionPropertyPanel({
           </Section>
 
           <Section label="Transform">
-            <Row label="Scale">
+            <Row label={t("captions.scale")}>
               <NumberField
                 value={scaleX}
                 mixed={scaleMixed}

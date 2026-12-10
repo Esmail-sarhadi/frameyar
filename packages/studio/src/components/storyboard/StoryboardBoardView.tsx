@@ -7,6 +7,7 @@ import { useFrameTokenedSrc } from "../../hooks/useFrameTokenedSrc";
 import { PreviewFailed } from "../../player/components/PreviewFailed";
 import { groupByAct, stillPath, type BoardFrame } from "./storyboardBoard";
 import { projectFileUrl, type StoryboardBoard } from "./useStoryboardBoard";
+import { useT } from "../../i18n";
 
 interface Props {
   projectId: string;
@@ -134,10 +135,11 @@ function BoardBar({
   onToggle: () => void;
   reason: string | null;
 }) {
+  const t = useT();
   return (
     <div className="flex min-h-10 shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border-strong bg-surface px-3 py-1">
       <div className="flex min-w-0 items-center gap-2 text-step-11">
-        <span className="font-semibold text-text-0">Storyboard</span>
+        <span className="font-semibold text-text-0">{t("components.storyboard")}</span>
         {count > 0 && !asWritten && <span className="text-text-3">{count} frames</span>}
         <span className="truncate text-text-4" title={path}>
           {reason ?? path}

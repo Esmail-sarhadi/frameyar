@@ -29,6 +29,7 @@ import {
 } from "./DesktopGuideCard";
 import { FrameyGlyph } from "./FrameyGlyph";
 import { Button, Popover, cn } from "./ui";
+import { useT } from "../i18n";
 
 // "Install the desktop app": the preview server (`/api/open-in-desktop`) says whether to show it, whether the app is
 // here and whether it takes the project. With the app ready a press opens the project in it; otherwise in the header
@@ -424,6 +425,7 @@ function GuidePopoverTrigger({
   download: () => void;
   open: () => Promise<void>;
 }) {
+  const t = useT();
   const label = labelOf(progress);
   const waiting = isWaiting(progress);
 
@@ -436,7 +438,7 @@ function GuidePopoverTrigger({
       }}
       side="bottom"
       align="end"
-      aria-label="Get the desktop app"
+      aria-label={t("components.get-the-desktop-app")}
       className="w-[360px] overflow-hidden p-0"
       trigger={
         <Button

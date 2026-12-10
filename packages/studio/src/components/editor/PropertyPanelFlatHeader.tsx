@@ -10,6 +10,7 @@ const ICON_COLOR_BY_KIND = {
 } as const;
 
 import { keyHint, useStudioKeys } from "../../player/components/studioShortcuts";
+import { useT } from "../../i18n";
 
 export function PropertyPanelFlatHeader({
   name,
@@ -36,6 +37,7 @@ export function PropertyPanelFlatHeader({
   onUngroup?: () => void;
   showUngroup: boolean;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const Icon = ICON_BY_KIND[elementKind];
   const visibilityLabel = `${hiddenToggleVerb(asMute, hidden)} element`;
@@ -55,7 +57,7 @@ export function PropertyPanelFlatHeader({
         {showUngroup && (
           <button
             type="button"
-            aria-label="Ungroup"
+            aria-label={t("components.ungroup")}
             title={`Ungroup (${keyHint("ungroup", useStudioKeys())})`}
             onClick={() => {
               track("button", "Ungroup");
@@ -102,7 +104,7 @@ export function PropertyPanelFlatHeader({
         </button>
         <button
           type="button"
-          aria-label="Clear selection"
+          aria-label={t("common.clearSelection")}
           onClick={() => {
             track("button", "Clear selection");
             onClear();

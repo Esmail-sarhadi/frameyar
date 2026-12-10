@@ -12,6 +12,7 @@ import { LUT_EXT } from "../../utils/mediaTypes";
 import { LABEL } from "./propertyPanelHelpers";
 import { ColorGradingSliderControl } from "./propertyPanelColorGradingSlider";
 import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
+import { useT } from "../../i18n";
 
 const LUT_UPLOAD_DIR = "assets/luts";
 
@@ -259,6 +260,7 @@ export function ColorGradingControls({
   onImportAssets?: (files: FileList, dir?: string) => Promise<string[]>;
   onCommitColorGrading: (nextGrading: NormalizedHfColorGrading) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const lutInputRef = useRef<HTMLInputElement>(null);
   const [lutOpen, setLutOpen] = useState(false);
@@ -324,7 +326,7 @@ export function ColorGradingControls({
   return (
     <div className="space-y-3">
       <label className="grid min-w-0 gap-1.5">
-        <span className={LABEL}>Preset</span>
+        <span className={LABEL}>{t("captions.preset")}</span>
         <select
           value={String(grading.preset ?? "neutral")}
           onChange={(event) => applyPreset(event.target.value)}
@@ -362,7 +364,7 @@ export function ColorGradingControls({
           ) : (
             <ChevronRight size={11} className="shrink-0 text-panel-text-5" />
           )}
-          <span className="min-w-0 flex-1 truncate">Custom LUT</span>
+          <span className="min-w-0 flex-1 truncate">{t("components.custom-lut")}</span>
           {grading.lut && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-studio-accent" />}
         </button>
         {lutOpen && (
@@ -381,7 +383,7 @@ export function ColorGradingControls({
                 className="w-full min-w-0 rounded-md bg-panel-input px-3 py-2 text-[11px] font-medium text-panel-text-1 outline-hidden"
                 title="Uploaded .cube LUT"
               >
-                <option value="">None</option>
+                <option value="">{t("common.none")}</option>
                 {lutAssets.length > 0 && (
                   <optgroup label="Uploaded LUTs">
                     {lutAssets.map((asset) => (
@@ -401,7 +403,7 @@ export function ColorGradingControls({
                 }}
                 className="flex h-8 w-8 items-center justify-center rounded-md bg-panel-input text-panel-text-4 transition-colors hover:bg-panel-hover hover:text-panel-text-1 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
                 title={lutImporting ? "Importing…" : "Import .cube LUT"}
-                aria-label="Import .cube LUT"
+                aria-label={t("components.import-cube-lut")}
                 aria-busy={lutImporting}
               >
                 {lutImporting ? (
@@ -538,7 +540,7 @@ export function ColorGradingControls({
       </div>
 
       <div className="grid min-w-0 gap-1.5">
-        <span className={LABEL}>Effects</span>
+        <span className={LABEL}>{t("effects.effects")}</span>
         <div className="grid min-w-0 grid-cols-2 gap-1.5">
           {EFFECT_SLIDERS.map((slider) => {
             const value = grading.effects[slider.key] * slider.scale;

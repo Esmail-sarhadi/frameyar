@@ -36,6 +36,7 @@ import {
 } from "./canvasContextMenuZOrder";
 import { menuClasses } from "../ui/menuStyle";
 import { placeMenu, pointAnchor } from "../ui/menuPosition";
+import { useT } from "../../i18n";
 
 interface CanvasContextMenuProps {
   /** Viewport x of the right-click event. */
@@ -148,6 +149,7 @@ export const CanvasContextMenu = memo(function CanvasContextMenu({
   onZOrderCrossed,
   onDelete,
 }: CanvasContextMenuProps) {
+  const t = useT();
   const menuRef = useContextMenuDismiss(onClose);
 
   // Gate each item group on the presence of its persist handler. Without the
@@ -265,7 +267,7 @@ export const CanvasContextMenu = memo(function CanvasContextMenu({
             handleDelete();
           }}
         >
-          <span>Delete</span>
+          <span>{t("common.delete")}</span>
           <span className="text-neutral-500 text-[10px] ml-3">
             {keyHint("deleteSelectedAlt", keys)}
           </span>

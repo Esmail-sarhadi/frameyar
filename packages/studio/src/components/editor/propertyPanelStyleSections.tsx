@@ -37,6 +37,7 @@ import {
 import { ColorField } from "./propertyPanelColor";
 import { GradientField, ImageFillField } from "./propertyPanelFill";
 import { BorderRadiusEditor } from "./BorderRadiusEditor";
+import { useT } from "../../i18n";
 
 // fallow-ignore-next-line complexity
 export function StyleSections({
@@ -63,6 +64,7 @@ export function StyleSections({
   // flat path passes this to avoid a double-render. Non-flat callers omit it.
   hideFlex?: boolean;
 }) {
+  const t = useT();
   const styleEditingDisabled = !element.capabilities.canEditStyles;
   const isFlex = styles.display === "flex" || styles.display === "inline-flex";
   const radiusValue = parseNumericValue(styles["border-radius"]) ?? 0;
@@ -172,7 +174,7 @@ export function StyleSections({
   return (
     <>
       {isFlex && !hideFlex && (
-        <Section title="Flex" icon={<Layers size={15} />} defaultCollapsed>
+        <Section title={t("components.flex")} icon={<Layers size={15} />} defaultCollapsed>
           <div className="space-y-4">
             <SegmentedControl
               trackName="Flex direction"
@@ -186,7 +188,7 @@ export function StyleSections({
             />
             <div className={RESPONSIVE_GRID}>
               <SelectField
-                label="Justify"
+                label={t("components.justify")}
                 value={styles["justify-content"] || "flex-start"}
                 disabled={styleEditingDisabled}
                 onChange={(next) => onSetStyle("justify-content", next)}
@@ -200,7 +202,7 @@ export function StyleSections({
                 ]}
               />
               <SelectField
-                label="Align"
+                label={t("layout.align")}
                 value={styles["align-items"] || "stretch"}
                 disabled={styleEditingDisabled}
                 onChange={(next) => onSetStyle("align-items", next)}
@@ -208,7 +210,7 @@ export function StyleSections({
               />
             </div>
             <DetailField
-              label="Gap"
+              label={t("components.gap")}
               value={styles.gap ?? "0px"}
               disabled={styleEditingDisabled}
               onCommit={(next) => onSetStyle("gap", next.endsWith("px") ? next : `${next}px`)}
@@ -267,7 +269,7 @@ export function StyleSections({
               }}
             />
             <SelectField
-              label="Style"
+              label={t("captions.style")}
               value={borderStyleValue}
               disabled={styleEditingDisabled}
               onChange={async (next) => {
@@ -293,7 +295,7 @@ export function StyleSections({
             />
           </div>
           <ColorField
-            label="Stroke color"
+            label={t("components.stroke-color")}
             value={borderColorValue}
             disabled={styleEditingDisabled}
             onCommit={(next) => onSetStyle("border-color", next)}
@@ -301,10 +303,10 @@ export function StyleSections({
         </div>
       </Section>
 
-      <Section title="Effects" icon={<Zap size={15} />} defaultCollapsed>
+      <Section title={t("effects.effects")} icon={<Zap size={15} />} defaultCollapsed>
         <div className="space-y-4">
           <SelectField
-            label="Shadow"
+            label={t("components.shadow")}
             value={boxShadowPreset}
             disabled={styleEditingDisabled}
             onChange={(next) => {
@@ -318,7 +320,7 @@ export function StyleSections({
           />
           <div className={RESPONSIVE_GRID}>
             <div className="grid min-w-0 gap-1.5">
-              <span className={LABEL}>Layer blur</span>
+              <span className={LABEL}>{t("components.layer-blur")}</span>
               <SliderControl
                 trackName="Layer blur"
                 value={filterBlurValue}
@@ -334,7 +336,7 @@ export function StyleSections({
               />
             </div>
             <div className="grid min-w-0 gap-1.5">
-              <span className={LABEL}>Backdrop</span>
+              <span className={LABEL}>{t("components.backdrop")}</span>
               <SliderControl
                 trackName="Backdrop blur"
                 value={backdropBlurValue}
@@ -360,14 +362,14 @@ export function StyleSections({
         <div className="space-y-4">
           <div className={RESPONSIVE_GRID}>
             <SelectField
-              label="Overflow"
+              label={t("components.overflow")}
               value={styles.overflow || "visible"}
               disabled={styleEditingDisabled}
               onChange={(next) => onSetStyle("overflow", next)}
               options={["visible", "hidden", "clip", "auto", "scroll"]}
             />
             <SelectField
-              label="Mask"
+              label={t("components.mask")}
               value={clipPathPreset}
               disabled={styleEditingDisabled}
               onChange={(next) => {
@@ -385,7 +387,7 @@ export function StyleSections({
             />
           </div>
           <div className="grid min-w-0 gap-1.5">
-            <span className={LABEL}>Mask inset</span>
+            <span className={LABEL}>{t("components.mask-inset")}</span>
             <SliderControl
               trackName="Mask inset"
               value={clipInsetValue}
@@ -456,7 +458,7 @@ export function StyleSections({
         </div>
       </Section>
 
-      <Section title="Fill" icon={<Palette size={15} />}>
+      <Section title={t("components.fill")} icon={<Palette size={15} />}>
         <div className="space-y-4">
           <SegmentedControl
             trackName="Fill type"
@@ -501,7 +503,7 @@ export function StyleSections({
           )}
           {!hasTextControls && (
             <ColorField
-              label="Text color"
+              label={t("components.text-color")}
               value={styles.color ?? "rgb(0, 0, 0)"}
               disabled={styleEditingDisabled}
               onCommit={(next) => onSetStyle("color", next)}

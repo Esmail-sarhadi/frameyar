@@ -16,6 +16,7 @@ import {
 } from "./feedbackTrigger";
 import { projectProvenance } from "./projectProvenance";
 import { isImeComposing } from "../../utils/imeComposition";
+import { useT } from "../../i18n";
 
 /** A failed render is its own question; nothing is rotated in front of it. */
 const FAILURE_FOLLOW_UP: FollowUpQuestion = {
@@ -81,6 +82,7 @@ type Step = "rating" | "comment" | "thanks";
  */
 // fallow-ignore-next-line complexity
 export const StudioFeedbackCard = memo(function StudioFeedbackCard() {
+  const t = useT();
   const [request, setRequest] = useState<FeedbackRequest | null>(null);
   const [step, setStep] = useState<Step>("rating");
   const [rating, setRating] = useState<number | null>(null);
@@ -240,7 +242,7 @@ export const StudioFeedbackCard = memo(function StudioFeedbackCard() {
             type="button"
             onClick={() => close("close")}
             className="-mr-1 -mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors duration-150 hover:bg-press hover:text-neutral-200"
-            aria-label="Dismiss"
+            aria-label={t("common.dismiss")}
           >
             <svg
               width="10"

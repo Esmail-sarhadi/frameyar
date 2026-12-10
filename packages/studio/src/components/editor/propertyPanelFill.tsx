@@ -21,6 +21,7 @@ import {
 import { ColorField } from "./propertyPanelColor";
 import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
 import { encodeUrlPath } from "@hyperframes/parsers";
+import { useT } from "../../i18n";
 
 /* ------------------------------------------------------------------ */
 /*  Asset path helpers                                                 */
@@ -98,6 +99,7 @@ export function ImageFillField({
   onCommit: (nextValue: string) => void;
   onImportAssets?: (files: FileList) => Promise<string[]>;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const sourceFile = element.sourceFile;
   const isImage = element.tagName === "img";
@@ -204,8 +206,7 @@ export function ImageFillField({
                 className="min-w-0 w-full appearance-none bg-transparent text-[11px] font-medium text-neutral-100 outline-hidden disabled:cursor-not-allowed disabled:text-neutral-600"
               >
                 <option value="" disabled={isImage}>
-                  None
-                </option>
+                  {t("common.none")}</option>
                 {imageAssets.map((asset) => (
                   <option key={asset} value={asset}>
                     {asset}
@@ -246,6 +247,7 @@ export function GradientField({
   disabled?: boolean;
   onCommit: (nextValue: string) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const previewRef = useRef<HTMLDivElement | null>(null);
   const parsed = parseGradient(value) ?? buildDefaultGradientModel(fallbackColor);
@@ -416,7 +418,7 @@ export function GradientField({
             options={["ellipse", "circle"]}
           />
           <SelectField
-            label="Size"
+            label={t("components.size")}
             value={parsed.radialSize}
             disabled={disabled}
             onChange={(next) => patch({ radialSize: next as GradientModel["radialSize"] })}

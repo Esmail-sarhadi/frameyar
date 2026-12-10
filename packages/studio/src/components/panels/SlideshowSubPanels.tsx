@@ -9,6 +9,7 @@ import type { DomEditSelection } from "../editor/domEditing";
 import type { SceneInfo } from "./slideshowPanelHelpers";
 import { generateId } from "../../utils/generateId";
 import { isImeComposing } from "../../utils/imeComposition";
+import { useT } from "../../i18n";
 
 // ── Section header (accordion toggle) ────────────────────────────────────
 
@@ -53,6 +54,7 @@ export function SlideList({
   onToggle,
   onReorder,
 }: SlideListProps) {
+  const t = useT();
   const slideIds = new Set(slides.map((s) => s.sceneId));
   const sceneById = new Map(scenes.map((s) => [s.id, s]));
   const orderedSlideScenes = slides
@@ -97,7 +99,7 @@ export function SlideList({
                 <button
                   type="button"
                   aria-label="Move slide up"
-                  title="Move up"
+                  title={t("components.move-up")}
                   disabled={slideIndex <= 0}
                   className="px-1 py-0.5 text-[10px] text-neutral-400 enabled:hover:text-text-0 enabled:active:scale-[0.95] disabled:opacity-30 disabled:cursor-not-allowed"
                   onClick={(e) => {
@@ -110,7 +112,7 @@ export function SlideList({
                 <button
                   type="button"
                   aria-label="Move slide down"
-                  title="Move down"
+                  title={t("components.move-down")}
                   disabled={slideIndex === slides.length - 1}
                   className="px-1 py-0.5 text-[10px] text-neutral-400 enabled:hover:text-text-0 enabled:active:scale-[0.95] disabled:opacity-30 disabled:cursor-not-allowed"
                   onClick={(e) => {
@@ -310,6 +312,7 @@ function BranchItem({
   selectedSequenceId,
   onSelectBranchSlide,
 }: BranchItemProps) {
+  const t = useT();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(seq.label);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -381,15 +384,13 @@ function BranchItem({
               }}
               className="px-2 py-0.5 text-[10px] rounded-sm bg-danger text-on-danger hover:brightness-95 active:brightness-90 transition-colors"
             >
-              Delete
-            </button>
+              {t("common.delete")}</button>
             <button
               type="button"
               onClick={() => setConfirmingDelete(false)}
               className="px-2 py-0.5 text-[10px] rounded-sm text-neutral-400 hover:text-neutral-200 transition-colors"
             >
-              Cancel
-            </button>
+              {t("common.cancel")}</button>
           </div>
         </div>
       )}

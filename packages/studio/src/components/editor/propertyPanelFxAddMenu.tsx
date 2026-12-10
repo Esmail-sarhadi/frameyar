@@ -19,6 +19,7 @@ import {
   type HfAudioFxJob,
 } from "@hyperframes/core/audio-fx-jobs";
 import { EFFECT_COPY } from "@hyperframes/core/audio-fx-copy";
+import { useT } from "../../i18n";
 
 const GROUP_ORDER: HfAudioFxGroup[] = ["filter", "dynamics", "nonlinear", "time"];
 const GROUP_LABEL: Record<HfAudioFxGroup, string> = {
@@ -82,6 +83,7 @@ export function FxAddMenu({
   withJob,
   withEffect,
 }: FxAddMenuProps) {
+  const t = useT();
   const trackInput = useTrackDesignInput();
   return (
     <div
@@ -101,8 +103,7 @@ export function FxAddMenu({
     >
       <div className="hf-fx-add-group flex flex-wrap items-center gap-1">
         <span className="hf-fx-add-group-label w-full font-mono text-[9px] uppercase tracking-wide text-panel-text-2">
-          Tone
-        </span>
+          {t("components.tone")}</span>
         {onLevel ? (
           <button
             type="button"

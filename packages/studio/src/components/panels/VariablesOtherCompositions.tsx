@@ -20,6 +20,7 @@ import {
   mergeDeclarationEdit,
 } from "./VariablesDeclarationForm";
 import { RowAction } from "./VariablesRowAction";
+import { useT } from "../../i18n";
 
 function CompositionSection({
   group,
@@ -34,6 +35,7 @@ function CompositionSection({
   onSave: (path: string, decl: CompositionVariable) => void;
   onRemove: (path: string, id: string) => void;
 }) {
+  const t = useT();
   return (
     <div className="space-y-1.5">
       <p
@@ -56,13 +58,13 @@ function CompositionSection({
               </span>
               <span className="ml-auto flex items-center gap-1">
                 <RowAction
-                  label="Edit"
-                  title="Edit declaration"
+                  label={t("components.edit")}
+                  title={t("components.edit-declaration")}
                   onClick={() => onToggleEdit(editing ? null : key)}
                 />
                 <RowAction
                   label="✕"
-                  title="Remove declaration"
+                  title={t("components.remove-declaration")}
                   danger
                   onClick={() => onRemove(group.path, decl.id)}
                 />

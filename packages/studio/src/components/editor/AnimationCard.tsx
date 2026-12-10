@@ -20,6 +20,7 @@ import {
   BOOLEAN_PROPS,
 } from "./AnimationCardParts";
 import type { AnimationKeyframeTarget } from "../../hooks/gsapTweenSynth";
+import { useT } from "../../i18n";
 
 interface AnimationCardProps extends GsapAnimationEditCallbacks {
   animation: GsapAnimation;
@@ -59,6 +60,7 @@ export const AnimationCard = memo(function AnimationCard({
   onSetAllKeyframeEases,
   onUnroll,
 }: AnimationCardProps) {
+  const t = useT();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [addingProp, setAddingProp] = useState(false);
   const [addingFromProp, setAddingFromProp] = useState(false);
@@ -177,8 +179,7 @@ export const AnimationCard = memo(function AnimationCard({
       <div className="border-b border-neutral-800 pb-2">
         <div className="flex items-center gap-2 py-1.5">
           <span className="rounded-sm bg-neutral-800 px-1.5 py-0.5 text-[10px] font-medium text-neutral-400">
-            Position
-          </span>
+            {t("layout.position")}</span>
           <span className="text-[11px] text-neutral-500">
             x: {Math.round(Number(animation.properties.x ?? 0))}, y:{" "}
             {Math.round(Number(animation.properties.y ?? 0))}
@@ -334,7 +335,7 @@ export const AnimationCard = memo(function AnimationCard({
                 ) : (
                   <>
                     <SelectField
-                      label="Speed"
+                      label={t("components.speed")}
                       value={easeName.startsWith("custom(") ? "custom" : easeName}
                       options={[...SUPPORTED_EASES, "custom"]}
                       onChange={(next) => {
@@ -468,8 +469,7 @@ export const AnimationCard = memo(function AnimationCard({
                 className="ml-auto text-[11px] font-medium rounded-sm text-danger-ink transition-colors hover:bg-danger/15"
                 title="Remove this animation"
               >
-                Remove
-              </button>
+                {t("components.remove")}</button>
             </div>
           </div>
         </div>

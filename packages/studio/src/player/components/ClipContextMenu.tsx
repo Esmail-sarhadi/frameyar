@@ -12,6 +12,7 @@ import { menuClasses } from "../../components/ui/menuStyle";
 import { useTimelineEditContextOptional } from "../../contexts/TimelineEditContext";
 import { keyHint, useStudioKeys } from "./studioShortcuts";
 import { placeMenu, type MenuAnchor } from "../../components/ui/menuPosition";
+import { useT } from "../../i18n";
 
 function useMeasuredHeight(ref: RefObject<HTMLDivElement | null>, anchorKey: string): number {
   const [height, setHeight] = useState(0);
@@ -96,6 +97,7 @@ export const ClipContextMenu = memo(function ClipContextMenu({
   hostItems = [],
   splitShortcut,
 }: ClipContextMenuProps) {
+  const t = useT();
   const keys = useStudioKeys();
   const menuRef = useContextMenuDismiss(onClose);
   useMenuKeyboardNav(menuRef);
@@ -247,7 +249,7 @@ export const ClipContextMenu = memo(function ClipContextMenu({
         )}
       </div>
 
-      <div role="group" aria-label="Delete">
+      <div role="group" aria-label={t("common.delete")}>
         <button
           type="button"
           role="menuitem"
@@ -257,7 +259,7 @@ export const ClipContextMenu = memo(function ClipContextMenu({
             onClose();
           }}
         >
-          <span>Delete</span>
+          <span>{t("common.delete")}</span>
           <span className="text-neutral-500 text-[10px] ml-3">
             {keyHint("deleteSelectedAlt", keys)}
           </span>

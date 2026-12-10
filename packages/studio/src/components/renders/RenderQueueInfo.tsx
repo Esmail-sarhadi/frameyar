@@ -1,4 +1,5 @@
 import type { RenderJob } from "./useRenderQueue";
+import { useT } from "../../i18n";
 
 function formatDuration(ms: number): string {
   if (ms < 1000) return `${ms}ms`;
@@ -14,6 +15,7 @@ function formatTimeAgo(timestamp: number): string {
 }
 
 export function RenderQueueInfo({ job }: { job: RenderJob }) {
+  const t = useT();
   const isRendering = job.status === "rendering";
   return (
     <div className="flex-1 min-w-0">
@@ -50,7 +52,7 @@ export function RenderQueueInfo({ job }: { job: RenderJob }) {
         <span className="text-step-9 text-danger-ink mt-0.5 block">{job.error}</span>
       )}
       {job.status === "cancelled" && (
-        <span className="text-step-9 text-text-4 mt-0.5 block">Cancelled</span>
+        <span className="text-step-9 text-text-4 mt-0.5 block">{t("common.cancelled")}</span>
       )}
 
       {!isRendering && (

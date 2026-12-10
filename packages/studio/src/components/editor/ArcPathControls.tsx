@@ -3,6 +3,7 @@ import type { ArcPathConfig, ArcPathSegment } from "@hyperframes/core/gsap-parse
 import { SliderControl } from "./propertyPanelPrimitives";
 import { LABEL } from "./propertyPanelHelpers";
 import { P } from "./panelTokens";
+import { useT } from "../../i18n";
 
 interface ArcPathControlsProps {
   arcPath: ArcPathConfig;
@@ -21,6 +22,7 @@ export const ArcPathControls = memo(function ArcPathControls({
   onToggleAutoRotate,
   disabled,
 }: ArcPathControlsProps) {
+  const t = useT();
   const handleToggle = useCallback(() => {
     onToggle(!arcPath.enabled);
   }, [arcPath.enabled, onToggle]);
@@ -114,8 +116,7 @@ export const ArcPathControls = memo(function ArcPathControls({
                     className="text-[9px] font-medium text-neutral-500 transition-colors hover:text-neutral-300"
                     title="Reset to auto-generated control points"
                   >
-                    Reset
-                  </button>
+                    {t("common.reset")}</button>
                 )}
               </div>
               <SliderControl

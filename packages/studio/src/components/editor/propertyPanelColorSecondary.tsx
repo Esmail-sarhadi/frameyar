@@ -13,6 +13,7 @@ import {
   readColorGradingFramePixels,
   sampleColorGradingSecondary,
 } from "./colorGradingFrameAnalysis";
+import { useT } from "../../i18n";
 
 type Secondaries = readonly NormalizedHfColorGradingSecondary[];
 
@@ -71,6 +72,7 @@ export function PropertyPanelColorSecondary({
   captureFrame: () => Promise<ColorGradingCapturedFrame | null>;
   onCommit: (secondaries: Secondaries) => void;
 }) {
+  const t = useT();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [sampleFrame, setSampleFrame] = useState<ColorGradingCapturedFrame | null>(null);
   const [samplePixels, setSamplePixels] = useState<Uint8ClampedArray | null>(null);
@@ -223,8 +225,7 @@ export function PropertyPanelColorSecondary({
                   onClick={() => setShowMatte(false)}
                   className={!showMatte ? "text-accent-ink" : "text-panel-text-4"}
                 >
-                  Source
-                </button>
+                  {t("components.source-2")}</button>
                 <button
                   type="button"
                   aria-pressed={showMatte}
@@ -278,7 +279,7 @@ export function PropertyPanelColorSecondary({
             Qualifier
           </div>
           <FlatSlider
-            label="Hue"
+            label={t("color.hue")}
             value={selected.key.hue.center}
             min={SECONDARY_CAPABILITIES.hue.center.min}
             max={HUE_CENTER_MAX}

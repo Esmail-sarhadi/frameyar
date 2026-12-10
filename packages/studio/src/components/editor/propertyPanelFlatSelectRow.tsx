@@ -5,6 +5,7 @@ import {
   VALUE_TIER_VALUE_CLASS,
   type PropertyValueTier,
 } from "./propertyPanelValueTier";
+import { useT } from "../../i18n";
 
 /* ------------------------------------------------------------------ */
 /*  FlatSelectRow — label/value row backed by a native <select>        */
@@ -33,6 +34,7 @@ export function FlatSelectRow({
   onChange: (nextValue: string) => void;
   onReset?: () => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const trackName = ariaLabel || label;
   const normalizedOptions = options.map((option) =>
@@ -90,7 +92,7 @@ export function FlatSelectRow({
           <button
             type="button"
             data-flat-select-reset="true"
-            title="Remove and fall back to default"
+            title={t("components.remove-and-fall-back-to-default")}
             disabled={disabled}
             onClick={() => {
               track("button", `Reset ${trackName}`);

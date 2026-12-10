@@ -8,6 +8,7 @@ import { ColorField } from "./propertyPanelColor";
 import { FontFamilyField } from "./propertyPanelFont";
 import { PromotableControl } from "./PromotableControl";
 import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
+import { useT } from "../../i18n";
 
 /* ------------------------------------------------------------------ */
 /*  Text helpers (used only by text section components)                */
@@ -183,13 +184,14 @@ function FontWeightField({
   fontFamily?: string;
   onCommit: (nextValue: string) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const options = fontFamily ? detectAvailableWeights(fontFamily) : ALL_WEIGHTS;
   const displayOptions = value && !options.includes(value) ? [value, ...options] : options;
   return (
     <div className={FIELD}>
       <div className="flex min-w-0 items-center gap-3">
-        <span className="shrink-0 text-[11px] font-medium text-neutral-500">Weight</span>
+        <span className="shrink-0 text-[11px] font-medium text-neutral-500">{t("components.weight")}</span>
         <select
           value={value}
           disabled={disabled}
@@ -221,6 +223,7 @@ function AdvancedTextControls({
   disabled?: boolean;
   onCommit: (property: string, value: string) => void;
 }) {
+  const t = useT();
   return (
     <div className="space-y-4">
       <div className={RESPONSIVE_GRID}>
@@ -258,7 +261,7 @@ function AdvancedTextControls({
       </div>
       <div className={RESPONSIVE_GRID}>
         <SelectField
-          label="Align"
+          label={t("layout.align")}
           value={getTextStyleValue(field, inheritedStyles, "text-align", "start")}
           disabled={disabled}
           onChange={(n) => onCommit("text-align", n)}
@@ -273,7 +276,7 @@ function AdvancedTextControls({
         />
       </div>
       <SelectField
-        label="Style"
+        label={t("captions.style")}
         value={getTextStyleValue(field, inheritedStyles, "font-style", "normal")}
         disabled={disabled}
         onChange={(n) => onCommit("font-style", n)}
@@ -306,6 +309,7 @@ function TextFieldEditor({
   onSetTextFieldStyle: (fieldKey: string, property: string, value: string) => void;
   onRemoveTextField: (fieldKey: string) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   return (
     <div className="space-y-3">
@@ -325,15 +329,14 @@ function TextFieldEditor({
             }}
             className="inline-flex h-7 shrink-0 items-center rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 text-[11px] font-medium text-neutral-300 transition-colors hover:border-neutral-600 hover:text-text-0"
           >
-            Remove
-          </button>
+            {t("components.remove")}</button>
         )}
       </div>
       <PromotableControl channel={{ kind: "text" }} enabled={field.source === "self"}>
         {({ value, onCommit }) => (
           <TextAreaField
             key={field.key}
-            label="Content"
+            label={t("components.content")}
             value={value ?? field.value}
             disabled={false}
             autoFocus={showRemove}
@@ -347,7 +350,7 @@ function TextFieldEditor({
       >
         {({ value, onCommit }) => (
           <ColorField
-            label="Text color"
+            label={t("components.text-color")}
             value={value ?? getTextFieldColor(field, styles)}
             disabled={false}
             onCommit={onCommit ?? ((next) => onSetTextFieldStyle(field.key, "color", next))}
@@ -356,7 +359,7 @@ function TextFieldEditor({
       </PromotableControl>
       <div className={RESPONSIVE_GRID}>
         <MetricField
-          label="Size"
+          label={t("components.size")}
           value={field.computedStyles["font-size"] || styles["font-size"] || "16px"}
           disabled={false}
           liveCommit
@@ -420,6 +423,7 @@ export function TextSection({
    *  false so the legacy (non-flat) call site is unaffected. */
   hideOwnHeading?: boolean;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const hasTextControls = isTextEditableSelection(element);
   const [activeTextFieldKey, setActiveTextFieldKey] = useState<string | null>(
@@ -465,7 +469,7 @@ export function TextSection({
     <div className="space-y-4">
       <div className="grid gap-1.5">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-          <span className={LABEL}>Text layers</span>
+          <span className={LABEL}>{t("components.text-layers")}</span>
           <button
             type="button"
             onClick={() => {

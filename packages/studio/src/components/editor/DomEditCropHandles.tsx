@@ -35,6 +35,7 @@ import {
   afterStudioManualEditGestures,
   isStudioManualEditGestureActive,
 } from "./manualEditGesture";
+import { useT } from "../../i18n";
 
 interface CropGestureState {
   edge: CropEdge | "move";
@@ -301,6 +302,7 @@ export function DomEditCropHandles({
   overlayRect,
   onStyleCommit,
 }: DomEditCropHandlesProps) {
+  const t = useT();
   const gestureRef = useRef<CropGestureState | null>(null);
   const [dragging, setDragging] = useState(false);
   const [hotEdge, setHotEdge] = useState<CropEdge | null>(null);
@@ -569,7 +571,7 @@ export function DomEditCropHandles({
               key={edge}
               type="button"
               aria-label={`Crop ${edge}`}
-              title="Crop"
+              title={t("components.crop")}
               data-dom-edit-crop-handle="true"
               className="pointer-events-auto absolute flex items-center justify-center border-0 bg-transparent p-0"
               style={{

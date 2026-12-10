@@ -5,6 +5,7 @@ import { KeyframeNavigation } from "./KeyframeNavigation";
 import { formatPxMetricValue, parsePxMetricValue, RESPONSIVE_GRID } from "./propertyPanelHelpers";
 import { Transform3DCube, type CubePose } from "./Transform3DCube";
 import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
+import { useT } from "../../i18n";
 
 // translateZ only foreshortens under a perspective lens. Rather than hardcode one
 // (an arbitrary px value reads wrong at different canvas sizes), derive it from the
@@ -299,6 +300,7 @@ export function PropertyPanel3dTransform({
   onConvertToKeyframes,
   onLivePreviewProps,
 }: PropertyPanel3dTransformProps) {
+  const t = useT();
   // Expanded by default — the cube gizmo is the headline of this panel, so show
   // it up front rather than hiding it behind a collapsed header.
   const [collapsed, setCollapsed] = useState(false);
@@ -325,7 +327,7 @@ export function PropertyPanel3dTransform({
         aria-expanded={!collapsed}
         className="mb-2 flex w-full items-center justify-between text-[10px] font-medium uppercase tracking-wider text-neutral-600 hover:text-neutral-400 active:scale-[0.99]"
       >
-        <span>3D Transform</span>
+        <span>{t("components.3d-transform")}</span>
         <svg
           width="9"
           height="9"
@@ -371,7 +373,7 @@ export function PropertyPanel3dTransform({
             />
             <Transform3dField
               ctx={ctx}
-              label="Scale"
+              label={t("captions.scale")}
               prop="scale"
               scrub
               format={(v) => String(v)}

@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { copyTextToClipboard } from "../utils/clipboard";
 import { FrameyGlyph, type FrameyMood } from "./FrameyGlyph";
 import { Button, cn } from "./ui";
+import { useT } from "../i18n";
 
 // The desktop-app guide card under OpenInDesktopButton: Framey and three steps (download, install, open), all drawn
 // from one `Progress`.
@@ -238,6 +239,7 @@ function InstallStep({ progress }: CardProps) {
 }
 
 function OpenStep({ progress, projectDir, onOpen }: CardProps) {
+  const t = useT();
   const title = `Open ${projectDir?.split(/[\\/]/).filter(Boolean).pop() ?? "this project"}`;
   const folder = projectDir && <FolderPath dir={projectDir} />;
   if (progress.failed)
@@ -248,8 +250,7 @@ function OpenStep({ progress, projectDir, onOpen }: CardProps) {
         </p>
         {folder}
         <Button variant="primary" className="mt-2" loading={progress.opening} onClick={onOpen}>
-          Try again
-        </Button>
+          {t("components.try-again")}</Button>
       </Step>
     );
   const installed = isInstalled(progress);

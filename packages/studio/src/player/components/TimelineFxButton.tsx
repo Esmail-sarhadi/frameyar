@@ -24,6 +24,7 @@ import {
   useAuditionTransport,
   type AuditionSpan,
 } from "../../components/editor/useAuditionTransport.js";
+import { useT } from "../../i18n";
 
 /**
  * Naming a group is the moment the whole feature is explained.
@@ -70,6 +71,7 @@ function GroupNameDialog({
   onCancel: () => void;
   onConfirm: (label: string) => void;
 }) {
+  const t = useT();
   const [label, setLabel] = useState(defaultLabel ?? "Voiceover");
   const inputRef = useRef<HTMLInputElement | null>(null);
   // Focused on open so the name can be typed over without a second click —
@@ -129,8 +131,7 @@ function GroupNameDialog({
           className="rounded-sm border border-[var(--timeline-border-strong)] px-2 py-1 text-[10px] text-[var(--timeline-text-soft)] hover:bg-[var(--timeline-tick-major)]"
           onClick={onCancel}
         >
-          Cancel
-        </button>
+          {t("common.cancel")}</button>
         <button
           type="button"
           className="rounded-sm border border-[var(--timeline-accent)] bg-[var(--timeline-accent-button-bg)] px-2 py-1 text-[10px] font-semibold text-[var(--timeline-accent)] hover:bg-[var(--timeline-accent-hover)]"
@@ -189,6 +190,7 @@ interface TimelineFxButtonGroupPointerProps {
 type TimelineFxButtonProps = TimelineFxButtonChainProps | TimelineFxButtonGroupPointerProps;
 
 export function TimelineFxButton(props: TimelineFxButtonProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
@@ -254,7 +256,7 @@ export function TimelineFxButton(props: TimelineFxButtonProps) {
         tabIndex={-1}
         ref={buttonRef}
         aria-label={nodeCount > 0 ? `Effects: ${nodeCount} applied` : "Effects"}
-        title="Effects"
+        title={t("effects.effects")}
         className={`flex h-6 items-center justify-center gap-0.5 rounded border-0 bg-transparent px-1 text-[10px] font-semibold transition-colors ${
           open || nodeCount > 0
             ? "text-[var(--timeline-accent)]"

@@ -5,6 +5,7 @@ import type { DomEditSelection } from "./domEditingTypes";
 
 /** The action buttons in the inspector header: visibility, Ungroup (groups only), copy, clear. */
 import { keyHint, useStudioKeys } from "../../player/components/studioShortcuts";
+import { useT } from "../../i18n";
 
 export function InspectorHeaderActions({
   element,
@@ -27,6 +28,7 @@ export function InspectorHeaderActions({
   visibilityLabel?: string;
   onToggleHidden?: (id: string, hidden: boolean) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   return (
     <div className="flex items-center gap-1">
@@ -58,8 +60,7 @@ export function InspectorHeaderActions({
           title={`Ungroup (${keyHint("ungroup", useStudioKeys())})`}
           className="flex h-6 items-center rounded-sm px-2 text-[11px] font-medium text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-neutral-200"
         >
-          Ungroup
-        </button>
+          {t("components.ungroup")}</button>
       )}
       <button
         type="button"
@@ -88,7 +89,7 @@ export function InspectorHeaderActions({
       </button>
       <button
         type="button"
-        aria-label="Clear selection"
+        aria-label={t("common.clearSelection")}
         onClick={() => {
           track("button", "Clear selection");
           onClear();

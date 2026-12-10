@@ -12,6 +12,7 @@ import {
   type ContextMenuState,
   type InlineInputState,
 } from "./FileTreeNodes";
+import { useT } from "../../i18n";
 
 // ── Types ──
 
@@ -44,6 +45,7 @@ export const FileTree = memo(function FileTree({
   onImportFiles,
   lintFindingsByFile,
 }: FileTreeProps) {
+  const t = useT();
   const tree = useMemo(() => buildTree(files), [files]);
   const children = useMemo(() => sortChildren(tree.children), [tree]);
 
@@ -243,16 +245,16 @@ export const FileTree = memo(function FileTree({
             <button
               onClick={() => handleNewFile("")}
               className="p-1.5 rounded-sm hover:bg-neutral-800 text-neutral-600 hover:text-neutral-400 active:scale-[0.97] transition-colors"
-              title="New File"
-              aria-label="New File"
+              title={t("components.new-file")}
+              aria-label={t("components.new-file")}
             >
               <Plus size={12} weight="bold" />
             </button>
             <button
               onClick={() => handleNewFolder("")}
               className="p-1.5 rounded-sm hover:bg-neutral-800 text-neutral-600 hover:text-neutral-400 active:scale-[0.97] transition-colors"
-              title="New Folder"
-              aria-label="New Folder"
+              title={t("components.new-folder")}
+              aria-label={t("components.new-folder")}
             >
               <FolderSimplePlus size={12} weight="duotone" />
             </button>

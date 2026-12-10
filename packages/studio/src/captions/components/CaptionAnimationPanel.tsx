@@ -62,6 +62,7 @@ const EASE_PRESETS = [
 ];
 
 import { Section, Row, inputCls, NumberField } from "./shared";
+import { useT } from "../../i18n";
 
 // Animation edits currently mutate only the in-memory model: they are not
 // applied to the preview and not serialized by buildOverrides, so tuning them
@@ -90,6 +91,7 @@ function AnimationPhase({
   disabled,
   onChange,
 }: AnimationPhaseProps) {
+  const t = useT();
   const preset = animation?.preset ?? "none";
   const duration = animation?.duration ?? 0.2;
   const ease = animation?.ease ?? "power2.out";
@@ -98,7 +100,7 @@ function AnimationPhase({
 
   return (
     <Section label={label}>
-      <Row label="Preset">
+      <Row label={t("captions.preset")}>
         <select
           value={preset}
           disabled={disabled}
@@ -114,7 +116,7 @@ function AnimationPhase({
         </select>
       </Row>
 
-      <Row label="Duration">
+      <Row label={t("captions.duration")}>
         <NumberField
           value={duration}
           step={0.05}
@@ -186,6 +188,7 @@ function AnimationPhase({
 // ---------------------------------------------------------------------------
 
 export const CaptionAnimationPanel = memo(function CaptionAnimationPanel() {
+  const t = useT();
   const model = useCaptionStore((s) => s.model);
   const selectedGroupId = useCaptionStore((s) => s.selectedGroupId);
   const selectedSegmentIds = useCaptionStore((s) => s.selectedSegmentIds);
@@ -277,7 +280,7 @@ export const CaptionAnimationPanel = memo(function CaptionAnimationPanel() {
         />
 
         <AnimationPhase
-          label="Exit"
+          label={t("captions.exit")}
           presets={EXIT_PRESETS}
           animation={animation.exit}
           disabled={gated}

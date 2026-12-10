@@ -24,6 +24,7 @@ import {
 import { GpuEncodingToggle } from "./GpuEncodingToggle";
 import { GifLoopInput, isInvalidGifLoop } from "./GifLoopInput";
 import { trackStudioEvent } from "../../utils/studioTelemetry";
+import { useT } from "../../i18n";
 
 export interface CompositionDimensions {
   width: number;
@@ -284,6 +285,7 @@ function FormatExportButton({
   ffmpegChecking: boolean;
   onRecheckFfmpeg: () => void;
 }) {
+  const t = useT();
   const persisted = getPersistedRenderSettings();
   const [format, setFormat] = useState<"mp4" | "webm" | "mov" | "gif">(persisted.format);
   const [quality, setQuality] = useState<"draft" | "standard" | "high">(persisted.quality);
@@ -362,9 +364,9 @@ function FormatExportButton({
         </div>
         {showQuality && (
           <div className="flex flex-col gap-1">
-            <span className="text-step-10 text-text-4">Quality</span>
+            <span className="text-step-10 text-text-4">{t("media.quality")}</span>
             <Select
-              label="Quality"
+              label={t("media.quality")}
               value={quality}
               options={QUALITY_OPTIONS}
               disabled={isRendering}
@@ -444,6 +446,7 @@ export const RenderQueue = memo(function RenderQueue({
   ffmpegChecking,
   onRecheckFfmpeg,
 }: RenderQueueProps) {
+  const t = useT();
   const listRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom when new jobs are added.
@@ -511,8 +514,7 @@ export const RenderQueue = memo(function RenderQueue({
             <p className="text-step-10 text-danger-ink text-center">{loadError}</p>
             {onRetryLoad && (
               <Button size="sm" variant="secondary" onClick={onRetryLoad}>
-                Retry
-              </Button>
+                {t("common.retry")}</Button>
             )}
           </div>
         ) : jobs.length === 0 ? (

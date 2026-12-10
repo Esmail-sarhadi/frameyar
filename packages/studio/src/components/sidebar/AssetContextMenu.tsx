@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { filename } from "./assetHelpers";
 import { menuClasses } from "../ui/menuStyle";
 import { isImeComposing } from "../../utils/imeComposition";
+import { useT } from "../../i18n";
 
 /** Reject names that would escape the asset directory or break paths. */
 function isValidAssetName(name: string): boolean {
@@ -28,6 +29,7 @@ export function ContextMenu({
   onRename?: (oldPath: string, newPath: string) => void;
   onAddAtPlayhead?: (path: string) => void;
 }) {
+  const t = useT();
   const menuRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x, y });
   const [mode, setMode] = useState<"menu" | "confirm-delete" | "rename">("menu");
@@ -141,8 +143,7 @@ export function ContextMenu({
             </button>
             {onRename && (
               <button role="menuitem" onClick={() => setMode("rename")} className={itemCls}>
-                Rename
-              </button>
+                {t("components.rename")}</button>
             )}
             {onDelete && (
               <button
@@ -150,8 +151,7 @@ export function ContextMenu({
                 onClick={() => setMode("confirm-delete")}
                 className={`${menuClasses.row} ${menuClasses.rowDanger} active:bg-neutral-700/70 transition-colors`}
               >
-                Delete
-              </button>
+                {t("common.delete")}</button>
             )}
           </>
         )}
@@ -191,14 +191,12 @@ export function ContextMenu({
                 onClick={() => setMode("menu")}
                 className="px-2 py-0.5 text-[10px] rounded-sm text-neutral-400 hover:text-neutral-200 transition-colors"
               >
-                Cancel
-              </button>
+                {t("common.cancel")}</button>
               <button
                 onClick={commitRename}
                 className="px-2 py-0.5 text-[10px] rounded-sm bg-accent hover:bg-accent-hover text-on-accent transition-colors"
               >
-                Rename
-              </button>
+                {t("components.rename")}</button>
             </div>
           </div>
         )}
@@ -216,6 +214,7 @@ function DeleteConfirm({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const t = useT();
   return (
     <div className="px-2 py-1.5 bg-danger/15 border-l-2 border-red-500 flex items-center justify-between gap-2">
       <span className="text-[10px] text-danger-ink truncate">Delete {name}?</span>
@@ -224,14 +223,12 @@ function DeleteConfirm({
           onClick={onConfirm}
           className="px-2 py-0.5 text-[10px] rounded-sm bg-danger text-on-danger hover:brightness-95 active:brightness-90 transition-colors"
         >
-          Delete
-        </button>
+          {t("common.delete")}</button>
         <button
           onClick={onCancel}
           className="px-2 py-0.5 text-[10px] rounded-sm text-neutral-400 hover:text-neutral-200 transition-colors"
         >
-          Cancel
-        </button>
+          {t("common.cancel")}</button>
       </div>
     </div>
   );

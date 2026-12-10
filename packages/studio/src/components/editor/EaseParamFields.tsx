@@ -7,6 +7,7 @@ import {
 } from "@hyperframes/core/wiggle-ease";
 import { roundToCenti } from "../../utils/rounding";
 import { MiniCurveSvg } from "./easeCurveSvg";
+import { useT } from "../../i18n";
 
 type Pts = [number, number, number, number];
 
@@ -196,6 +197,7 @@ export function WiggleField({
   config: WiggleEaseConfig;
   onCommit: (ease: string) => void;
 }) {
+  const t = useT();
   const amplitude = config.amplitude ?? WIGGLE_DEFAULT_AMPLITUDE[config.type];
   return (
     <div className="mt-1.5 flex items-center gap-2 px-0.5 text-[10px] text-neutral-400">
@@ -211,7 +213,7 @@ export function WiggleField({
         />
       </div>
       <div className="flex items-center gap-1">
-        <span aria-hidden="true">Type</span>
+        <span aria-hidden="true">{t("components.type")}</span>
         <select
           aria-label="Wiggle type"
           value={config.type}

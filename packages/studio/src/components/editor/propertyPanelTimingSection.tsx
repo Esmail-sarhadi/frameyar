@@ -3,6 +3,7 @@ import { Clock } from "../../icons/SystemIcons";
 import type { DomEditSelection } from "./domEditing";
 import { formatTimingValue, RESPONSIVE_GRID } from "./propertyPanelHelpers";
 import { MetricField, Section } from "./propertyPanelPrimitives";
+import { useT } from "../../i18n";
 
 export function parseTimingValue(input: string): number | null {
   const cleaned = input.replace(/s$/i, "").trim();
@@ -39,6 +40,7 @@ export function TimingSection({
   animations?: GsapAnimation[];
   onSetAttribute: (attr: string, value: string) => void | Promise<void>;
 }) {
+  const t = useT();
   const explicitStart = Number.parseFloat(element.dataAttributes.start ?? "0") || 0;
   const explicitDuration =
     Number.parseFloat(
@@ -77,7 +79,7 @@ export function TimingSection({
       </div>
       <div className="mt-3">
         <MetricField
-          label="Duration"
+          label={t("captions.duration")}
           value={formatTimingValue(duration)}
           onCommit={commitDuration}
         />

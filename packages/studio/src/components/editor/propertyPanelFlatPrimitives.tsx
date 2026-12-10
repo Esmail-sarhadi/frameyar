@@ -8,6 +8,7 @@ import {
   VALUE_TIER_VALUE_CLASS,
   type PropertyValueTier,
 } from "./propertyPanelValueTier";
+import { useT } from "../../i18n";
 
 export const FLAT_PREVIEW_GRID = "grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-1";
 
@@ -42,6 +43,7 @@ export function FlatRow({
   onCommit: (nextValue: string) => void | Promise<unknown>;
   onReset?: () => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   return (
     <div className="group flex min-h-[30px] items-center justify-between gap-3" title={tooltip}>
@@ -72,7 +74,7 @@ export function FlatRow({
           <button
             type="button"
             data-flat-row-reset="true"
-            title="Remove and fall back to default"
+            title={t("components.remove-and-fall-back-to-default")}
             onClick={() => {
               track("button", `Reset ${label}`);
               onReset();
@@ -295,6 +297,7 @@ export function FlatSlider({
   /** Typed readout: return false to refuse the text, keep the field open, and mark it invalid. */
   onCommitText?: (text: string) => boolean | void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   // `draft` gives the knob instant, drag-local visual feedback. `onCommit` is
   // throttled (not debounced) to at most once per 40ms: a real drag fires
@@ -556,7 +559,7 @@ export function FlatSlider({
             <button
               type="button"
               data-flat-slider-reset="true"
-              title="Remove and fall back to default"
+              title={t("components.remove-and-fall-back-to-default")}
               disabled={disabled}
               onClick={() => {
                 track("button", `Reset ${label}`);

@@ -14,6 +14,7 @@ import {
   type AudioGainClip,
   type AudioGainMode,
 } from "./audioGainPlan";
+import { useT } from "../../i18n";
 
 type DialogMode = AudioGainMode | "loudness";
 
@@ -88,6 +89,7 @@ export function AudioGainDialog({
   elements: readonly TimelineElement[];
   onClose: () => void;
 }) {
+  const t = useT();
   const shell = useStudioShellContextOptional();
   const edit = useTimelineEditContextOptional();
   const sessionProjectId = usePlayerStore((s) => s.timelineProjectId);
@@ -195,8 +197,7 @@ export function AudioGainDialog({
             className="rounded px-3 py-1 text-neutral-300 hover:bg-neutral-800"
             onClick={onClose}
           >
-            Cancel
-          </button>
+            {t("common.cancel")}</button>
           <button
             type="button"
             disabled={!canApply}

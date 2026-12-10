@@ -6,6 +6,7 @@ import { resolveValueTier } from "./propertyPanelValueTier";
 import { PropertyPanel3dTransform } from "./propertyPanel3dTransform";
 import type { DomEditSelection } from "./domEditingTypes";
 import { usePreviewReadOnly, usePreviewReadOnlyReason } from "./previewReadOnlyContext";
+import { useT } from "../../i18n";
 
 type KeyframeEntry = Array<{
   percentage: number;
@@ -192,10 +193,11 @@ export function LayoutZIndexRow({
   styles: Record<string, string>;
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const zIndex = String(parseInt(styles["z-index"] || "auto", 10) || 0);
   return (
     <FlatRow
-      label="Z-index"
+      label={t("components.z-index")}
       value={zIndex}
       tier="default"
       onCommit={(next) => void onSetStyle("z-index", next)}
@@ -212,14 +214,14 @@ export function LayoutFlexBlock({
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
   disabled: boolean;
 }) {
+  const t = useT();
   const isFlex = styles.display === "flex" || styles.display === "inline-flex";
   if (!isFlex) return null;
   const direction = styles["flex-direction"] || "row";
   return (
     <div className="border-l-2 border-panel-border-input py-0.5 pl-[10px]">
       <div className="mb-[3px] text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-        Flex
-      </div>
+        {t("components.flex")}</div>
       <FlatSegmentedRow
         label="Direction"
         options={[
@@ -230,7 +232,7 @@ export function LayoutFlexBlock({
         onChange={(next) => void onSetStyle("flex-direction", next)}
       />
       <FlatSelectRow
-        label="Justify"
+        label={t("components.justify")}
         value={styles["justify-content"] || "flex-start"}
         tier={resolveValueTier(styles["justify-content"], "flex-start")}
         disabled={disabled}
@@ -245,7 +247,7 @@ export function LayoutFlexBlock({
         onChange={(next) => void onSetStyle("justify-content", next)}
       />
       <FlatSelectRow
-        label="Align"
+        label={t("layout.align")}
         value={styles["align-items"] || "stretch"}
         tier={resolveValueTier(styles["align-items"], "stretch")}
         disabled={disabled}
@@ -253,7 +255,7 @@ export function LayoutFlexBlock({
         onChange={(next) => void onSetStyle("align-items", next)}
       />
       <FlatRow
-        label="Gap"
+        label={t("components.gap")}
         value={styles.gap ?? "0px"}
         tier={resolveValueTier(styles.gap, "0px")}
         disabled={disabled}
@@ -305,11 +307,11 @@ export function LayoutTransform3DBlock({
   onConvertToKeyframes?: (animId: string, duration?: number) => void;
   onLivePreviewProps?: (element: DomEditSelection, props: Record<string, number>) => void;
 }) {
+  const t = useT();
   return (
     <div className="border-t border-panel-hairline pt-2.5">
       <div className="mb-[3px] text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-        3D Transform
-      </div>
+        {t("components.3d-transform")}</div>
       <PropertyPanel3dTransform
         gsapRuntimeValues={gsapRuntimeValues}
         gsapAnimId={gsapAnimId}

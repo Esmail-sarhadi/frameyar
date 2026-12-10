@@ -13,6 +13,7 @@ import { useDomEditSelectionContext } from "../../contexts/DomEditContext";
 import type { BlockPreviewInfo } from "../sidebar/BlocksTab";
 import type { GestureRecordingState } from "../editor/GestureRecordControl";
 import type { ReactNode } from "react";
+import { useT } from "../../i18n";
 
 export interface PreviewOverlaysProps {
   shouldShowMotionPath: boolean;
@@ -32,6 +33,7 @@ export function PreviewOverlays({
   isGestureRecording,
   gestureOverlay,
 }: PreviewOverlaysProps) {
+  const t = useT();
   const { activeCompPath, previewIframeRef } = useStudioShellContext();
   const { captionEditMode, compositionLoading, isPlaying } = useStudioPlaybackContext();
   const compositionDimensions = useCompositionDimensions(previewIframeRef);
@@ -98,8 +100,7 @@ export function PreviewOverlays({
             onClick={exitCaptionMode}
             className="rounded-sm text-2xs text-neutral-400 underline underline-offset-2 hover:text-neutral-100 focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-studio-accent"
           >
-            Exit
-          </button>
+            {t("captions.exit")}</button>
         </div>
         {captionSyncError && (
           <div
@@ -112,12 +113,11 @@ export function PreviewOverlays({
               onClick={() => useCaptionStore.getState().retrySave?.()}
               className="rounded-sm text-2xs text-red-100 underline underline-offset-2 hover:text-white"
             >
-              Retry
-            </button>
+              {t("common.retry")}</button>
             <button
               type="button"
               onClick={() => useCaptionStore.getState().setSyncError(null)}
-              aria-label="Dismiss"
+              aria-label={t("common.dismiss")}
               className="rounded-sm px-0.5 text-2xs text-red-300/70 hover:text-red-100"
             >
               ✕

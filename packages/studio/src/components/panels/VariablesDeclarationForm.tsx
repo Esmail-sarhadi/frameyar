@@ -7,6 +7,7 @@
 import { useState } from "react";
 import type { CompositionVariable, CompositionVariableType } from "@hyperframes/sdk";
 import { variableDefaultText, VARIABLES_INPUT_CLASS } from "./VariablesValueControls";
+import { useT } from "../../i18n";
 
 const VARIABLE_TYPES: CompositionVariableType[] = [
   "string",
@@ -226,6 +227,7 @@ export function DeclarationForm({
   onSubmit: (decl: CompositionVariable) => void;
   onCancel: () => void;
 }) {
+  const t = useT();
   const [draft, setDraft] = useState<DeclarationDraft>(initial);
   const [error, setError] = useState<string | null>(null);
   const editingExisting = initial.id.length > 0;
@@ -265,7 +267,7 @@ export function DeclarationForm({
         </Field>
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <Field label="Type">
+        <Field label={t("components.type")}>
           <select
             value={draft.type}
             onChange={(e) => {
@@ -324,8 +326,7 @@ export function DeclarationForm({
           onClick={onCancel}
           className="h-6 rounded-sm px-2 text-[10px] text-neutral-500 hover:text-neutral-300"
         >
-          Cancel
-        </button>
+          {t("common.cancel")}</button>
         <button
           type="button"
           onClick={submit}

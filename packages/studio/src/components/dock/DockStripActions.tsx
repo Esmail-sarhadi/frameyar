@@ -4,7 +4,7 @@ import type { IDockviewHeaderActionsProps } from "dockview-react";
 import { IconButton, Menu, MenuCheckboxItem, MenuItem, MenuSeparator } from "../ui";
 import { useDockLayoutStore } from "./dockLayoutStore";
 import { PANEL_DEFINITIONS, isPanelId, panelTitle, panelsInZone } from "./panelRegistry";
-import { useStudioLocale } from "../../i18n";
+import { useStudioLocale, useT } from "../../i18n";
 
 /** Panel menu, maximise and close group, drawn on the active group's strip only. */
 export function DockStripActions({
@@ -13,6 +13,7 @@ export function DockStripActions({
   panels,
   isGroupActive,
 }: IDockviewHeaderActionsProps) {
+  const t = useT();
   const subscribe = useCallback(
     (onChange: () => void) => {
       const subscription = containerApi.onDidMaximizedGroupChange(onChange);
@@ -46,7 +47,7 @@ export function DockStripActions({
           </MenuCheckboxItem>
         ))}
         <MenuSeparator />
-        <MenuItem onClick={resetLayout}>Reset layout</MenuItem>
+        <MenuItem onClick={resetLayout}>{t("components.reset-layout")}</MenuItem>
       </Menu>
       <IconButton
         size="sm"

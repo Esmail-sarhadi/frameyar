@@ -1,4 +1,5 @@
 import { ADD_METHODS, ADD_METHOD_LABELS, METHOD_TOOLTIPS } from "./gsapAnimationConstants";
+import { useT } from "../../i18n";
 
 const STYLES = {
   classic: {
@@ -28,6 +29,7 @@ export function GsapAddAnimationControl({
   track: (control: string, name: string) => void;
   variant: keyof typeof STYLES;
 }) {
+  const t = useT();
   const styles = STYLES[variant];
 
   return (
@@ -50,8 +52,7 @@ export function GsapAddAnimationControl({
             </button>
           ))}
           <button type="button" onClick={() => setOpen(false)} className={styles.cancel}>
-            Cancel
-          </button>
+            {t("common.cancel")}</button>
         </div>
       ) : (
         <button

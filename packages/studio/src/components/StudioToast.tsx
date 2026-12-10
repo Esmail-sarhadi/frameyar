@@ -1,5 +1,6 @@
 import { X } from "../icons/SystemIcons";
 import { toastPersists } from "../hooks/useToast";
+import { useT } from "../i18n";
 
 interface StudioToastProps {
   message: string;
@@ -8,6 +9,7 @@ interface StudioToastProps {
 }
 
 export function StudioToast({ message, tone, onDismiss }: StudioToastProps) {
+  const t = useT();
   const persists = toastPersists(tone);
   return (
     <div
@@ -24,7 +26,7 @@ export function StudioToast({ message, tone, onDismiss }: StudioToastProps) {
           type="button"
           onClick={onDismiss}
           className="relative ml-2 grid h-9 w-9 shrink-0 place-items-center rounded-full text-bg-0/72 transition-[background-color,color,scale] duration-hover ease-out hover:bg-bg-0/16 hover:text-bg-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg-0 active:scale-[0.96]"
-          aria-label="Dismiss"
+          aria-label={t("common.dismiss")}
         >
           <X size={14} />
         </button>

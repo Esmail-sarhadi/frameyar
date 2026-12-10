@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Button } from "../ui";
 import { useMountEffect } from "../../hooks/useMountEffect";
 import { reconnectChoices, confirmReconnect } from "./localShareClient";
+import { useT } from "../../i18n";
 
 type Choices = Awaited<ReturnType<typeof reconnectChoices>>;
 type Props = { token: string; space: string; onCancel: () => void; onConnected: () => void };
 
 export function ReconnectProject({ token, space, onCancel, onConnected }: Props) {
+  const t = useT();
   const [choices, setChoices] = useState<Choices>([]);
   const [selected, setSelected] = useState("");
   const [confirmLocalFiles, setConfirmLocalFiles] = useState<string | null>(null);
@@ -87,8 +89,7 @@ export function ReconnectProject({ token, space, onCancel, onConnected }: Props)
         {confirmLocalFiles ? "Reconnect using local files" : "Confirm reconnect"}
       </Button>
       <Button variant="ghost" disabled={busy} onClick={onCancel}>
-        Cancel
-      </Button>
+        {t("common.cancel")}</Button>
     </div>
   );
 }

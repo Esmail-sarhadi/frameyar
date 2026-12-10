@@ -4,6 +4,7 @@ import type {
   ExternalFileChangeCoordinatorHandle,
 } from "../hooks/useExternalFileChangeCoordinator";
 import { useDialogBehavior } from "./ui/useDialogBehavior";
+import { useT } from "../i18n";
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -25,6 +26,7 @@ function ConflictReview({
   conflict: Extract<ExternalFileChangeBlockedState, { status: "conflict" }>;
   onClose: () => void;
 }) {
+  const t = useT();
   const containerRef = useRef<HTMLDivElement>(null);
   useDialogBehavior({ open: true, onClose, containerRef });
   const external = conflict.error.currentContent ?? "(The server did not return file contents.)";
@@ -54,8 +56,7 @@ function ConflictReview({
             </p>
           </div>
           <button type="button" onClick={onClose} className="rounded-sm px-2 py-1 text-neutral-400">
-            Close
-          </button>
+            {t("common.close")}</button>
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {[
@@ -106,6 +107,7 @@ function FailedDraftReview({
   content: string;
   onClose: () => void;
 }) {
+  const t = useT();
   const containerRef = useRef<HTMLDivElement>(null);
   useDialogBehavior({ open: true, onClose, containerRef });
   return (
@@ -132,8 +134,7 @@ function FailedDraftReview({
             </p>
           </div>
           <button type="button" onClick={onClose} className="rounded-sm px-2 py-1 text-neutral-400">
-            Close
-          </button>
+            {t("common.close")}</button>
         </div>
         <div className="mt-4 flex justify-end gap-2">
           <button

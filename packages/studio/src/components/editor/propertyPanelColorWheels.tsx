@@ -8,6 +8,7 @@ import { RotateCcw } from "../../icons/SystemIcons";
 import { clampNumber } from "../../utils/studioHelpers";
 import { GradingNumberField } from "./propertyPanelGradingNumberField";
 import { useInspectorGestureDraft } from "./useInspectorGestureTransaction";
+import { useT } from "../../i18n";
 
 const WHEELS: ReadonlyArray<{ key: HfColorGradingWheelKey; label: string }> = [
   { key: "shadows", label: "Shadows" },
@@ -119,6 +120,7 @@ function TonalWheel({
   onCancel: () => void;
   onReset: () => void;
 }) {
+  const t = useT();
   const pointerIdRef = useRef<number | null>(null);
   const hueRadians = (wheel.hue * Math.PI) / 180;
   const thumbLeft = 50 + Math.cos(hueRadians) * wheel.amount * 46;
@@ -242,7 +244,7 @@ function TonalWheel({
       />
       <div className="grid grid-cols-3 gap-1">
         <GradingNumberField
-          label="Hue"
+          label={t("color.hue")}
           value={wheel.hue}
           min={WHEEL_CONTROLS.hue.min}
           max={HUE_MAX}
@@ -255,7 +257,7 @@ function TonalWheel({
           onCancel={onCancel}
         />
         <GradingNumberField
-          label="Amount"
+          label={t("components.amount")}
           value={wheel.amount * PERCENT_SCALE}
           min={WHEEL_CONTROLS.amount.min * PERCENT_SCALE}
           max={WHEEL_CONTROLS.amount.max * PERCENT_SCALE}

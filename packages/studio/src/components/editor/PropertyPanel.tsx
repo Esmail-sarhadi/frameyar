@@ -43,6 +43,7 @@ import {
 import { DesignPanelInputProvider } from "../../contexts/DesignPanelInputContext";
 import { isAudioDomElement } from "../../utils/timelineInspector";
 import { useManualEditDisabledFlags } from "./previewReadOnlyContext";
+import { useT } from "../../i18n";
 
 // Re-export helpers that external consumers import from this module
 export {
@@ -60,6 +61,7 @@ export {
 
 // fallow-ignore-next-line complexity
 export const PropertyPanel = memo(function PropertyPanel(props: PropertyPanelProps) {
+  const t = useT();
   const {
     projectId,
     assets,
@@ -531,7 +533,7 @@ export const PropertyPanel = memo(function PropertyPanel(props: PropertyPanelPro
                 Stacking
               </div>
               <MetricField
-                label="Z-index"
+                label={t("components.z-index")}
                 value={String(parseInt(styles["z-index"] || "auto", 10) || 0)}
                 scrub
                 onCommit={(next) => onSetStyle("z-index", next)}

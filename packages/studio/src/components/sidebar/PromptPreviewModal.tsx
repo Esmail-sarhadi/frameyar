@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { isMacPlatform } from "@hyperframes/core/key-combo";
 import { useDialogBehavior } from "../ui/useDialogBehavior";
+import { useT } from "../../i18n";
 
 export function PromptPreviewModal({
   title,
@@ -11,6 +12,7 @@ export function PromptPreviewModal({
   prompt: string;
   onClose: () => void;
 }) {
+  const t = useT();
   const [value, setValue] = useState(prompt);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [entered, setEntered] = useState(false);
@@ -63,11 +65,11 @@ export function PromptPreviewModal({
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-800/60">
           <div>
-            <h3 className="text-sm font-medium text-neutral-200">Ask agent</h3>
+            <h3 className="text-sm font-medium text-neutral-200">{t("components.ask-agent")}</h3>
             <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
           </div>
           <button
-            aria-label="Close"
+            aria-label={t("common.close")}
             className="p-1 rounded-md text-neutral-500 hover:text-neutral-300 hover:bg-neutral-800/50 active:scale-[0.95]"
             onClick={onClose}
           >

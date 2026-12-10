@@ -37,6 +37,7 @@ import { parseGainInput, parseRateInput, parseSecondsInput } from "./audioInspec
 import type { CommitDomAttributeBatch } from "../../hooks/domEditCommitTypes";
 import { commitCutout, commitHasAudioToggle, commitMutedToggle } from "./mediaAudioEdits";
 import { authoredSrcPath } from "../../player/components/thumbnailUtils";
+import { useT } from "../../i18n";
 
 // fallow-ignore-next-line complexity
 export function FlatMediaSection({
@@ -77,6 +78,7 @@ export function FlatMediaSection({
     },
   ) => Promise<BackgroundRemovalResult>;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const isVideo = element.tagName === "video";
   const isAudio = element.tagName === "audio";
@@ -183,7 +185,7 @@ export function FlatMediaSection({
         <div className="ml-px border-l-2 border-panel-border-input py-1 pl-[10px]">
           <div className="flex min-h-6 items-center justify-between">
             <span className="flex items-baseline gap-[7px]">
-              <span className="text-[11px] font-semibold text-panel-text-1">Cutout</span>
+              <span className="text-[11px] font-semibold text-panel-text-1">{t("components.cutout")}</span>
               <span className="font-mono text-[9px] text-panel-text-4">
                 transparent {isVideo ? "WebM" : "PNG"}
               </span>
@@ -204,14 +206,14 @@ export function FlatMediaSection({
             </button>
           </div>
           <FlatSelectRow
-            label="Quality"
+            label={t("media.quality")}
             value={quality}
             options={["fast", "balanced", "best"]}
             tier="explicitDefault"
             onChange={(next) => setQuality(next as typeof quality)}
           />
           {isVideo && (
-            <FlatToggle label="BG plate" checked={createPlate} onChange={setCreatePlate} />
+            <FlatToggle label={t("components.bg-plate")} checked={createPlate} onChange={setCreatePlate} />
           )}
           {removeProgress && (
             <div className="mt-1 space-y-1">
@@ -242,7 +244,7 @@ export function FlatMediaSection({
           >
             <div className="min-w-0 flex-1">
               <FlatSlider
-                label="Volume"
+                label={t("components.volume")}
                 value={audioGainToFaderPosition(gain)}
                 min={AUDIO_GAIN_FADER_MIN}
                 max={AUDIO_GAIN_FADER_MAX}
@@ -262,7 +264,7 @@ export function FlatMediaSection({
             </div>
             <AutomationToggle
               paramKey="volume"
-              label="Volume"
+              label={t("components.volume")}
               automated={Boolean(volumeAutomated)}
               onAutomate={onAutomateVolume ? () => onAutomateVolume() : undefined}
               onRemoveAutomation={
@@ -273,7 +275,7 @@ export function FlatMediaSection({
           <div className="flex items-center gap-1">
             <div className="min-w-0 flex-1">
               <FlatSlider
-                label="Speed"
+                label={t("components.speed")}
                 value={Math.round(toUnit(RATE_RANGE, playbackRate) * 1000)}
                 min={0}
                 max={1000}
@@ -298,7 +300,7 @@ export function FlatMediaSection({
             </div>
             <AutomationToggle
               paramKey="rate"
-              label="Speed"
+              label={t("components.speed")}
               automated={Boolean(rate?.automated)}
               onAutomate={rate ? () => rate.onAutomate() : undefined}
               onRemoveAutomation={rate ? () => rate.onRemoveAutomation() : undefined}
@@ -317,7 +319,7 @@ export function FlatMediaSection({
             />
           )}
           <FlatSlider
-            label="Media start"
+            label={t("components.media-start")}
             value={Math.round(mediaStart * 100)}
             min={0}
             max={mediaStartMax * 100}
@@ -340,18 +342,18 @@ export function FlatMediaSection({
             />
           )}
           <FlatToggle
-            label="Loop"
+            label={t("components.loop")}
             checked={hasLoop}
             onChange={(next) => void onSetHtmlAttribute("loop", next ? "true" : null)}
           />
           <FlatToggle
-            label="Muted"
+            label={t("components.muted")}
             checked={hasMuted}
             onChange={(next) => void commitMutedToggle(mediaEdit, next)}
           />
           {isVideo && (
             <FlatToggle
-              label="Has audio track"
+              label={t("components.has-audio-track")}
               checked={hasAudio}
               onChange={(next) => void commitHasAudioToggle(mediaEdit, next)}
             />
@@ -361,14 +363,14 @@ export function FlatMediaSection({
       {isVisualMedia && (
         <>
           <FlatSelectRow
-            label="Fit"
+            label={t("preview.fit")}
             value={objectFit}
             options={["contain", "cover", "fill", "none", "scale-down"]}
             tier={objectFit === "contain" ? "default" : "explicitCustom"}
             onChange={(next) => void onSetStyle("object-fit", next)}
           />
           <FlatSelectRow
-            label="Position"
+            label={t("layout.position")}
             value={objectPosition}
             options={[
               "center",

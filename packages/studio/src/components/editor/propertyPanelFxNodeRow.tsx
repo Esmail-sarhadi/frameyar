@@ -25,6 +25,7 @@ import { trackNodeBypassed } from "./audioFxTelemetry.js";
 import { getAudioFxProfile } from "@hyperframes/core/audio-fx-profiles";
 import { FX_FAMILY_TYPE, fxFamilyOf, fxFamilyTint } from "./propertyPanelFxFamily.js";
 import { FxNodeOpenBody } from "./propertyPanelFxNodeOpenBody.js";
+import { useT } from "../../i18n";
 
 /**
  * The one control that carries the module, if it has one.
@@ -172,6 +173,7 @@ function FxNodeHeader({
   onMove(delta: number): void;
   onRemove(): void;
 }) {
+  const t = useT();
   return (
     <div className="hf-fx-node-head flex min-h-7 items-center gap-1 px-1.5">
       {/* Two digits, because a rack reads as a path when its steps are numbered
@@ -204,13 +206,13 @@ function FxNodeHeader({
         {bypassed ? "Off" : "On"}
       </button>
       <FxMoveButton
-        label="Move up"
+        label={t("components.move-up")}
         glyph="&uarr;"
         disabled={Boolean(disabled) || first}
         onClick={() => onMove(-1)}
       />
       <FxMoveButton
-        label="Move down"
+        label={t("components.move-down")}
         glyph="&darr;"
         disabled={Boolean(disabled) || last}
         onClick={() => onMove(1)}
@@ -218,7 +220,7 @@ function FxNodeHeader({
       <button
         type="button"
         className="hf-fx-remove px-1 font-mono text-[11px] text-panel-text-2 hover:text-danger-ink disabled:opacity-40"
-        title="Remove"
+        title={t("components.remove")}
         disabled={disabled}
         onClick={onRemove}
       >

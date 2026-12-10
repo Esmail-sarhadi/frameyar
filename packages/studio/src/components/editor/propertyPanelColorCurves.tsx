@@ -14,6 +14,7 @@ import {
 } from "./propertyPanelColorCurveGraph";
 import { GradingNumberField } from "./propertyPanelGradingNumberField";
 import { useInspectorGestureDraft } from "./useInspectorGestureTransaction";
+import { useT } from "../../i18n";
 
 export type { ColorCurveValues } from "./propertyPanelColorCurveGraph";
 
@@ -28,6 +29,7 @@ export function ColorCurves({
   onPreview: (value: ColorCurveValues) => void;
   onCommit: (value: ColorCurveValues) => void;
 }) {
+  const t = useT();
   const [activeKey, setActiveKey] = useState<CurveTab["key"]>("master");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { draft, setDraft, transaction } = useInspectorGestureDraft({
@@ -161,8 +163,7 @@ export function ColorCurves({
               onClick={deleteSelected}
               className="pb-0.5 text-[9px] text-panel-text-4 hover:text-panel-text-1 disabled:opacity-30"
             >
-              Delete
-            </button>
+              {t("common.delete")}</button>
           </>
         ) : (
           <span className="flex-1 text-[9px] text-panel-text-5">

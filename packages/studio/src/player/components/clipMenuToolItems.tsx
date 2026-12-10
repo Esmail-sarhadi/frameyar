@@ -16,6 +16,7 @@ import {
 } from "./clipToolAttrs";
 import { useClipToolState } from "./useClipToolState";
 import { menuClasses } from "../../components/ui/menuStyle";
+import { useT } from "../../i18n";
 
 export type ClipMenuToolGroup = "time" | "sound" | "picture";
 
@@ -249,6 +250,7 @@ export function ClipMenuToolItems(props: ClipMenuToolItemsProps) {
 }
 
 function ClipMenuAttributeItems({ group, element, onClose }: ClipMenuToolItemsProps) {
+  const t = useT();
   const { onSetElementAttributeQuiet, onSetElementAttributeLive, onRevertElementAttributeLive } =
     useTimelineEditContextOptional();
   const state = useClipToolState(element);
@@ -303,7 +305,7 @@ function ClipMenuAttributeItems({ group, element, onClose }: ClipMenuToolItemsPr
           onClose();
         }}
       >
-        <span>Crop</span>
+        <span>{t("components.crop")}</span>
       </button>
     </>
   );

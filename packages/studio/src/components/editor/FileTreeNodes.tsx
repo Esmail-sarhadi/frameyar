@@ -20,6 +20,7 @@ import {
 } from "./FileTreeIcons";
 import { menuClasses } from "../ui/menuStyle";
 import { isImeComposing } from "../../utils/imeComposition";
+import { useT } from "../../i18n";
 
 export type { ContextMenuState, InlineInputState };
 export { buildTree, sortChildren, isActiveInSubtree } from "./FileTreeIcons";
@@ -47,6 +48,7 @@ export function ContextMenu({
   onDuplicate: (path: string) => void;
   onDelete: (path: string) => void;
 }) {
+  const t = useT();
   const menuRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
@@ -119,8 +121,7 @@ export function ContextMenu({
             }}
           >
             <FilePlus size={12} weight="duotone" className="text-neutral-500" />
-            New File
-          </button>
+            {t("components.new-file")}</button>
           <button
             role="menuitem"
             className={ROW}
@@ -130,8 +131,7 @@ export function ContextMenu({
             }}
           >
             <FolderSimplePlus size={12} weight="duotone" className="text-neutral-500" />
-            New Folder
-          </button>
+            {t("components.new-folder")}</button>
           <div className={menuClasses.divider} />
         </>
       )}
@@ -146,8 +146,7 @@ export function ContextMenu({
             }}
           >
             <FilePlus size={12} weight="duotone" className="text-neutral-500" />
-            New File
-          </button>
+            {t("components.new-file")}</button>
           <div className={menuClasses.divider} />
         </>
       )}
@@ -160,8 +159,7 @@ export function ContextMenu({
         }}
       >
         <PencilSimple size={12} weight="duotone" className="text-neutral-500" />
-        Rename
-      </button>
+        {t("components.rename")}</button>
       {!state.targetIsFolder && (
         <button
           role="menuitem"
@@ -185,8 +183,7 @@ export function ContextMenu({
         }}
       >
         <Trash size={12} weight="duotone" />
-        Delete
-      </button>
+        {t("common.delete")}</button>
     </div>
   );
 }
@@ -312,6 +309,7 @@ export function DeleteConfirm({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
 
   // eslint-disable-next-line no-restricted-syntax
@@ -343,7 +341,7 @@ export function DeleteConfirm({
           </>
         ) : (
           <>
-            Delete <span className="font-medium text-neutral-100">{name}</span>?
+            {t("common.delete")}<span className="font-medium text-neutral-100">{name}</span>?
           </>
         )}
       </p>
@@ -352,14 +350,12 @@ export function DeleteConfirm({
           onClick={onCancel}
           className="flex-1 px-2 py-1 rounded-sm bg-hover text-neutral-300 hover:bg-press transition-colors"
         >
-          Cancel
-        </button>
+          {t("common.cancel")}</button>
         <button
           onClick={onConfirm}
           className="flex-1 px-2 py-1 rounded-sm bg-danger/15 text-danger-ink hover:bg-danger/25 transition-colors"
         >
-          Delete
-        </button>
+          {t("common.delete")}</button>
       </div>
     </div>
   );

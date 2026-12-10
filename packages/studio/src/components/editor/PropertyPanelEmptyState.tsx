@@ -8,6 +8,7 @@ import {
   useDesktopCardStore,
   type DesktopCardSceneIndex,
 } from "../desktop-card/desktopCardStore";
+import { useT } from "../../i18n";
 
 type DesktopOptionId = "agent" | "draw" | "comment" | "library" | "remix";
 
@@ -186,6 +187,7 @@ function FlatMultiSelectState({
   onHideAllSelected?: () => void;
   onClearSelection?: () => void;
 }) {
+  const t = useT();
   // One predicate for both actions and for the handler's own refusal, so the
   // button and the refusal cannot disagree about what audio is.
   const hasAudio = !canHideSelections(multiSelectedElements);
@@ -207,7 +209,7 @@ function FlatMultiSelectState({
         <button
           type="button"
           data-flat-multiselect-clear="true"
-          aria-label="Clear selection"
+          aria-label={t("common.clearSelection")}
           onClick={onClearSelection}
           className="flex h-[26px] w-[26px] shrink-0 items-center justify-center text-panel-text-3"
         >

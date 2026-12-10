@@ -6,6 +6,7 @@ import { Button } from "../ui/Button";
 import { IconButton } from "../ui/IconButton";
 import { Tooltip } from "../ui/Tooltip";
 import type { RenderJob } from "./useRenderQueue";
+import { useT } from "../../i18n";
 
 interface RenderQueueItemProps {
   job: RenderJob;
@@ -22,6 +23,7 @@ export const RenderQueueItem = memo(function RenderQueueItem({
   onDelete,
   onCancel,
 }: RenderQueueItemProps) {
+  const t = useT();
   const [hovered, setHovered] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -111,8 +113,7 @@ export const RenderQueueItem = memo(function RenderQueueItem({
                 onCancel();
               }}
             >
-              Cancel
-            </Button>
+              {t("common.cancel")}</Button>
           ) : confirmingDelete ? (
             <>
               <Button

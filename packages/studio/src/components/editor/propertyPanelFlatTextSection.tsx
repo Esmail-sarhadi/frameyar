@@ -22,6 +22,7 @@ import {
   TextAreaField,
   WEIGHT_LABELS,
 } from "./propertyPanelSections";
+import { useT } from "../../i18n";
 
 /* ------------------------------------------------------------------ */
 /*  Flat text section (design_handoff_studio_inspector, #10a)          */
@@ -60,6 +61,7 @@ function FlatTextFieldEditor({
   onPreviewTextFieldStyle?: (fieldKey: string, property: string, value: string) => void;
   autoFocus?: boolean;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const weight = getTextStyleValue(field, styles, "font-weight", "400");
   const weightOptions = detectAvailableWeights(
@@ -75,7 +77,7 @@ function FlatTextFieldEditor({
         {({ value, onCommit }) => (
           <TextAreaField
             flat
-            label="Content"
+            label={t("components.content")}
             value={value ?? field.value}
             autoFocus={autoFocus}
             onCommit={onCommit ?? ((next) => onSetText(next, field.key))}
@@ -99,7 +101,7 @@ function FlatTextFieldEditor({
         )}
       </PromotableControl>
       <FlatRow
-        label="Size"
+        label={t("components.size")}
         value={field.computedStyles["font-size"] || styles["font-size"] || "16px"}
         tier={resolveValueTier(field.inlineStyles["font-size"], styles["font-size"] || "16px")}
         liveCommit
@@ -113,8 +115,7 @@ function FlatTextFieldEditor({
           }
           style={{ fontSize: 11 }}
         >
-          Weight
-        </span>
+          {t("components.weight")}</span>
         <label className="flex items-center gap-1.5 border-b border-panel-border-input/50 pb-px hover:border-panel-border-input">
           <select
             value={weight}
@@ -172,7 +173,7 @@ function FlatTextFieldEditor({
         onReset={() => onSetTextFieldStyle(field.key, "line-height", "")}
       />
       <FlatSegmentedRow
-        label="Align"
+        label={t("layout.align")}
         options={ALIGN_OPTIONS.map((option) => ({
           key: option.key,
           node: option.node,
@@ -222,7 +223,7 @@ function FlatTextFieldEditor({
         {({ value, onCommit }) => (
           <ColorField
             flat
-            label="Color"
+            label={t("color.color")}
             value={value ?? getTextFieldColor(field, styles)}
             onPreview={(next) => onPreviewTextFieldStyle?.(field.key, "color", next)}
             onCommit={onCommit ?? ((next) => onSetTextFieldStyle(field.key, "color", next))}
@@ -370,12 +371,12 @@ export function FlatTextLayerList({
   onAdd: () => void;
   onRemove: (fieldKey: string) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   return (
     <div className="mb-2 border-l-2 border-panel-border-input py-0.5 pl-[10px]">
       <div className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-panel-text-5">
-        Text layers
-      </div>
+        {t("components.text-layers")}</div>
       <div className="space-y-1">
         {fields.map((field, index) => {
           const active = field.key === activeFieldKey;

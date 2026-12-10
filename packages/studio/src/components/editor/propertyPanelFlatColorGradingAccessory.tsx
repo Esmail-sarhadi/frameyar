@@ -4,6 +4,7 @@ import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
 import { focusMovedIntoAFrameOnThePage } from "../../utils/focusMovedIntoAFrame";
 import { Compare, RotateCcw } from "../../icons/SystemIcons";
 import type { ColorGradingControllerState } from "./useColorGradingController";
+import { useT } from "../../i18n";
 
 const STATUS_DOT_CLASS: Record<ColorGradingControllerState["runtimeStatus"]["state"], string> = {
   active: "bg-accent",
@@ -21,6 +22,7 @@ export function FlatColorGradingAccessory({
     "grading" | "compareEnabled" | "runtimeStatus" | "commitCompare" | "resetGrading"
   >;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const { grading, compareEnabled, runtimeStatus, commitCompare, resetGrading } = state;
   const gradingActive = isHfColorGradingActive(grading);
@@ -38,7 +40,7 @@ export function FlatColorGradingAccessory({
       <button
         type="button"
         aria-pressed={compareEnabled}
-        aria-label="Hold to show original"
+        aria-label={t("components.hold-to-show-original")}
         disabled={!gradingActive}
         onPointerDown={(e) => {
           if (!gradingActive) return;
@@ -75,7 +77,7 @@ export function FlatColorGradingAccessory({
           e.preventDefault();
           commitCompare(false);
         }}
-        title="Hold to show original"
+        title={t("components.hold-to-show-original")}
         className="shrink-0 text-panel-text-3 hover:text-panel-text-1 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Compare size={12} />
@@ -96,7 +98,7 @@ export function FlatColorGradingAccessory({
       <button
         type="button"
         data-flat-grade-reset="true"
-        title="Reset color grading"
+        title={t("components.reset-color-grading")}
         onClick={(e) => {
           e.stopPropagation();
           track("button", "Reset color grading");

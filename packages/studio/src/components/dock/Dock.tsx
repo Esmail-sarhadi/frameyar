@@ -15,7 +15,7 @@ import {
   type IDockviewPanelProps,
 } from "dockview-react";
 import { readStudioUiPreferences, writeStudioUiPreferences } from "../../utils/studioUiPreferences";
-import { useStudioLocale } from "../../i18n";
+import { useStudioLocale, useT } from "../../i18n";
 import { installDockAccessibility } from "./dockAccessibility";
 import { DockStripActions } from "./DockStripActions";
 import { DockTab } from "./DockTab";
@@ -257,6 +257,7 @@ function Panel({ id, title, children }: { id: PanelId; title?: string; children:
 }
 
 function WindowMenu() {
+  const t = useT();
   const locale = useStudioLocale();
   const openPanels = useDockLayoutStore((state) => state.openPanels);
   const panels = useDockLayoutStore((state) => state.panels);
@@ -310,8 +311,7 @@ function WindowMenu() {
             }}
             className={`${menuClasses.row} ${menuClasses.rowEnabled}`}
           >
-            Reset layout
-          </button>
+            {t("components.reset-layout")}</button>
         </div>
       )}
     </div>

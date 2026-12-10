@@ -16,6 +16,7 @@ import { FxPresetMenu } from "./propertyPanelFxPresetMenu.js";
 import { applyPresetToChain } from "./useApplyAudioFxPreset.js";
 import { useFxAudition } from "./useFxAudition.js";
 import { trackPresetAuditioned } from "./audioFxTelemetry.js";
+import { useT } from "../../i18n";
 
 const POPOVER_WIDTH = 260;
 const VIEWPORT_MARGIN = 8;
@@ -99,6 +100,7 @@ export function TimelineFxPopover({
   onAuditionTransport,
   onOpenRack,
 }: TimelineFxPopoverProps) {
+  const t = useT();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const { audition, clearAudition, storedChain } = useFxAudition(
     chain,
@@ -138,7 +140,7 @@ export function TimelineFxPopover({
     <div
       ref={rootRef}
       role="dialog"
-      aria-label="Effects"
+      aria-label={t("effects.effects")}
       className="z-200 flex flex-col overflow-hidden rounded-md border border-border bg-raised p-2 shadow-xl"
       style={clampedStyle(anchorRect)}
       onKeyDown={onKeyDown}

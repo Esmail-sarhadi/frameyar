@@ -26,6 +26,7 @@ import { resolveMasterCompositionPath } from "../../utils/studioUrlState";
 import { isScalarVariableValue as isScalar } from "@hyperframes/core/variables";
 import { RENDER_VARIABLES_FILE } from "@hyperframes/core/project-folders";
 import { renderHandoffCommand, saveRenderVariables } from "./renderHandoff";
+import { useT } from "../../i18n";
 
 export interface StudioEditPersistenceProps {
   sdkSession: Composition | null;
@@ -87,6 +88,7 @@ function VariableRow({
   onSaveEdit: (decl: CompositionVariable) => void;
   onRemove: () => void;
 }) {
+  const t = useT();
   return (
     <div className="space-y-1.5 rounded-lg border border-neutral-800/70 p-2">
       <div className="flex items-center gap-1.5">
@@ -111,8 +113,8 @@ function VariableRow({
               onClick={() => onSetDefault(value)}
             />
           )}
-          <RowAction label="Edit" title="Edit declaration" onClick={onToggleEdit} />
-          <RowAction label="✕" title="Remove declaration" danger onClick={onRemove} />
+          <RowAction label={t("components.edit")} title={t("components.edit-declaration")} onClick={onToggleEdit} />
+          <RowAction label="✕" title={t("components.remove-declaration")} danger onClick={onRemove} />
         </span>
       </div>
       {decl.description && <p className="text-[9px] text-neutral-500">{decl.description}</p>}
@@ -165,6 +167,7 @@ function PreviewModeHeader({
   overrideCount: number;
   onReset: () => void;
 }) {
+  const t = useT();
   const hasOverrides = overrideCount > 0;
   return (
     <div className="flex items-center justify-between border-b border-neutral-800 px-3 py-2">
@@ -184,8 +187,7 @@ function PreviewModeHeader({
           onClick={onReset}
           className="h-6 rounded-sm px-2 text-[10px] text-neutral-400 hover:text-neutral-200"
         >
-          Reset
-        </button>
+          {t("common.reset")}</button>
       )}
     </div>
   );

@@ -11,6 +11,7 @@ import {
 } from "./useColorGradingController";
 import { useTrackDesignInput } from "../../contexts/DesignPanelInputContext";
 import { focusMovedIntoAFrameOnThePage } from "../../utils/focusMovedIntoAFrame";
+import { useT } from "../../i18n";
 
 function StatusPill({ status }: { status: RuntimeColorGradingStatus }) {
   const dotClass =
@@ -33,6 +34,7 @@ function StatusPill({ status }: { status: RuntimeColorGradingStatus }) {
 }
 
 function HdrMediaWarning({ metadata }: { metadata: MediaMetadata | null }) {
+  const t = useT();
   if (metadata?.color.dynamicRange !== "hdr") return null;
   const details = [
     metadata.color.codecName,
@@ -49,13 +51,10 @@ function HdrMediaWarning({ metadata }: { metadata: MediaMetadata | null }) {
       <div className="mb-1 flex min-w-0 items-center justify-between gap-2">
         <span className="font-semibold">{metadata.color.label} source</span>
         <span className="rounded-sm bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-warning-ink">
-          SDR preview
-        </span>
+          {t("components.sdr-preview")}</span>
       </div>
       <p className="text-text-2">
-        These controls use the current SDR shader preview path. Render may stay HDR-tagged, but this
-        is not true HDR color grading yet.
-      </p>
+        {t("components.these-controls-use-the-current-sdr")}</p>
       {details && <p className="mt-1 truncate text-[10px] text-text-muted">{details}</p>}
     </div>
   );
@@ -70,6 +69,7 @@ function HoldBeforeButton({
   disabled: boolean;
   onHoldChange: (holding: boolean) => void;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const startHold = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (disabled) return;
@@ -100,7 +100,7 @@ function HoldBeforeButton({
       type="button"
       disabled={disabled}
       aria-pressed={active}
-      aria-label="Hold to show original"
+      aria-label={t("components.hold-to-show-original")}
       onPointerDown={startHold}
       onPointerUp={stopHold}
       onPointerCancel={stopHold}
@@ -125,7 +125,7 @@ function HoldBeforeButton({
           ? "bg-studio-accent text-on-accent"
           : "text-panel-text-4 hover:bg-panel-hover hover:text-panel-text-1"
       } disabled:cursor-not-allowed disabled:opacity-40`}
-      title="Hold to show original"
+      title={t("components.hold-to-show-original")}
     >
       <Compare size={13} />
     </button>
@@ -156,6 +156,7 @@ export function ColorGradingSection({
     value: string | null,
   ) => Promise<{ changedFiles: number; changedElements: number }>;
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const {
     grading,
@@ -197,7 +198,7 @@ export function ColorGradingSection({
               resetGrading();
             }}
             className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-panel-text-4 transition-colors hover:bg-panel-hover hover:text-panel-text-1"
-            title="Reset color grading"
+            title={t("components.reset-color-grading")}
           >
             <RotateCcw size={12} />
           </button>
@@ -223,8 +224,8 @@ export function ColorGradingSection({
             className="w-full min-w-0 rounded-md bg-panel-input px-3 py-2 text-[11px] font-medium text-panel-text-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
             title="Choose where to copy these color grading settings"
           >
-            <option value="source-file">Current file media</option>
-            <option value="project">All project media</option>
+            <option value="source-file">{t("components.current-file-media")}</option>
+            <option value="project">{t("components.all-project-media")}</option>
           </select>
           <button
             type="button"

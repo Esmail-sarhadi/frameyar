@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { MetricField } from "./propertyPanelPrimitives";
 import { formatNumericValue, parseNumericValue, RESPONSIVE_GRID } from "./propertyPanelHelpers";
+import { useT } from "../../i18n";
 
 type Corner = "tl" | "tr" | "br" | "bl";
 
@@ -34,6 +35,7 @@ export function BorderRadiusEditor({
   disabled,
   onCommit,
 }: BorderRadiusEditorProps) {
+  const t = useT();
   const uniform = tl === tr && tr === br && br === bl;
   const [linked, setLinked] = useState(uniform);
 
@@ -118,7 +120,7 @@ export function BorderRadiusEditor({
 
       {linked ? (
         <MetricField
-          label="All"
+          label={t("common.all")}
           value={formatNumericValue(tl)}
           disabled={disabled}
           liveCommit

@@ -10,6 +10,7 @@ import {
   toDomPrecision,
   type PreviewZoomState,
 } from "./previewZoom";
+import { useT } from "../../i18n";
 
 const NAVIGATOR_PX = 112;
 
@@ -170,6 +171,7 @@ export function PreviewZoomOverlay({
   onZoom: (next: PreviewZoomState) => void;
   controls: PreviewZoomOverlayControls;
 }) {
+  const t = useT();
   const [editing, setEditing] = useState(false);
   if (isPreviewAtFit(zoom)) return null;
   const { viewportRef } = controls;
@@ -236,8 +238,7 @@ export function PreviewZoomOverlay({
           aria-label="Fit the whole frame in view"
           data-testid="preview-zoom-fit"
         >
-          Fit
-        </button>
+          {t("preview.fit")}</button>
       </div>
       <div
         aria-hidden="true"

@@ -14,6 +14,7 @@ import {
   type HfAudioEqBand,
 } from "@hyperframes/core/audio-fx-eq";
 import { FX_FAMILY_TYPE, fxFamilyTint } from "./propertyPanelFxFamily.js";
+import { useT } from "../../i18n";
 
 export interface FxEqModuleProps {
   eqId: string;
@@ -134,6 +135,7 @@ export function FxEqModule({
   onCommit,
   onRemove,
 }: FxEqModuleProps) {
+  const t = useT();
   const preview = useCallback((name: string, gain: number) => onPreview(name, gain), [onPreview]);
   const commit = useCallback((name: string, gain: number) => onCommit(name, gain), [onCommit]);
 
@@ -155,8 +157,7 @@ export function FxEqModule({
           aria-expanded={open}
           onClick={onToggleOpen}
         >
-          Tone
-        </button>
+          {t("components.tone")}</button>
         <span className="font-mono text-[9px] text-panel-text-2">{bands.length}-band</span>
         <button
           type="button"

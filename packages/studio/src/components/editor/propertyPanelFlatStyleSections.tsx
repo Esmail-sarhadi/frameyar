@@ -31,6 +31,7 @@ import { FlatMaskInsetRows } from "./propertyPanelFlatMaskInsetRows";
 import { resolveValueTier } from "./propertyPanelValueTier";
 import { ColorField } from "./propertyPanelColor";
 import { GradientField, ImageFillField } from "./propertyPanelFill";
+import { useT } from "../../i18n";
 
 /* ------------------------------------------------------------------ */
 /*  Flat Fill sub-block (design_handoff_studio_inspector, #11a)        */
@@ -56,6 +57,7 @@ function FlatFillFields({
   onPreviewStyle?: (prop: string, value: string) => void;
   onImportAssets?: (files: FileList) => Promise<string[]>;
 }) {
+  const t = useT();
   const styleEditingDisabled = !element.capabilities.canEditStyles;
   const backgroundImage = styles["background-image"] ?? "none";
   const hasTextControls = isTextEditableSelection(element);
@@ -89,7 +91,7 @@ function FlatFillFields({
   return (
     <>
       <FlatSegmentedRow
-        label="Fill"
+        label={t("components.fill")}
         options={[
           { key: "Solid", node: "Solid", label: "Solid", active: preferredFillMode === "Solid" },
           {
@@ -106,7 +108,7 @@ function FlatFillFields({
       {preferredFillMode === "Solid" ? (
         <ColorField
           flat
-          label="Color"
+          label={t("color.color")}
           value={styles["background-color"] ?? "transparent"}
           disabled={styleEditingDisabled}
           onPreview={(next) => onPreviewStyle?.("background-color", next)}
@@ -138,7 +140,7 @@ function FlatFillFields({
       {!hasTextControls && (
         <ColorField
           flat
-          label="Text color"
+          label={t("components.text-color")}
           value={styles.color ?? "rgb(0, 0, 0)"}
           disabled={styleEditingDisabled}
           onCommit={(next) => onSetStyle("color", next)}
@@ -161,6 +163,7 @@ function FlatStrokeRow({
   disabled: boolean;
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const borderWidthValue =
     parsePxMetricValue(styles["border-width"] ?? "") ??
     parsePxMetricValue(styles["border-top-width"] ?? "") ??
@@ -216,7 +219,7 @@ function FlatStrokeRow({
       />
       <ColorField
         flat
-        label="Stroke color"
+        label={t("components.stroke-color")}
         value={borderColorValue}
         disabled={disabled}
         onCommit={(next) => onSetStyle("border-color", next)}
@@ -291,13 +294,14 @@ function FlatShadowBlendRows({
   disabled: boolean;
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const boxShadowPreset = inferBoxShadowPreset(styles["box-shadow"]);
   const blendValue = styles["mix-blend-mode"] || "normal";
 
   return (
     <>
       <FlatSelectRow
-        label="Shadow"
+        label={t("components.shadow")}
         value={boxShadowPreset}
         options={["none", "soft", "lift", "glow", "custom"]}
         tier={resolveValueTier(boxShadowPreset === "none" ? undefined : boxShadowPreset, "none")}
@@ -337,13 +341,14 @@ function FlatBlurSliders({
   disabled: boolean;
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const filterBlurValue = getCssFilterFunctionPx(styles.filter, "blur");
   const backdropBlurValue = getCssFilterFunctionPx(styles["backdrop-filter"], "blur");
 
   return (
     <>
       <FlatSlider
-        label="Layer blur"
+        label={t("components.layer-blur")}
         value={filterBlurValue}
         min={0}
         max={Math.max(40, Math.ceil(filterBlurValue))}
@@ -355,7 +360,7 @@ function FlatBlurSliders({
         }
       />
       <FlatSlider
-        label="Backdrop"
+        label={t("components.backdrop")}
         value={backdropBlurValue}
         min={0}
         max={Math.max(60, Math.ceil(backdropBlurValue))}
@@ -383,6 +388,7 @@ function FlatOverflowMaskRows({
   disabled: boolean;
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const radiusValue = parseNumericValue(styles["border-radius"]) ?? 0;
   const clipPathValue = styles["clip-path"] || "none";
   const clipPathPreset = inferClipPathPreset(clipPathValue);
@@ -390,7 +396,7 @@ function FlatOverflowMaskRows({
   return (
     <>
       <FlatSelectRow
-        label="Overflow"
+        label={t("components.overflow")}
         value={styles.overflow || "visible"}
         options={["visible", "hidden", "clip", "auto", "scroll"]}
         tier={resolveValueTier(styles.overflow, "visible")}
@@ -399,7 +405,7 @@ function FlatOverflowMaskRows({
         onReset={() => void onSetStyle("overflow", "visible")}
       />
       <FlatSelectRow
-        label="Mask"
+        label={t("components.mask")}
         value={clipPathPreset}
         // "custom" = authored clip-path; showing "none" invites destroying it.
         options={[...(clipPathPreset === "custom" ? ["custom"] : []), "none", "inset", "circle"]}

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { XIcon, WarningIcon, CheckCircleIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { copyTextToClipboard } from "../utils/clipboard";
 import { useDialogBehavior } from "./ui/useDialogBehavior";
+import { useT } from "../i18n";
 
 export interface LintFinding {
   severity: "error" | "warning";
@@ -28,6 +29,7 @@ export function LintModal({
   promptIntro?: string;
   onClose: () => void;
 }) {
+  const t = useT();
   const errors = findings.filter((f) => f.severity === "error");
   const warnings = findings.filter((f) => f.severity === "warning");
   const hasIssues = findings.length > 0;
@@ -93,7 +95,7 @@ export function LintModal({
           </div>
           <button
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("common.close")}
             className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-200 hover:bg-neutral-800 transition-colors active:scale-[0.98]"
           >
             <XIcon size={16} />

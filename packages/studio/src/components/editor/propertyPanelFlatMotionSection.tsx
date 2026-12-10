@@ -8,6 +8,7 @@ import { CommitField } from "./propertyPanelPrimitives";
 import type { GsapAnimationEditCallbacks } from "./gsapAnimationCallbacks";
 import { deriveElementTiming } from "./propertyPanelFlatTimingDerivation";
 import { GsapAnimationList } from "./GsapAnimationList";
+import { useT } from "../../i18n";
 
 export function FlatTimingRow({
   element,
@@ -129,6 +130,7 @@ export function FlatMotionSection({
   onSetAttributes?: (selection: DomEditSelection, attrs: Record<string, string>) => Promise<void>;
   onAddAnimation: (method: "to" | "from" | "set" | "fromTo") => void;
 } & GsapAnimationEditCallbacks) {
+  const t = useT();
   // Only consume a focus request aimed at the element THIS panel renders (not
   // the store's selectedElementId, which flips synchronously during async
   // selection resolution), so a shared class-selector animation id can't open
@@ -149,9 +151,7 @@ export function FlatMotionSection({
         <>
           {multipleTimelines && (
             <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-warning-ink">
-              This file has multiple GSAP timelines. Animation editing is disabled to prevent data
-              loss. Consolidate into a single timeline to enable editing.
-            </p>
+              {t("components.this-file-has-multiple-gsap-timelines")}</p>
           )}
           {unsupportedTimelinePattern && (
             <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-warning-ink">

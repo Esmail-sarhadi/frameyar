@@ -11,6 +11,7 @@ import {
 } from "./propertyPanelHelpers";
 import { FlatSlider } from "./propertyPanelFlatPrimitives";
 import { MetricField } from "./propertyPanelPrimitives";
+import { useT } from "../../i18n";
 
 /* ------------------------------------------------------------------ */
 /*  Flat Mask inset — uniform slider + per-side fields                 */
@@ -29,6 +30,7 @@ export function FlatMaskInsetRows({
   disabled: boolean;
   onSetStyle: (prop: string, value: string) => void | Promise<unknown>;
 }) {
+  const t = useT();
   const clipPathPreset = inferClipPathPreset(clipPathValue);
   const parsedClipInsets = parseInsetClipPathSides(clipPathValue);
   const clipInsetValue = getClipPathInsetPx(clipPathValue);
@@ -57,7 +59,7 @@ export function FlatMaskInsetRows({
   return (
     <>
       <FlatSlider
-        label="Mask inset"
+        label={t("components.mask-inset")}
         value={clipInsetValue}
         min={0}
         max={Math.max(120, Math.ceil(clipInsetValue))}

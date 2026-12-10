@@ -5,6 +5,7 @@ import { createCardChoreography, type CardChoreographyController } from "./cardC
 import { CARD_W, createEmptyStageElements, SECTIONS } from "./cardStageTypes";
 import { DesktopAppCardStage } from "./DesktopAppCardStage";
 import type { DesktopCardSceneIndex } from "./desktopCardStore";
+import { useT } from "../../i18n";
 
 export interface DesktopAppCardProps {
   open: boolean;
@@ -177,6 +178,7 @@ export function DesktopAppCard({
   onDownload,
   onClose,
 }: DesktopAppCardProps) {
+  const t = useT();
   const cardRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef(createEmptyStageElements());
   const lineBoxRef = useRef<HTMLDivElement | null>(null);
@@ -202,7 +204,7 @@ export function DesktopAppCard({
     <div
       ref={cardRef}
       role="dialog"
-      aria-label="Get the desktop app"
+      aria-label={t("components.get-the-desktop-app")}
       aria-hidden={!open}
       data-testid="desktop-app-card"
       data-open={open ? "true" : "false"}
@@ -223,7 +225,7 @@ export function DesktopAppCard({
       <button
         type="button"
         className="hf-dc-x"
-        aria-label="Close"
+        aria-label={t("common.close")}
         data-testid="desktop-app-card-close"
         onClick={onClose}
       >

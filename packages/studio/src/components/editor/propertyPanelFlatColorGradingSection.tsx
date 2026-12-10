@@ -33,6 +33,7 @@ import {
 import { PropertyPanelColorScopes } from "./propertyPanelColorScopes";
 import { PropertyPanelColorSecondary } from "./propertyPanelColorSecondary";
 import { ColorWheels } from "./propertyPanelColorWheels";
+import { useT } from "../../i18n";
 
 export { FlatColorGradingAccessory } from "./propertyPanelFlatColorGradingAccessory";
 
@@ -57,6 +58,7 @@ function resolveColorGrading(grading: Parameters<typeof normalizeHfColorGrading>
 }
 
 function HdrBanner({ metadata }: { metadata: MediaMetadata | null }) {
+  const t = useT();
   if (metadata?.color.dynamicRange !== "hdr") return null;
   const details = [
     metadata.color.codecName,
@@ -75,13 +77,10 @@ function HdrBanner({ metadata }: { metadata: MediaMetadata | null }) {
       <div className="mb-0.5 flex items-center justify-between gap-2">
         <span className="font-semibold">{metadata.color.label} source</span>
         <span className="rounded-sm bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-warning-ink">
-          SDR preview
-        </span>
+          {t("components.sdr-preview")}</span>
       </div>
       <p className="text-text-2">
-        These controls use the current SDR shader preview path. Render may stay HDR-tagged, but this
-        is not true HDR color grading yet.
-      </p>
+        {t("components.these-controls-use-the-current-sdr")}</p>
       {details && (
         <p data-flat-grade-hdr-detail="true" className="mt-0.5 truncate text-[9px] text-text-muted">
           {details}
@@ -126,6 +125,7 @@ export function FlatColorGradingSection({
   onRequestPresetPreviews: () => void;
   captureGradedFrame: ColorGradingControllerState["captureGradedFrame"];
 }) {
+  const t = useT();
   const track = useTrackDesignInput();
   const lutInputRef = useRef<HTMLInputElement>(null);
   const [lutOpen, setLutOpen] = useState(false);
@@ -268,7 +268,7 @@ export function FlatColorGradingSection({
         </div>
       </div>
       <FlatSlider
-        label="Amount"
+        label={t("components.amount")}
         value={Math.round(grading.intensity * 100)}
         min={0}
         max={100}
@@ -380,7 +380,7 @@ export function FlatColorGradingSection({
           onClick={() => setLutOpen((v) => !v)}
           className="flex min-h-[30px] w-full items-center justify-between text-left"
         >
-          <span className="text-[11px] text-panel-text-2">Custom LUT</span>
+          <span className="text-[11px] text-panel-text-2">{t("components.custom-lut")}</span>
           <svg
             width="10"
             height="10"
@@ -399,7 +399,7 @@ export function FlatColorGradingSection({
               </span>
               <select
                 data-flat-grade-lut-select="true"
-                aria-label="Custom LUT"
+                aria-label={t("components.custom-lut")}
                 value={lut?.src ?? ""}
                 onChange={(e) => {
                   const src = e.target.value;
@@ -408,7 +408,7 @@ export function FlatColorGradingSection({
                 }}
                 className="border-b border-panel-border-input/50 bg-transparent font-mono text-[10px] text-panel-text-3 outline-hidden hover:border-panel-border-input"
               >
-                <option value="">None</option>
+                <option value="">{t("common.none")}</option>
                 {lutAssets.map((asset) => (
                   <option key={asset} value={asset}>
                     {asset.split("/").pop() ?? asset}
@@ -419,7 +419,7 @@ export function FlatColorGradingSection({
                 type="button"
                 disabled={!onImportAssets}
                 onClick={() => lutInputRef.current?.click()}
-                title="Import .cube LUT"
+                title={t("components.import-cube-lut")}
                 className="shrink-0 text-panel-text-4 hover:text-panel-text-1 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Plus size={12} />
@@ -504,8 +504,8 @@ export function FlatColorGradingSection({
               disabled={applyBusy}
               className="border-b border-panel-border-input/50 bg-transparent font-mono text-[11px] text-panel-text-0 outline-hidden hover:border-panel-border-input disabled:opacity-50"
             >
-              <option value="source-file">Current file media</option>
-              <option value="project">All project media</option>
+              <option value="source-file">{t("components.current-file-media")}</option>
+              <option value="project">{t("components.all-project-media")}</option>
             </select>
           </span>
           <button

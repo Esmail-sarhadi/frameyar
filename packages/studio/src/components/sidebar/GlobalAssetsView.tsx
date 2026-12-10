@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { studioApiFetch } from "../../utils/studioApiFetch";
+import { useT } from "../../i18n";
 
 // Cross-project asset view — the global media-use cache (~/.media), fetched from
 // /api/assets/global. Self-contained (owns its fetch + state) so AssetsTab stays
@@ -46,6 +47,7 @@ type GlobalAssetsLoad =
   | { status: "loaded"; records: GlobalAssetRecord[] };
 
 export function GlobalAssetsView({ searchQuery }: { searchQuery: string }) {
+  const t = useT();
   const [load, setLoad] = useState<GlobalAssetsLoad>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -88,8 +90,7 @@ export function GlobalAssetsView({ searchQuery }: { searchQuery: string }) {
           }}
           className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-panel-input text-panel-text-3 hover:text-panel-text-1 active:scale-[0.98] transition-colors"
         >
-          Try again
-        </button>
+          {t("components.try-again")}</button>
       </div>
     );
   }

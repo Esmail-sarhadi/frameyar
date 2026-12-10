@@ -4,6 +4,7 @@ import { Film } from "../../icons/SystemIcons";
 import { Section } from "./propertyPanelPrimitives";
 import type { GsapAnimationEditCallbacks } from "./gsapAnimationCallbacks";
 import { GsapAnimationList } from "./GsapAnimationList";
+import { useT } from "../../i18n";
 
 interface GsapAnimationSectionProps extends GsapAnimationEditCallbacks {
   elementId: string;
@@ -21,13 +22,12 @@ export const GsapAnimationSection = memo(function GsapAnimationSection({
   onAddAnimation,
   ...callbacks
 }: GsapAnimationSectionProps) {
+  const t = useT();
   return (
-    <Section title="Animation" icon={<Film size={15} />}>
+    <Section title={t("captions.animation")} icon={<Film size={15} />}>
       {multipleTimelines && (
         <p className="mb-2 rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-warning-ink">
-          This file has multiple GSAP timelines. Animation editing is disabled to prevent data loss.
-          Consolidate into a single timeline to enable editing.
-        </p>
+          {t("components.this-file-has-multiple-gsap-timelines")}</p>
       )}
       {unsupportedTimelinePattern && (
         <p className="mb-2 rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-warning-ink">
