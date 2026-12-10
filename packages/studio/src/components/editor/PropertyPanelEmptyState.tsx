@@ -9,6 +9,7 @@ import {
   type DesktopCardSceneIndex,
 } from "../desktop-card/desktopCardStore";
 import { useT } from "../../i18n";
+import { TemplateStarter } from "./TemplateStarter";
 
 type DesktopOptionId = "agent" | "draw" | "comment" | "library" | "remix";
 
@@ -118,7 +119,8 @@ function FlatEmptyState() {
   const os = route?.context.os ?? "darwin";
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-2.5 px-8 py-10 text-center">
+    <div className="flex h-full flex-col overflow-y-auto px-6 py-6 text-center">
+    <div className="m-auto flex w-full flex-col items-center gap-2.5">
       <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-panel-border-input bg-panel-input text-panel-text-3">
         <svg
           width="20"
@@ -134,6 +136,9 @@ function FlatEmptyState() {
       <div className="text-[13px] font-semibold text-panel-text-0">{t("components.nothing-selected")}</div>
       <div className="max-w-[250px] text-[11px] leading-normal text-panel-text-3">
         {t("components.click-any-element-on-the-canvas")}</div>
+      <div className="mt-3 w-full text-start">
+        <TemplateStarter />
+      </div>
       {showDesktopRows && (
         <div
           className="mt-2 flex w-full flex-col gap-1.5"
@@ -160,6 +165,7 @@ function FlatEmptyState() {
           ))}
         </div>
       )}
+    </div>
     </div>
   );
 }

@@ -47,6 +47,7 @@ import {
 import { emitStudioRenderComplete, emitStudioRenderError } from "./studioRenderTelemetry.js";
 import { startRenderCpuSampler } from "../telemetry/renderCpu.js";
 import { mountDesktopRoutes } from "./desktopRoutes.js";
+import { bundledTemplatesDir, mountFrameyarTemplateRoutes } from "./frameyarTemplates.js";
 import { followReceivedRecords } from "./followReceivedRecords.js";
 import {
   hostHeaderAllowed,
@@ -1218,6 +1219,7 @@ export function createStudioServer(options: StudioServerOptions): StudioServer {
     });
   });
 
+  mountFrameyarTemplateRoutes(app, bundledTemplatesDir());
   mountDesktopRoutes(app, projectDir);
   mountShareRoutes(app, projectDir);
   followReceivedRecords(app, projectDir);
@@ -1277,6 +1279,9 @@ export function createStudioServer(options: StudioServerOptions): StudioServer {
   };
   app.get("/assets/*", serveStudioStaticFile(IMMUTABLE_CACHE_CONTROL));
   app.get("/icons/*", serveStudioStaticFile("no-store"));
+  // The Studio UI's own typeface (public/fonts in @hyperframes/studio). It is served from here,
+  // not from a font CDN, so the Persian UI renders the same offline and on any machine.
+  app.get("/fonts/*", serveStudioStaticFile(IMMUTABLE_CACHE_CONTROL));
   app.get("/favicon.svg", serveStudioStaticFile("no-store"));
 
   // ── Runtime env injection ───────────────────────────────────────────────

@@ -771,4 +771,12 @@ export const fa: Record<MessageKey, string> = {
   "dock.closeTab": "بستن {title}",
   "editor.foldLine": "جمع کردن خط",
   "editor.unfoldLine": "باز کردن خط",
+  "starter.title": "از یک قالب شروع کن",
+  "starter.subtitle": "یک صحنه‌ی آماده که به‌صورت کامپوزیشن به پروژه اضافه می‌شود",
+  "starter.loading": "در حال بارگذاری قالب‌ها…",
+  "starter.unavailable": "قالب‌ها در این نسخه در دسترس نیستند.",
+  "starter.failed": "قالب اضافه نشد. دوباره تلاش کن.",
+  "starter.added": "به‌نام {name} اضافه شد. از پنل کامپوزیشن‌ها بازش کن.",
+  "starter.secondsUnit": "ثانیه",
+  "starter.portrait": "عمودی",
 };

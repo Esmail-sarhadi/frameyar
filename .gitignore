@@ -203,3 +203,6 @@ chrome/
 # Python bytecode from running skill scripts
 __pycache__/
 *.pyc
+# tsup writes a transient `tsup.config.bundled_<id>.mjs` next to each config and removes it when
+# the build ends. On a machine whose delete policy refuses that unlink, the copies pile up.
+tsup.config.bundled_*.mjs

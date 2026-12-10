@@ -130,9 +130,10 @@ async function main() {
 
   const studioDist = resolve(CLI_ROOT, "..", "studio", "dist");
   await waitForStudioDist(studioDist);
-  // Only the SPA studioServer.ts serves (index.html, /assets, /icons, /favicon.svg);
-  // the rest of studio/dist is the npm library build.
-  for (const entry of ["index.html", "assets", "icons", "favicon.svg"]) {
+  // Only the SPA studioServer.ts serves (index.html, /assets, /icons, /favicon.svg, /fonts);
+  // the rest of studio/dist is the npm library build. `fonts` is the Studio's own UI face
+  // (Vazirmatn): without it the Persian UI falls back to the system font in the built app.
+  for (const entry of ["index.html", "assets", "icons", "favicon.svg", "fonts"]) {
     copyDir(join(studioDist, entry), join(DIST, "studio", entry));
   }
 

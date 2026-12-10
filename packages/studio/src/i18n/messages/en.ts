@@ -770,6 +770,14 @@ export const en = {
   "dock.closeTab": "Close {title}",
   "editor.foldLine": "Fold line",
   "editor.unfoldLine": "Unfold line",
+  "starter.title": "Start from a template",
+  "starter.subtitle": "A scene, added to this project as a composition",
+  "starter.loading": "Loading templates…",
+  "starter.unavailable": "Templates are not available in this build.",
+  "starter.failed": "The template could not be added. Try again.",
+  "starter.added": "Added as {name}. Open it from Compositions.",
+  "starter.secondsUnit": "s",
+  "starter.portrait": "portrait",
 } as const;
 
 export type MessageKey = keyof typeof en;
