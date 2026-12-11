@@ -60,9 +60,12 @@ export const StudioHeader = memo(function StudioHeader({
   const ffmpegMissing = renderQueue.ffmpegMissing;
 
   return (
-    <div className="flex items-center justify-between h-10 px-3 bg-surface border-b border-border-strong shrink-0">
+    <div
+      data-tour-id="header"
+      className="flex items-center justify-between h-10 px-3 bg-surface border-b border-border-strong shrink-0"
+    >
       {/* Left: logo + project name */}
-      <div className="flex items-center gap-2.5">
+      <div data-tour-id="header-project" className="flex items-center gap-2.5">
         <HyperframesLogo showWord={false} />
         <span lang={locale} className="hf-logo-word text-step-13 font-semibold tracking-[-0.02em] text-text-0">
           {t("app.name")}
@@ -74,7 +77,10 @@ export const StudioHeader = memo(function StudioHeader({
       </div>
       {/* Right: toolbar buttons */}
       <div className="flex items-center gap-3">
-        <div className="flex h-ctl items-center divide-x divide-border-strong overflow-hidden rounded-md border border-border-strong bg-bg-2">
+        <div
+          data-tour-id="header-tools"
+          className="flex h-ctl items-center divide-x divide-border-strong overflow-hidden rounded-md border border-border-strong bg-bg-2"
+        >
           <Tooltip label={capturing ? t("ui.capturing-frame-2") : t("ui.capture-current-frame")} side="bottom">
             {/* A real download link, so it wears Button's recipe rather than being
               one: `download` on an <a> is what saves the frame, and no <button>

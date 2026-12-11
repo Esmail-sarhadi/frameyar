@@ -191,6 +191,7 @@ export function TimelineLanes({
   return (
     <div
       role="treegrid"
+      data-tour-id="timeline-tracks"
       aria-label={t("player.timeline-tracks")}
       aria-rowcount={logicalRows.length}
       aria-colcount={2}

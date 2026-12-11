@@ -27,7 +27,11 @@ export function QuickShare({ beforeShare }: { beforeShare?: () => Promise<void> 
       onOpenChange={setOpen}
       align="end"
       aria-label="Share project"
-      trigger={<Button variant="secondary">{t("components.share")}</Button>}
+      trigger={
+        <Button variant="secondary" data-tour-id="header-share">
+          {t("components.share")}
+        </Button>
+      }
       className="w-96 max-w-[calc(100vw-2rem)] rounded-2xl p-4"
     >
       {open ? <QuickShareContent token={token} beforeShare={beforeShare} /> : null}

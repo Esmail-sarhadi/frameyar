@@ -17,6 +17,7 @@ export function SidebarLintButton({
     <div className="border-t border-neutral-800 p-2 shrink-0">
       <button
         type="button"
+        data-tour-id="lint"
         onClick={onLint}
         disabled={linting}
         className="w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-[11px] font-medium text-neutral-500 enabled:hover:text-warning-ink enabled:hover:bg-neutral-800 enabled:active:scale-[0.98] transition-colors disabled:opacity-40"

@@ -279,6 +279,7 @@ function WindowMenu() {
     <div ref={rootRef} className="relative">
       <button
         type="button"
+        data-tour-id="header-window"
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
