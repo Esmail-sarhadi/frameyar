@@ -22,6 +22,7 @@
 ## فهرست
 
 - [دانلود](#دانلود)
+- [ساخته‌شده با فریم‌یار](#ساختهشده-با-فریم‌یار)
 - [تور راهنما](#تور-راهنما)
 - [استودیو در یک نگاه](#استودیو-در-یک-نگاه)
 - [آنچه هست](#آنچه-هست)
@@ -50,9 +51,30 @@
 
 ---
 
+## ساخته‌شده با فریم‌یار
+
+همهٔ این‌ها با همین ریپو رندر شده‌اند — HTML + GSAP، کرومِ بدون سر و FFmpeg محلی. روی هر قالب کلیک کن تا فایلش را ببینی.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/readme/grid-intro.gif" alt="قالب معرفی"><br><sub><b>معرفی</b> · ۵ ثانیه</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/grid-features.gif" alt="قالب ویژگی‌ها"><br><sub><b>ویژگی‌ها</b> · ۸ ثانیه</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/grid-stat.gif" alt="قالب آمار"><br><sub><b>آمار</b> · ۶ ثانیه</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/readme/grid-quote.gif" alt="قالب نقل‌قول"><br><sub><b>نقل‌قول</b> · ۶ ثانیه</sub></td>
+    <td align="center"><img src="docs/assets/readme/grid-story.gif" alt="قالب استوری"><br><sub><b>استوری</b> · ۹:۱۶ · ۱۰ ثانیه</sub></td>
+    <td align="center"><img src="docs/assets/readme/grid-launch.gif" alt="قالب داستان محصول"><br><sub><b>داستان محصول</b> · ۱۵ ثانیه</sub></td>
+  </tr>
+</table>
+</div>
+
+---
+
 ## تور راهنما
 
-دکمهٔ «تور» در هدر استودیو، راهنمای **۲۶ مرحله‌ای** را باز می‌کند: دوربین با زوم واقعی وارد هر بخش می‌شود — نوار بالا، کامپوزیشن‌ها، کاتالوگ، تایم‌لاین، طراحی، رندرها و بقیه — و هر کدام را با متن‌های دیکشنری UI توضیح میدهد. با کلیدهای جهت جلو و عقب می‌روی و با Escape بیرون می‌آیی؛ همهٔ متن‌ها فارسی و انگلیسی‌اند و با تغییر زبان، جهت چیدمان هم عوض می‌شود. روی [سایت معرفی](site/index.html) هم دکمهٔ «تور» همان راهنما را نمایش میدهد.
+دکمهٔ «تور» در هدر استودیو، راهنمای **۲۶ مرحله‌ای** را باز می‌کند: دوربین با زوم واقعی وارد هر بخش می‌شود — نوار بالا، کامپوزیشن‌ها، کاتالوگ، تایم‌لاین، طراحی، رندرها و بقیه — و هر کدام را با متن‌های دیکشنری UI توضیح می‌دهد. با کلیدهای جهت جلو و عقب می‌روی و با Escape بیرون می‌آیی؛ همهٔ متن‌ها فارسی و انگلیسی‌اند و با تغییر زبان، جهت چیدمان هم عوض می‌شود. روی [سایت معرفی](site/index.html) هم دکمهٔ «تور» همان راهنما را نمایش می‌دهد.
 
 <div align="center">
   <img src="docs/assets/readme/tour-sheet.png" alt="چهار گام از تور راهنمای استودیو" width="100%">
@@ -79,7 +101,7 @@
 - **رندر محلی** — کروم و FFmpeg روی ماشین خودت؛ هیچ آپلود، صف و حساب کاربری‌ای وجود ندارد.
 - **تلهمتری خاموش** — کلید PostHog در همهٔ محل‌ها خالی شده و با تست قفل شده است.
 - **ده قالب فارسی آماده** — آفلاین و خودکفا (فونت و GSAP داخل هر قالب).
-- **شروع از قالب درون استودیو** — پنل طراحیِ خالی قالب‌ها را نشان میدهد؛ یک کلیک، یک کامپوزیشن تازه.
+- **شروع از قالب درون استودیو** — پنل طراحیِ خالی قالب‌ها را نشان می‌دهد؛ یک کلیک، یک کامپوزیشن تازه.
 - **اپ ویندوز و مسیر لینوکس** — پوشهٔ آمادهٔ `app/Frameyar` و لانچر لینوکس.
 
 *Browser editor with full bilingual (fa/en) RTL UI, local rendering with headless Chrome + FFmpeg, telemetry off by construction, ten Persian templates, and Windows/Linux app builds.*
@@ -90,14 +112,14 @@
 
 ### ویندوز
 
-پوشهٔ `app/Frameyar` خروجی قابل نصب است — یک فایل تکی کافی نیست، چون استودیو، قالب‌ها و workerها کنار exe خوانده میشوند. از پوشهٔ پروژه:
+پوشهٔ `app/Frameyar` خروجی قابل نصب است — یک فایل تکی کافی نیست، چون استودیو، قالب‌ها و workerها کنار exe خوانده می‌شوند. از پوشهٔ پروژه:
 
 ```powershell
 cd path\to\your-project
 C:\path\to\Frameyar\frameyar.exe preview
 ```
 
-آدرس چاپ‌شده (`http://localhost:...`) را باز کن. برای رندر، FFmpeg را نصب کن یا `ffmpeg.exe` و `ffprobe.exe` را کنار `frameyar.exe` بگذار. exe امضا نشده است، پس SmartScreen تا اضافه شدن گواهی امضا هشدار میدهد.
+آدرس چاپ‌شده (`http://localhost:...`) را باز کن. برای رندر، FFmpeg را نصب کن یا `ffmpeg.exe` و `ffprobe.exe` را کنار `frameyar.exe` بگذار. exe امضا نشده است، پس SmartScreen تا اضافه شدن گواهی امضا هشدار می‌دهد.
 
 ساخت دوبارهٔ پوشهٔ ویندوز:
 
@@ -108,7 +130,7 @@ BUN_EXE=/path/to/bun.exe node packages/cli/scripts/package-frameyar.mjs   # -> a
 
 ### لینوکس
 
-خروجی لینوکس یک لانچر کوچک است که CLI ساخته‌شده را با Node سیستم اجرا میکند (Node 22 یا بالاتر):
+خروجی لینوکس یک لانچر کوچک است که CLI ساخته‌شده را با Node سیستم اجرا می‌کند (Node 22 یا بالاتر):
 
 ```bash
 bun install && bun run build
@@ -119,7 +141,7 @@ frameyar preview
 frameyar render
 ```
 
-بررسی بدون کپی فایل‌ها: `bash scripts/build-linux.sh --check`. پیش‌نیازها: Node 22+، npm، FFmpeg/FFprobe روی `PATH` و Chromium/Chrome (اولین رندر آن را در کش دانلود میکند).
+بررسی بدون کپی فایل‌ها: `bash scripts/build-linux.sh --check`. پیش‌نیازها: Node 22+، npm، FFmpeg/FFprobe روی `PATH` و Chromium/Chrome (اولین رندر آن را در کش دانلود می‌کند).
 
 ### CLI
 
@@ -134,7 +156,7 @@ cd my-film && frameyar render
 
 ## قالب‌ها
 
-ده قالب در `packages/cli/src/templates/frameyar-*`. همهٔ رنگ‌ها و فونت از `:root` خوانده میشوند؛ متن‌ها نمونه‌اند و باید با اطلاعات واقعی عوض شوند.
+ده قالب در `packages/cli/src/templates/frameyar-*`. همهٔ رنگ‌ها و فونت از `:root` خوانده می‌شوند؛ متن‌ها نمونه‌اند و باید با اطلاعات واقعی عوض شوند.
 
 <div align="center">
   <img src="docs/assets/readme/templates-fa.png" alt="شش قالب از ده قالب فارسی" width="100%">
@@ -157,12 +179,13 @@ cd my-film && frameyar render
 
 ## نمونه‌ها
 
-چهار ویدیو از همین قالب‌ها در `samples/` کامیت شده‌اند (GitHub ویدیوی داخل ریپو را پخش نمیکند؛ دانلود کن):
+تور کامل استودیو و تیزر معرفی، هر دو با صدای خودم و موسیقی متن، در [صفحهٔ ریلیز](https://github.com/Esmail-sarhadi/frameyar/releases/tag/v0.10.30-fa1) هستند (GitHub ویدیوی داخل ریپو را پخش نمی‌کند؛ دانلود کن):
 
-- [samples/instagram-story.mp4](samples/instagram-story.mp4) — استوری عمودی (۱۰۸۰×۱۹۲۰)
-- [samples/instagram-reel-quote.mp4](samples/instagram-reel-quote.mp4) — ریلز نقل‌قول (۱۰۸۰×۱۹۲۰)
-- [samples/linkedin-product-story.mp4](samples/linkedin-product-story.mp4) — داستان محصول لینکدین (۱۲۰۰×۶۲۸)
-- [samples/linkedin-features.mp4](samples/linkedin-features.mp4) — ویژگی‌های لینکدین (۱۲۰۰×۶۲۸)
+| ویدیو | مدت | فایل |
+| --- | --- | --- |
+| تور فارسی استودیو | ۲:۵۶ | `frameyar-tour-fa.mp4` |
+| تور انگلیسی استودیو | ۲:۵۶ | `frameyar-tour-en.mp4` |
+| تیزر معرفی | ۳۲ ثانیه | `frameyar-promo-fa.mp4` |
 
 `site/` هم سایت تک‌صفحه‌ای فارسی/انگلیسی است (HTML/CSS/JS بدون وابستگی؛ فونت، لوگو و ویدیوها محلی):
 
@@ -191,10 +214,10 @@ docs/assets/readme/        تصاویر همین README
 
 ## محدودیت‌های شناخته‌شده
 
-- exe ویندوز امضا نشده است؛ SmartScreen هشدار میدهد.
-- بدون FFmpeg رندر متوقف میشود و پیام نصب چاپ میشود.
-- پیش‌نمایش داخل iframe سندباکس‌شده اجرا میشود؛ کامپوزیشن‌ها نباید از `localStorage` استفاده کنند.
-- تایم‌لاین در هر دو زبان چپ‌به‌راست میماند؛ فقط پوسته جهت میگیرد.
+- exe ویندوز امضا نشده است؛ SmartScreen هشدار می‌دهد.
+- بدون FFmpeg رندر متوقف می‌شود و پیام نصب چاپ می‌شود.
+- پیش‌نمایش داخل iframe سندباکس‌شده اجرا می‌شود؛ کامپوزیشن‌ها نباید از `localStorage` استفاده کنند.
+- تایم‌لاین در هر دو زبان چپ‌به‌راست می‌ماند؛ فقط پوسته جهت می‌گیرد.
 - نام بلوک‌های کاتالوگ از ریجستری upstream انگلیسی‌اند (داده‌اند، نه UI).
 - پیام `«عنوان» opened` از کتابخانهٔ Dockview می‌آید و ترجمه نشده است.
 
@@ -204,7 +227,7 @@ docs/assets/readme/        تصاویر همین README
 
 - هسته و استودیو از HyperFrames (Apache-2.0) مشتق شده‌اند؛ تغییرات فریم‌یار تحت همان مجوزند — [LICENSE](LICENSE).
 - Vazirmatn تحت SIL Open Font License 1.1 است (کنار هر قالب: `OFL.txt`).
-- GSAP به‌صورت محلی توسط CLI vendor میشود.
+- GSAP به‌صورت محلی توسط CLI vendor می‌شود.
 
 ---
 
